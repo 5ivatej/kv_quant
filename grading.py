@@ -1,6 +1,5 @@
 """Grading, loop detection and failure taxonomy helpers (shared by analyze.py and ablation.py)."""
 import json, re, collections, math
-import numpy as np
 
 # ---------------------------------------------------------------- grading
 def last_boxed(s):
@@ -81,6 +80,7 @@ def ngram_repeat_frac(ids, n=32, tail=4096):
 
 def tail_period(ids, tail=2048, max_p=1024):
     """Smallest period p such that the last `tail` tokens are (>=95%) p-periodic; 0 if none."""
+    import numpy as np
     x = np.asarray(ids[-tail:])
     if len(x) < tail:
         return 0

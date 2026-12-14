@@ -3,7 +3,7 @@
 Code, raw traces, analysis and paper for a study of how KV-cache precision (BF16 / FP8 / INT4 / INT3 / INT2)
 affects long-CoT reasoning in Qwen3-8B and Qwen3-14B on AIME 2024/2025 and GPQA-Diamond (32k-token budget).
 
-## Key results
+## Originally reported results
 | Model | Mode | AIME | GPQA | Notes |
 |---|---|---|---|---|
 | Qwen3-8B | BF16 | 71.2 | 60.6 | |
@@ -30,10 +30,79 @@ large as the attention-logit signal there (logit SNR 0.98 vs 2.39 for 14B).
 - `runs/<model>/<mode>.jsonl.gz` - all generated traces (8 samples/AIME problem, 2/GPQA question)
 - `results/` - graded traces, tables, probe outputs
 
-## Reproduce
+## Reanalyze existing traces
+
+The compressed traces can be read directly. This audit writes a per-trace manifest, counts,
+observed competing-event incidence, and paired question-macro and trace-micro deltas.
+
 ```bash
-python prep_data.py                    # writes data/problems.jsonl (needs HF access to GPQA)
-gunzip -k runs/*/*.jsonl.gz            # or regenerate: python gen.py --mode int3 --model Qwen/Qwen3-8B --out runs/qwen3-8b/int3.jsonl
-python analyze.py && python stats.py && python make_figures.py && python make_tables.py
+python3 trace_audit.py runs/qwen3-8b/*.jsonl.gz runs/qwen3-14b/*.jsonl.gz --out results/audit
 ```
-Environment: `VLLM_ENABLE_V1_MULTIPROCESSING=0` (patch must run in-process), single H100.
+
+The audit preserves both parser correctness and correctness under the manuscript's rule
+that a length stop is incorrect. It also keeps the historical taxonomy, retrospective onset,
+and period figure inclusion separate. Its tail-loop outcome requires a length stop and uses
+the manuscript's 2,048-token suffix. Its prospective detector reports the first qualifying
+2,048-token window at the window's end, in 256-token steps. A correct or incorrect stop ends
+the observation opportunity for new repetition. The older Kaplan–Meier curves treat stops
+as censoring and answer a different question. The audit works with the standard library.
+Install `math-verify` to include the original AIME symbolic grading fallback. The full archives
+contain one accepted symbolic expression that exact integer grading alone misses.
+
+The historically checked-in LaTeX, tables, and results describe the original analysis. The
+simulated INT formats write dequantized BF16 tensors, with FP32 scale and offset arithmetic.
+A hypothetical packed group with two FP16 fields costs one metadata bit per element at
+group size 32, before padding. A packed cache with that metadata has not been validated here.
+
+## Run follow-up experiments
+
+Use one H100, vLLM 0.15.1, and the original Qwen tokenizer and checkpoint. `prep_data.py` needs
+authorized Hugging Face access to GPQA. Set `REVISION` to the matching immutable model revision
+when known, and `CUDA_VISIBLE_DEVICES` for the allocated GPU. The launcher reuses no archived
+results as baselines for new full-trace arms. Run files include sampling and provenance
+metadata, and resuming with a changed configuration is rejected.
+
+```bash
+python3 prep_data.py
+bash run_layer0_flow.sh
+python3 trace_audit.py runs/followup/layer0/*.jsonl --out results/audit/layer0
+```
+
+`run_layer0_flow.sh` runs verification, the smoke test, and the full sweep in order. It stops
+at the first failed stage. Use `bash run_layer0_flow.sh --dry-run` to preview all three stages.
+
+- `verify` reads back K and V from the paged cache in eager prefill and single-request decode.
+- `layer0` runs K-only, V-only, and joint rescue under INT3, and the reciprocal interventions
+  on an otherwise BF16 cache. Layer-18 rescue is a control.
+- `layer45` adds layer-4 and layer-5 key rescue to the layer-0 K-only intervention.
+- `landmarks` gives BF16, INT3, and layer-0 key rescue the same saved BF16 prefixes and 4,096
+  new tokens. Each arm rebuilds cache state from those tokens under its own precision. This
+  identifies a paired continuation effect among eligible prefixes at each landmark, with
+  timing measured from the branch. It does not hold historical cache precision fixed or
+  independently vary INT3 exposure duration.
+- `fp8` compares BF16, simulated unit-scale FP8 K/V with BF16 cache storage, and native FP8.
+  This separates a cache-numerics intervention from the native serving configuration. For
+  Qwen3-14B, use a separate run directory, for example
+  `MODEL=Qwen/Qwen3-14B RUN_DIR=runs/followup/14b bash run_followup.sh fp8`.
+
+Append `--dry-run` to preview a stage. For historical context settings use
+`gen.py --max_model_len 34816 --allow_context_cap`. Follow-up full traces default to a
+36,864-token total context so the 32,768-token generation cap also fits the longest
+archived prompt. For smoke-run analysis supply `--cap 256` when analyzing older smoke traces
+without run metadata.
+
+Run the shared-prefix probe with the same input bank for each checkpoint:
+
+```bash
+for model in Qwen3-8B Qwen3-14B; do
+  python3 entropy_matched.py --model "Qwen/$model" \
+    --trace-files runs/qwen3-8b/bf16.jsonl.gz runs/qwen3-14b/bf16.jsonl.gz \
+    --n 12 --max-generated 8192 --outlier-calibration 512 \
+    --out "runs/followup/matched-$model.jsonl"
+done
+```
+
+Check the prompt hashes before comparing checkpoints. The layer-0 outlier probe fits a
+per-head channel mask on the leading prefix and measures local attention effects against
+random-channel and post-quantization restoration controls. It keeps V exact for these
+comparisons. It does not measure free-running accuracy or deployment memory for a sidecar.

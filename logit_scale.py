@@ -12,6 +12,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, AttentionInterface
 from transformers.integrations.sdpa_attention import sdpa_attention_forward
 import kvq
+from trace_io import read_jsonl
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model", required=True)
@@ -31,14 +32,24 @@ def attn_fn(module, query, key, value, attention_mask, scaling=None, dropout=0.0
         B, Hq, L, D = query.shape
         rep = Hq // key.shape[1]
         sc = scaling if scaling is not None else 1 / math.sqrt(D)
-        q = query[0, :, -args.nq:, :].float()
+        nq = min(L, args.nq)
+        q = query[0, :, -nq:, :].float()
         k = key[0].float().repeat_interleave(rep, 0)
-        lg = (q @ k.transpose(1, 2)) * sc                    # [H, nq, L] (causal: last nq queries see ~all keys)
-        r = dict(logit_std=lg.std(-1).mean().item(), qnorm=(q.norm(dim=-1) * sc).mean().item(),
+        lg = (q @ k.transpose(1, 2)) * sc
+        key_pos = torch.arange(L, device=query.device)
+        causal = key_pos[None, :] <= key_pos[-nq:, None]
+        count = causal.sum(-1)
+
+        def causal_std(x):
+            center = x.masked_fill(~causal, 0).sum(-1) / count
+            sum_squared = (x - center.unsqueeze(-1)).square().masked_fill(~causal, 0).sum(-1)
+            return (sum_squared / (count - 1).clamp_min(1)).sqrt()
+
+        r = dict(logit_std=causal_std(lg).mean().item(), qnorm=(q.norm(dim=-1) * sc).mean().item(),
                  knorm=k.norm(dim=-1).mean().item())
         for m, qf in QF.items():
             dk = qf(key)[0].float().repeat_interleave(rep, 0) - k
-            r[f"dlogit_{m}"] = ((q @ dk.transpose(1, 2)) * sc).std(-1).mean().item()
+            r[f"dlogit_{m}"] = causal_std((q @ dk.transpose(1, 2)) * sc).mean().item()
         REC.append(r)
     return sdpa_attention_forward(module, query, key, value, attention_mask, scaling=scaling, dropout=dropout, **kw)
 
@@ -47,7 +58,7 @@ AttentionInterface.register("logit_probe", attn_fn)
 tok = AutoTokenizer.from_pretrained(args.model)
 model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16, attn_implementation="logit_probe").eval()
 probs = {json.loads(l)["id"]: json.loads(l) for l in open("data/problems.jsonl")}
-recs = [json.loads(l) for l in open(os.path.join(args.runs, "bf16.jsonl"))]
+recs = list(read_jsonl(os.path.join(args.runs, "bf16.jsonl")))
 recs = [r for r in recs if r["n_tokens"] >= args.ctx]
 recs.sort(key=lambda r: (r["id"], r["sample"]))
 random.Random(0).shuffle(recs)
