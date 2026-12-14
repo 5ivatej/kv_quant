@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+# raw traces are committed gzipped (GitHub 100 MB file limit); gunzip -k runs/*/*.gz to restore
+runs/**/*.jsonl
+# GPQA authors ask that questions not be posted in plaintext; rebuild with prep_data.py
+data/problems.jsonl
+kvquant_paper_overleaf.zip
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out

@@ -1,0 +1,18 @@
+Fri Dec 11 04:06:43 PM IST 2026 finished qwen3-8b bf16 exit=0
+Fri Dec 11 05:35:50 PM IST 2026 finished qwen3-8b fp8 exit=0
+Fri Dec 11 07:56:26 PM IST 2026 finished qwen3-8b int4 exit=0
+Sat Dec 12 12:17:49 AM IST 2026 finished qwen3-8b int3 exit=0
+Sat Dec 12 10:39:25 AM IST 2026 finished qwen3-8b int2 exit=0
+Sat Dec 12 01:42:47 PM IST 2026 finished qwen3-14b bf16 exit=0
+Sat Dec 12 03:29:47 PM IST 2026 finished qwen3-14b fp8 exit=0
+Sat Dec 12 06:26:31 PM IST 2026 finished qwen3-14b int4 exit=0
+Sat Dec 12 06:26:31 PM IST 2026 ALL DONE
+Sat Dec 12 09:47:07 PM IST 2026 finished qwen3-14b int3 exit=0
+Sat Dec 12 09:51:24 PM IST 2026 ENTROPY 8B DONE exit=0
+Sat Dec 12 09:54:05 PM IST 2026 ENTROPY 14B DONE exit=0
+Sat Dec 12 09:54:05 PM IST 2026 POST DONE
+Sat Dec 12 10:00:27 PM IST 2026 MATCHED 8B DONE
+Sat Dec 12 10:01:49 PM IST 2026 MATCHED 14B DONE
+Sun Dec 13 12:40:45 AM IST 2026 finished qwen3-8b int3_skip0 exit=0
+Sun Dec 13 04:59:35 AM IST 2026 finished qwen3-8b int3_skip18 exit=0
+Sun Dec 13 04:59:35 AM IST 2026 ABLATION DONE

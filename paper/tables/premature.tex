@@ -1,0 +1,22 @@
+\begin{tabular}{lllrrr}
+\toprule
+Model & KV & Bench & Early stop (\%) & Acc.\ early ($n$) & Acc.\ other finished \\
+\midrule
+Qwen3-8B & BF16 & AIME & 0.2 & 0.0 (1) & 78.4 \\
+Qwen3-8B & BF16 & GPQA-D & 0.5 & 50.0 (2) & 60.8 \\
+Qwen3-8B & FP8 & AIME & 1.0 & 80.0 (5) & 79.6 \\
+Qwen3-8B & FP8 & GPQA-D & 1.0 & 100.0 (4) & 60.2 \\
+Qwen3-8B & INT4-g32 & AIME & 0.2 & 0.0 (1) & 73.5 \\
+Qwen3-8B & INT4-g32 & GPQA-D & 2.0 & 62.5 (8) & 56.3 \\
+Qwen3-8B & INT3-g32 & AIME & 3.1 & 13.3 (15) & 51.3 \\
+Qwen3-8B & INT3-g32 & GPQA-D & 8.8 & 34.3 (35) & 49.5 \\
+Qwen3-14B & BF16 & AIME & 0.2 & 0.0 (1) & 81.5 \\
+Qwen3-14B & BF16 & GPQA-D & 0.0 & -- (0) & 65.2 \\
+Qwen3-14B & FP8 & AIME & 0.8 & 75.0 (4) & 81.3 \\
+Qwen3-14B & FP8 & GPQA-D & 1.5 & 33.3 (6) & 62.8 \\
+Qwen3-14B & INT4-g32 & AIME & 0.8 & 25.0 (4) & 80.9 \\
+Qwen3-14B & INT4-g32 & GPQA-D & 1.8 & 57.1 (7) & 65.6 \\
+Qwen3-14B & INT3-g32 & AIME & 1.5 & 28.6 (7) & 73.5 \\
+Qwen3-14B & INT3-g32 & GPQA-D & 2.3 & 77.8 (9) & 65.4 \\
+\bottomrule
+\end{tabular}

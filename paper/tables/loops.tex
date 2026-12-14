@@ -1,0 +1,15 @@
+\begin{tabular}{llrrrrr}
+\toprule
+Model & KV & Loop (\%) & Onset p10 & Onset median & $S(8\text{k})$ & $S(16\text{k})$ \\
+\midrule
+Qwen3-8B & BF16 & 1.0 & -- & -- & 99.6 & 99.4 \\
+Qwen3-8B & FP8 & 0.9 & -- & -- & 99.6 & 99.1 \\
+Qwen3-8B & INT4-g32 & 0.5 & -- & -- & 99.7 & 99.3 \\
+Qwen3-8B & INT3-g32 & 32.1 & 6.4k & 12.3k & 92.2 & 59.8 \\
+Qwen3-8B & INT2-g32 & 100.0 & 0.0k & 0.0k & 2.4 & 2.2 \\
+Qwen3-14B & BF16 & 0.5 & -- & -- & 99.9 & 99.6 \\
+Qwen3-14B & FP8 & 0.2 & -- & -- & 100.0 & 99.7 \\
+Qwen3-14B & INT4-g32 & 0.1 & -- & -- & 100.0 & 99.7 \\
+Qwen3-14B & INT3-g32 & 0.9 & -- & -- & 99.3 & 99.3 \\
+\bottomrule
+\end{tabular}

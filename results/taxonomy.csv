@@ -1,0 +1,44 @@
+model_tag,mode,cat,pct
+qwen3-14b,bf16,correct,70.2054794520548
+qwen3-14b,bf16,terminated: wrong answer,24.65753424657534
+qwen3-14b,bf16,budget exhausted: non-repetitive (self-doubt / over-exploration),4.337899543378995
+qwen3-14b,bf16,loop: verbatim cycle (truncated),0.45662100456621
+qwen3-14b,bf16,terminated: no final answer,0.3424657534246575
+qwen3-14b,fp8,correct,69.29223744292237
+qwen3-14b,fp8,terminated: wrong answer,26.36986301369863
+qwen3-14b,fp8,budget exhausted: non-repetitive (self-doubt / over-exploration),3.9954337899543377
+qwen3-14b,fp8,loop: verbatim cycle (truncated),0.228310502283105
+qwen3-14b,fp8,terminated: no final answer,0.1141552511415525
+qwen3-14b,int3,correct,66.78082191780823
+qwen3-14b,int3,terminated: wrong answer,29.22374429223744
+qwen3-14b,int3,budget exhausted: non-repetitive (self-doubt / over-exploration),2.968036529680365
+qwen3-14b,int3,loop: verbatim cycle (truncated),0.91324200913242
+qwen3-14b,int3,terminated: no final answer,0.1141552511415525
+qwen3-14b,int4,correct,70.54794520547945
+qwen3-14b,int4,terminated: wrong answer,25.45662100456621
+qwen3-14b,int4,budget exhausted: non-repetitive (self-doubt / over-exploration),3.767123287671233
+qwen3-14b,int4,loop: verbatim cycle (truncated),0.1141552511415525
+qwen3-14b,int4,terminated: no final answer,0.1141552511415525
+qwen3-8b,bf16,correct,66.43835616438356
+qwen3-8b,bf16,terminated: wrong answer,28.424657534246577
+qwen3-8b,bf16,budget exhausted: non-repetitive (self-doubt / over-exploration),4.10958904109589
+qwen3-8b,bf16,loop: verbatim cycle (truncated),0.91324200913242
+qwen3-8b,bf16,terminated: no final answer,0.1141552511415525
+qwen3-8b,fp8,correct,65.98173515981736
+qwen3-8b,fp8,terminated: wrong answer,27.62557077625571
+qwen3-8b,fp8,budget exhausted: non-repetitive (self-doubt / over-exploration),5.47945205479452
+qwen3-8b,fp8,loop: verbatim cycle (truncated),0.7990867579908676
+qwen3-8b,fp8,loop: near-verbatim repetition (truncated),0.1141552511415525
+qwen3-8b,int2,loop: verbatim cycle (truncated),76.36986301369863
+qwen3-8b,int2,loop: near-verbatim repetition (truncated),23.63013698630137
+qwen3-8b,int3,terminated: wrong answer,33.789954337899545
+qwen3-8b,int3,correct,33.10502283105023
+qwen3-8b,int3,loop: verbatim cycle (truncated),28.65296803652968
+qwen3-8b,int3,budget exhausted: non-repetitive (self-doubt / over-exploration),2.3972602739726026
+qwen3-8b,int3,loop: near-verbatim repetition (truncated),1.5981735159817352
+qwen3-8b,int3,terminated: no final answer,0.45662100456621
+qwen3-8b,int4,correct,62.55707762557078
+qwen3-8b,int4,terminated: wrong answer,32.99086757990868
+qwen3-8b,int4,budget exhausted: non-repetitive (self-doubt / over-exploration),3.881278538812785
+qwen3-8b,int4,loop: verbatim cycle (truncated),0.45662100456621
+qwen3-8b,int4,terminated: no final answer,0.1141552511415525

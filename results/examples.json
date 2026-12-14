@@ -1,0 +1,22 @@
+[
+ {
+  "mode": "int3",
+  "title": "(a) INT3 · aime25_I_01 (BF16 solves 100%) — collapse at token ≈13,568, then loops to the 32k budget",
+  "text": "… = (-4160) + (3068) = -1092. Absolute value: 1092. Area: 1/2 * 1092 = 546. But problem says 288. So, I am missing something.. that the area of DEGF is 288, but according to my calculation it is 624 or 546. I think that the problem is in the order of the points in the quadrilateral DEGF. Maybe the quadrilateral is not D-E-G-F but D-E-F-G? Let me try this order: D(4,0), E(20,0), F(0,13), G(0,65). Wait, the order D. Let me try D(4,0), E(20,0),G(0,65),F(0,13).. Back.  ⟶ [+19,160 tokens] … 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0."
+ },
+ {
+  "mode": "int3",
+  "title": "(b) INT3 · aime25_I_13 — verbatim cycle with period 75 tokens (repeated until truncation)",
+  "text": "7\\sqrt{7} + 13\\sqrt{3} + 26} and m + n + p = 7 + 13 + 3 = 23, so the final answer is 23 + 26 = 49, but I'm not sure. I give up. **final answer** \\boxed{7\\sqrt{7} + 13\\sqrt{3} + 26} and m + n + p = 7 + 13 + 3 = 23, so the final answer is 23 + 26 = 49, but I'm not sure. I give up. **final answer** \\boxed{"
+ },
+ {
+  "mode": "int4",
+  "title": "(c) INT4 · aime24_01 (BF16: 8/8) — clean stop after 21,641 tokens, wrong answer 17 (gold 113)",
+  "text": " \\cdot 49} = \\frac{3150(49 - 16)}{784} = \\frac{3150 \\cdot 33}{784} $$ So: $$ x = \\frac{DA^2 - DB^2}{DA} = \\frac{3150 \\cdot 33}{784 \\cdot \\frac{15\\sqrt{14}}{4}} = \\frac{3150 \\cdot 33 \\cdot 4}{784 \\cdot 15 \\sqrt{14}} $$ Simplify: $$ x = \\frac{3150 \\cdot 33 \\cdot 4}{784 \\cdot 15 \\sqrt{14}} = \\frac{105 \\cdot 33 \\cdot 4}{784 \\sqrt{14}} = \\frac{13860}{784 \\sqrt{14}} = \\frac{15}{2} $$ --- ### Final Step: Express $ AP $ as $ \\frac{m}{n} $ We have: $$ AP = \\frac{15}{2} $$ So $ m = 15 $, $ n = 2 $, and: $$ m + n = 15 + 2 = \\boxed{17} $$"
+ },
+ {
+  "mode": "int2",
+  "title": "(d) INT2 · aime24_00 — degenerates almost immediately",
+  "text": "<think> Okay, let's see. The problem is about Aya's walk and the coffee shop. Let me try to parse the problem step by step. So, the problem says: Aya goes for a 9-kilometer walk and stops at a coffee shop. Then, when she walks at a constant speed of s + 2 kilometers per hour, the walk takes 4 hours, the coffee shop is where the coffee is made, and the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes 4 hours, the walk takes number of minutes is 4 hours, the walk takes"
+ }
+]

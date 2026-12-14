@@ -1,0 +1,10 @@
+\begin{tabular}{lrrrrr}
+\toprule
+KV cache (Qwen3-8B) & AIME & GPQA-D & Loop (\%) & $\Delta$ vs.\ INT3 (all) & $p$ \\
+\midrule
+BF16 (all layers) & 71.2 & 60.6 & 0.9 & +26.9 [+21.9, +32.0] & $<$0.001 \\
+INT3 (all layers) & 28.7 & 38.4 & 30.3 & --- & --- \\
+INT3, layer 0 in BF16 & 55.8 & 53.3 & 1.8 & +17.7 [+13.1, +22.5] & $<$0.001 \\
+INT3, layer 18 in BF16 & 32.9 & 38.4 & 31.4 & +1.0 [-2.5, +4.5] & 0.568 \\
+\bottomrule
+\end{tabular}

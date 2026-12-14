@@ -1,0 +1,278 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em}
+
+\title{When the Cache Forgets: KV-Cache Quantization and\\Reasoning Collapse in Long Chain-of-Thought Models}
+
+\author{
+  % TODO(author): fill in names, affiliations, emails
+  Author Name \\
+  Affiliation \\
+  \texttt{email@example.com}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+%=====================================================================
+\begin{abstract}
+KV-cache quantization is a standard lever for serving large language models. Long chain-of-thought (CoT) models stress it in a particular way: they write 8k--32k tokens of their own context and condition every later step on it, so quantization error can feed back into generation. Recent work has shown that low-bit KV caches lose accuracy on reasoning benchmarks and that error accumulates during decoding; we ask \emph{how} reasoning fails, \emph{when} in a trace it fails, and \emph{why} some models tolerate low precision better than others. We generate 876 traces per configuration (7{,}884 in total) with Qwen3-8B and Qwen3-14B on AIME 2024/2025 and GPQA-Diamond with a 32k-token budget, under BF16, FP8 (E4M3) and simulated group-wise INT4/INT3/INT2 KV caches, and analyze accuracy, length, truncation and repetition as a function of trace length. \textbf{FP8 is free} for both models. For Qwen3-8B, \textbf{INT4 costs ${\approx}4$ points} ($p{=}0.03$) through \emph{silent} wrong answers, with no increase in loops, and \textbf{INT3 collapses in a length-dependent way}: accuracy on problems that BF16 solves in under 8k tokens drops moderately (89\%$\to$68\%), but on 16--24k-token problems it falls from 60\% to 3\%; Kaplan--Meier analysis shows INT3 traces stay loop-free for ${\sim}6$k tokens and then enter repetition loops at a steady hazard. These loops are overwhelmingly \emph{short-period lexical degeneration}; self-doubt markers rise only slightly. \textbf{Qwen3-14B is about one bit more robust}: INT4 is lossless and INT3 behaves like 8B's INT4---a modest, silent AIME penalty ($-6.5$ points) with no loops. A matched-trace attention probe localizes the gap. Both models suffer the same relative key/value quantization error, but Qwen3-8B's first layer has outsized keys (mean norm $6\times$ the median layer) that drive its attention-logit signal-to-quantization-noise ratio to ${\approx}1$ at INT3, producing $8\times$ the attention distortion of the corresponding Qwen3-14B layer. The link is causal: keeping only layer 0's cache in BF16 (2.8\% of the cache) recovers 65\% of 8B's INT3 accuracy gap and removes 97\% of its excess loops, whereas protecting a mid-depth layer instead has no effect.
+We release code, all traces, and analysis scripts.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+
+Reasoning models such as DeepSeek-R1~\citep{guo2025deepseekr1} and Qwen3~\citep{yang2025qwen3} solve hard problems by generating long chains of thought, routinely 10k--30k tokens on competition mathematics. At these lengths the key--value (KV) cache, not the weights, dominates serving memory: for Qwen3-8B a single 32k-token trace occupies ${\approx}4.8$\,GB of BF16 KV cache (36 layers $\times$ 8 KV heads $\times$ 128 dims $\times$ 2 tensors $\times$ 2 bytes per token), almost a third of the model's 16\,GB of weights. Quantizing the cache to FP8 or 4 bits~\citep{liu2024kivi,hooper2024kvquant,lin2024qserve,sheng2023flexgen} is therefore one of the most effective levers for throughput, and FP8 KV caches are a single flag in production engines such as vLLM~\citep{kwon2023vllm}.
+
+The evidence that KV quantization is ``safe'' comes mostly from two settings: short-context tasks, and long-context \emph{understanding} benchmarks (e.g., LongBench~\citep{bai2024longbench}, needle retrieval) in which a long, human-written context is encoded once and a short answer is generated. Long-CoT reasoning differs qualitatively. The context is \emph{self-generated}: every token the model writes is quantized into the cache and then attended to by every later step. Errors in the cache can therefore alter what the model writes next, and those writes are themselves cached---a feedback loop that is absent when the long context is fixed input. A growing body of work confirms that this matters: low-bit KV caches lose accuracy on hard, long-output reasoning tasks~\citep{liu2025quanthurts}, quantization error accumulates across decoding steps~\citep{liu2026pmkvq,muller2026kvarn}, and a series of methods now target long-CoT KV compression specifically~\citep{liu2026pmkvq,muller2026kvarn,xia2025kitty,zhang2025mixkvq,li2026breadthkv,ramachandran2026thinkv,cai2025rkv}. What remains less clear is the \emph{shape} of the failure. Does accuracy degrade uniformly, or past a critical length? Do traces fail by producing wrong answers, by looping, or by stopping early? And why does the same cache format break one model and not another? A natural hypothesis is: \emph{beyond some critical trace length, KV quantization noise does not merely degrade accuracy but triggers qualitatively different failures---reasoning loops and premature termination.}
+
+We test this hypothesis with a controlled, fully-logged sweep over two model sizes, using deliberately simple round-to-nearest caches so that the failure modes are visible, and then ask \emph{why} the two sizes behave so differently. Our contributions:
+\begin{enumerate}
+  \item \textbf{A length-resolved evaluation of KV-cache precision for long-CoT reasoning} (\S\ref{sec:setup}): 4{,}380 traces from Qwen3-8B across five cache precisions and 3{,}504 from Qwen3-14B across four, on AIME'24/'25 and GPQA-Diamond with a 32k budget, bucketed by problem length.
+  \item \textbf{Precision regimes and their dependence on scale} (\S\ref{sec:results}): FP8 is free for both models. For Qwen3-8B, INT4 incurs a small, significant, \emph{silent} loss and INT3 a length-dependent collapse; Qwen3-14B is lossless at INT4 and only mildly, silently degraded at INT3---roughly one bit of extra headroom.
+  \item \textbf{A survival view of reasoning collapse} (\S\ref{sec:loops}): treating loop onset as a time-to-event, Kaplan--Meier curves locate the critical region directly (8B INT3 hazard rises after ${\sim}6$k tokens).
+  \item \textbf{A failure taxonomy} (\S\ref{sec:taxonomy}): as precision falls, failures progress from silent wrong answers to short-period lexical loops. Self-doubt markers increase only slightly, in contrast to the overthinking reported for weight quantization~\citep{lotfi2026thinklonger}.
+  \item \textbf{A mechanistic account} (\S\ref{sec:mech}): with a matched-trace probe that applies every quantizer to the same BF16 traces, we show the two models incur identical relative K/V error, but a single layer of Qwen3-8B---layer 0, whose keys are ${\sim}6\times$ larger than typical---has an attention-logit signal-to-noise ratio near 1 under INT3. A causal ablation confirms it: leaving that one layer's cache in BF16 eliminates the loops and recovers about two-thirds of the lost accuracy, while protecting a control layer does nothing. Layer-wise sensitivity has been used to \emph{allocate} bits~\citep{li2025kvtuner,liu2026pmkvq}; here we show, for long-CoT generation, that a single layer is the causal trigger of the loop collapse.
+\end{enumerate}
+
+%=====================================================================
+\section{Related Work}
+
+\paragraph{KV-cache quantization.} KIVI~\citep{liu2024kivi} quantizes keys per-channel and values per-token to 2 bits with a full-precision residual window; KVQuant~\citep{hooper2024kvquant} adds pre-RoPE key quantization, non-uniform datatypes and outlier handling, and keeps the attention-sink token in full precision; QuaRot~\citep{ashkboos2024quarot} removes outliers with rotations so that weights, activations and the KV cache can all be quantized to 4 bits; QServe~\citep{lin2024qserve} co-designs 4-bit KV with W4A8 kernels; FlexGen~\citep{sheng2023flexgen} uses group-wise 4-bit KV compression for offloading. FP8 formats~\citep{micikevicius2022fp8} are natively supported for KV caches in serving engines~\citep{kwon2023vllm}. A recurring observation is that keys contain outlier \emph{channels} that make per-token key quantization hard~\citep{liu2024kivi,hooper2024kvquant}. KVTuner~\citep{li2025kvtuner} shows that sensitivity to KV quantization varies strongly across layers, that keys matter more than values, and searches layer-wise precision pairs offline. Our layer-0 finding (\S\ref{sec:mech}) is a concrete long-CoT instance of these phenomena.
+
+\paragraph{KV compression for long-CoT reasoning.} Because reasoning models write most of their cache during decoding, several recent methods target this regime. PM-KVQ~\citep{liu2026pmkvq} attributes degradation to cumulative error and uses progressive bit-width reduction with block-wise allocation to more sensitive blocks; KVarN~\citep{muller2026kvarn} shows that error accumulates across decoding steps, mainly through incorrect token scales, and fixes it with rotation and variance normalization; Kitty~\citep{xia2025kitty} and MixKVQ~\citep{zhang2025mixkvq} keep a small set of sensitive key channels at higher precision. BreadthKV~\citep{li2026breadthkv} studies how a fixed byte budget should be split between token count and precision, and finds that much of what eviction loses comes from ``derailed'' runs that reason until the length cap. Eviction-based methods include R-KV~\citep{cai2025rkv} and ThinKV~\citep{ramachandran2026thinkv}; \citet{liu2025holdonto} benchmark eviction policies on reasoning and find that low budgets lengthen traces, and \citet{kim2025notallbits} show that the best memory trade-off between weights, KV precision and generation length depends on model scale. These works propose and evaluate compression methods. We instead use a deliberately simple cache to characterize the \emph{failure process}---its length dependence, onset time and form---and to identify its mechanistic cause; our findings help explain why outlier-aware and layer-adaptive schemes work.
+
+\paragraph{Quantization of reasoning models.} \citet{liu2025quanthurts} study weight, activation and KV quantization of reasoning models (including Qwen3-8B) and find that 4-bit KV caches are near-lossless with good algorithms while 3-bit caches lose accuracy, with model size, model origin and task difficulty as key determinants. Several recent studies analyze \emph{how} weight-quantized reasoning models fail. \citet{alimaskina2026extreme} show that 2-bit Qwen3 models produce repetitive loops, budget exhaustion and unclosed reasoning, and recover accuracy with loop detection and FP16 fallback. \citet{lian2026inflates} document chain-of-thought token inflation with increased semantic repetition under INT4/INT3. \citet{lotfi2026thinklonger} find that quantized models over-sample overthinking markers such as ``wait'' and often reach the right answer without committing to it. Our study isolates the KV cache, adds a time-to-event view of loop onset, and finds a different signature: under KV quantization, loops are predominantly short-period lexical stutter, and overthinking markers rise only slightly.
+
+\paragraph{Degeneration, overthinking and outliers.} Long-CoT models are known to over-verify~\citep{chen2024overthinking}, and neural text generation is prone to repetition~\citep{holtzman2020curious}. Attention sinks~\citep{xiao2024streamingllm} and massive activations~\citep{sun2024massive}---a few input-independent, extremely large activations that concentrate attention on specific tokens---are a plausible origin of the outsized first-layer keys we identify.
+
+%=====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_method.pdf}
+  \caption{\textbf{Setup.} New keys (post-RoPE) and values are quantized as they are written to the paged KV cache; every later decoding step attends over the quantized history. Generation uses vLLM; we then analyze accuracy, length and loop onset per trace, and probe attention distortion with teacher forcing.}
+  \label{fig:method}
+\end{figure}
+
+\paragraph{Models and decoding.} We use Qwen3-8B (36 layers) and Qwen3-14B (40 layers)~\citep{yang2025qwen3}, both with 8 KV heads of dimension 128, in thinking mode with the recommended sampling settings (temperature 0.6, top-$p$ 0.95, top-$k$ 20) and a generation budget of 32{,}768 tokens. Each (problem, sample) pair has a fixed per-request seed shared across precisions.
+
+\paragraph{Benchmarks.} AIME 2024 (30 problems) and AIME 2025 (30; parts I and II), with 8 samples per problem, and GPQA-Diamond~\citep{rein2024gpqa} (198 four-way multiple-choice questions, options shuffled with a fixed seed), with 2 samples per question: 876 traces per configuration. Answers are graded only from text after \texttt{</think>}, from the last \texttt{\textbackslash boxed\{\}}; AIME answers are compared as integers (with a symbolic-equivalence fallback), GPQA by letter. A trace that exhausts the budget is graded incorrect.
+
+\paragraph{KV-cache precisions.} \emph{BF16} is the baseline. \emph{FP8} uses vLLM's native E4M3 KV cache (\texttt{kv\_cache\_dtype=fp8\_e4m3}, default unit scales, no calibration). \emph{INT-$b$} ($b{\in}\{4,3,2\}$) is \emph{simulated}: we patch the cache-write path so that every new key (after RoPE) and value vector is quantized and immediately dequantized before being stored, using asymmetric round-to-nearest with a per-token, per-KV-head min/max over groups of 32 channels (a scale and zero per group; counted as FP16, i.e.\ $b{+}1$ effective bits per element; the simulation keeps them in FP32, and rounding them to FP16 changes reconstruction error by $<$0.01\%). All subsequent attention reads (Fig.~\ref{fig:method}) therefore see exactly the values a real INT-$b$ cache of this format would return; only memory savings and kernel speed are not realized.
+
+\paragraph{Validating the simulation.} Because the quantizer is injected into the serving engine, we checked that it changes nothing except the cached values (script \texttt{verify\_quant.py}). (i)~\emph{Quantizer:} against an independently written float64 reference, every element maps to a nearest quantization level (100\%; the only disagreements are exact ties, where \texttt{torch.round} rounds half-to-even), error is ${\le}\,\tfrac12$ step before the BF16 cast, no group uses more than $2^b$ levels, and outputs are independent of batch composition. (ii)~\emph{Cache contents:} re-reading vLLM's paged cache after every write (all 36 layers, prefill and decode, 9{,}324 writes) gives stored values identical to $Q(\text{raw K/V})$ (max abs.\ difference 0), and identical to raw BF16 for layers excluded by the ablation. vLLM's only attention paths that bypass the cache (decode-context-parallel and encoder attention) are inactive for these models. (iii)~\emph{No-op control:} with the patch installed but every layer excluded, teacher-forced log-likelihoods on 4 BF16 traces (12k tokens) and 256-token greedy continuations are bit-identical to unpatched BF16. (iv)~\emph{Independent reimplementation:} a separate HuggingFace implementation (eager attention over the full sequence, K/V quantized post-RoPE by a second quantizer) reproduces vLLM's NLL increase over BF16 on the same tokens: INT8 $-0.0001$ vs.\ $-0.0003$, INT4 $+0.022$ vs.\ $+0.022$, INT3 $+0.151$ vs.\ $+0.153$, INT2 $+1.049$ vs.\ $+1.045$ nats/token (per-token correlation 0.88--0.999). INT8 is indistinguishable from BF16, so the harness itself adds no measurable error; degradation appears only as bits are removed. This per-token grouping is deliberately simple; KIVI-style per-channel keys or outlier handling would likely shift the thresholds we report (\S\ref{sec:limits}).
+
+\paragraph{Infrastructure.} All generation runs on a single NVIDIA H100-80GB with vLLM 0.15.1 (prefix caching and CUDA graphs on). For reference, BF16 runs took 133 (8B) and 183 minutes (14B), and FP8 runs 88 and 107 minutes ($1.5$--$1.7\times$ faster, from doubled KV capacity).
+
+\paragraph{Problem length classes.} To ask whether degradation depends on trace length without conditioning on the outcome of the quantized run (long quantized traces are long \emph{because} they fail), we bucket every trace by the \emph{reference length} of its problem: the median length of that model's BF16 traces for the problem. This is a per-problem difficulty measure computed only from the baseline.
+
+\paragraph{Loop detection.} A trace is \emph{truncated} if it hits the budget. We call a truncated trace a \emph{loop} if its final 2{,}048 tokens are periodic (the token sequence matches itself shifted by some period $p{\le}1024$ at ${\ge}95\%$ of positions) or more than half of its trailing 32-grams are repeats. For time-to-event analysis we define the \emph{loop onset} as the first 2{,}048-token window (stride 256) in which at least 50\% of 32-grams repeat earlier ones in the window and after which every window remains repetitive.
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{\textbf{Main results.} Accuracy (\%) and change vs.\ the same model's BF16 run ($\Delta$, points; $^{\ast}$: 95\% paired cluster-bootstrap CI over problems excludes 0). Median generated length, truncation rate (\%) and loop rate (\%) over all 876 traces. ``bits'' counts the per-group FP16 scale and zero.}
+  \label{tab:main}
+  \input{tables/main.tex}
+\end{table}
+
+\subsection{Precision regimes, and how they shift with scale}
+
+Table~\ref{tab:main} summarizes accuracy. Our BF16 baselines are in line with published Qwen3 thinking-mode results (8B: AIME'24 76.7\%, AIME'25 65.8\%, GPQA-D 60.6\%; 14B: 80.8\%, 68.3\%, 64.9\%).
+
+\textbf{FP8 is free.} For Qwen3-8B, FP8 changes accuracy by $-0.4$ (AIME) and $-0.5$ points (GPQA); for Qwen3-14B by $+0.4$ and $-2.5$. All four differences are inside noise (paired $p{\ge}0.2$), and loop rates are unchanged, while FP8 runs $1.5$--$1.7\times$ faster.
+
+\textbf{Qwen3-8B: INT4 is a small, silent tax.} INT4 lowers accuracy by $3.5$ (AIME) and $4.3$ points (GPQA). Neither benchmark alone reaches significance (AIME $p{=}0.13$, GPQA $p{=}0.07$), but pooled over all 258 problems the drop is $-4.1$ points (95\% CI $[-7.8,-0.4]$, $p{=}0.03$). INT4 does \emph{not} increase truncation (4.3\% vs.\ 5.0\%) or loops (0.5\% vs.\ 0.9\%): the extra failures are traces that terminate normally with a wrong answer (\S\ref{sec:taxonomy}).
+
+\textbf{Qwen3-8B: INT3 collapses; INT2 is unusable.} INT3 loses 42.5 points on AIME and 22.2 on GPQA, with 32\% of traces truncated and 30\% looping. INT2 produces no correct answers: virtually every trace degenerates into a loop within the first few hundred tokens.
+
+\textbf{Qwen3-14B has about one more bit of headroom.} At INT4, Qwen3-14B is indistinguishable from BF16 ($+0.4$ and $+0.3$ points). At INT3 it loses $6.5$ points on AIME (95\% CI $[-10.6,-2.3]$, $p{=}0.004$) and nothing on GPQA ($+0.3$), with a loop rate of 0.9\% (BF16: 0.5\%) and unchanged truncation. In other words, 14B at INT3 looks like 8B at INT4: a modest, silent penalty concentrated on the hardest problems, rather than a collapse. Section~\ref{sec:mech} traces this difference to a single layer.
+
+\subsection{Degradation depends on problem length}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_acc_vs_len.pdf}
+  \caption{\textbf{Accuracy vs.\ problem length class} (median BF16 trace length for the problem). Shaded bands: 95\% bootstrap CIs. FP8 tracks BF16 everywhere. For Qwen3-8B, INT3 is moderately degraded on short problems but collapses on problems that need ${\ge}8$k tokens; for Qwen3-14B, INT3 departs from BF16 only on 12--24k-token problems.}
+  \label{fig:acc_len}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{\textbf{Accuracy (\%) by problem length class.} Classes are defined by the median BF16 trace length of each problem (italic rows: number of traces per class for each configuration).}
+  \label{tab:buckets}
+  \input{tables/buckets.tex}
+\end{table}
+
+Figure~\ref{fig:acc_len} and Table~\ref{tab:buckets} resolve accuracy by problem length class. For Qwen3-8B INT3 the penalty is strongly length-dependent: on problems that BF16 solves in under 8k tokens INT3 retains roughly three-quarters of BF16 accuracy (68\% vs.\ 89\% and 66\% vs.\ 82\%), but in the 8--12k class it falls to 31\% (vs.\ 69\%), and on 16--24k problems to 3\% (vs.\ 60\%). Qwen3-14B INT3 shows a much weaker version of the same pattern: it matches BF16 below 12k tokens (91\% vs.\ 90\%, 84\% vs.\ 83\%, 64\% vs.\ 67\%) and falls behind only on 12--16k (65\% vs.\ 77\%) and 16--24k problems (59\% vs.\ 67\%).
+
+To test the trend formally we fit a logistic model $\Pr(\text{correct}) = \sigma(\beta_0 + \beta_Q Q + \beta_L \log_2 L + \beta_{QL}\, Q \log_2 L + \beta_{\text{bench}})$ on BF16 vs.\ each precision, where $Q$ indicates the quantized run and $L$ is the problem's reference length, with standard errors clustered by problem (Table~\ref{tab:glm}). For 8B INT3 the interaction is significantly negative ($\beta_{QL}{=}-0.52$ per doubling of length, $p{=}0.007$): the odds penalty grows by a factor of ${\approx}1.7$ with each doubling of required reasoning length. The 14B INT3 interaction has the same sign but is a third as large and not significant ($-0.17$, $p{=}0.12$). For INT4 and FP8 no term is significant for either model; with 60 AIME problems we cannot distinguish a small uniform penalty from a mildly length-dependent one.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{\textbf{Length interaction.} Logistic regression of correctness on quantization indicator $Q$, $\log_2$ reference length, their interaction and benchmark; problem-clustered standard errors.}
+  \label{tab:glm}
+  \input{tables/glm.tex}
+\end{table}
+
+\subsection{When do reasoning loops begin?}
+\label{sec:loops}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_survival.pdf}
+  \caption{\textbf{Loop-free survival} (Kaplan--Meier; loop onset as defined in \S\ref{sec:setup}, censored at trace end). Every configuration except 8B INT3/INT2 remains ${\ge}94\%$ loop-free through 32k tokens. 8B INT3 is nearly loop-free for the first ${\sim}6$k tokens and then loses traces at a steady rate; 8B INT2 traces loop almost immediately. Qwen3-14B INT3 (right) stays 97\% loop-free.}
+  \label{fig:survival}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{\textbf{Loop onset.} Share of traces with a detected loop onset; 10th percentile and median onset position among looping traces (shown only with ${\ge}10$ events); Kaplan--Meier loop-free probability $S(t)$ at 8k and 16k generated tokens.}
+  \label{tab:loops}
+  \input{tables/loops.tex}
+\end{table}
+
+Accuracy buckets show \emph{that} long problems fail; survival analysis shows \emph{when} in the trace the failure begins. We treat loop onset as a time-to-event outcome and estimate Kaplan--Meier curves (Fig.~\ref{fig:survival}, Table~\ref{tab:loops}). Under BF16, FP8 and INT4, and for Qwen3-14B even under INT3, loops are rare at every position (${\le}1\%$ of traces). Under 8B INT3, the loop-free fraction is 92\% at 8k tokens, 60\% at 16k and 20\% at 32k; the earliest decile of loop onsets occurs at ${\approx}6.4$k tokens and the median at ${\approx}12.3$k. There is thus a ``grace period'' during which INT3 reasons nearly normally, after which traces enter loops at a roughly constant hazard. The finished-trace curves in Fig.~\ref{fig:lenhist} tell the same story from the other side: 8B INT3 and INT2 curves plateau far below 100\%, while every other configuration, including Qwen3-14B INT3, reaches BF16's plateau. This is the critical-length behavior posited in our hypothesis---but it appears only when cache precision is low enough relative to the model's tolerance.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_lenhist.pdf}
+  \caption{\textbf{Cumulative share of traces that have finished (emitted EOS) by a given length.} The gap between a curve's plateau and 100\% is the truncation rate. 8B INT3 curves flatten early: a large fraction of traces never finishes. Qwen3-14B INT3 finishes slightly later than BF16 on AIME but reaches the same plateau.}
+  \label{fig:lenhist}
+\end{figure}
+
+%=====================================================================
+\section{Failure Taxonomy}
+\label{sec:taxonomy}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig5_taxonomy.pdf}
+  \caption{\textbf{Failure taxonomy.} Every trace is assigned to exactly one category. Loops are split by the period of the repeating unit in the final 4k tokens. The first sign of degradation is extra \emph{wrong final answers} (8B INT4, 14B INT3); only at lower relative precision (8B INT3/INT2) do short- and medium-period loops dominate.}
+  \label{fig:taxonomy}
+\end{figure}
+
+We assign every trace to one mutually exclusive category (Fig.~\ref{fig:taxonomy}): \emph{correct}; \emph{wrong final answer} (normal termination); \emph{budget exhausted, non-repetitive} (truncated without a detectable loop---the closest proxy for open-ended self-doubt or over-exploration); \emph{loop} (truncated and periodic), split by period; and \emph{other} (terminated without an extractable answer).
+
+\paragraph{The first failures are silent.} Relative to BF16, 8B INT4 raises the share of wrong final answers by 4.6 points (28.4\%$\to$33.0\%) and 14B INT3 by 4.6 points (24.7\%$\to$29.2\%), while non-repetitive budget exhaustion and loops stay flat or fall. These failures are invisible to cheap runtime monitors (length caps, repetition detectors): the trace looks like a normal solution (Fig.~\ref{fig:examples}c). Across both models, degradation thus proceeds in the same order as precision falls: first silent errors, then loops.
+
+\paragraph{Loops are lexical, not semantic.} The natural picture of a ``thinking collapse'' is a model trapped in self-doubt, re-verifying the same step indefinitely, and for \emph{weight}-quantized reasoning models \citet{lotfi2026thinklonger} indeed find that overthinking markers such as ``wait'' are over-sampled. Under KV quantization we find only weak evidence for this. Under 8B INT3, non-repetitive budget exhaustion \emph{decreases} (2.4\% vs.\ 4.1\%), and the frequency of self-doubt markers (``wait'', ``let me check'', \dots) per 1k words rises only modestly (AIME: 16.0 vs.\ 14.2 under BF16, and 14.9 under INT4). Instead, the loops are short: Fig.~\ref{fig:period} shows that 91\% of 8B INT3 loops have a period of at most 64 tokens and 62\% at most 16---phrases such as ``let me let me'' or a repeated digit---while only 9\% exceed 64 tokens (paragraph-level cycles such as Fig.~\ref{fig:examples}b). INT2 is even more concentrated at short periods. Repetitive loops have also been reported for 2-bit \emph{weight} quantization of Qwen3~\citep{alimaskina2026extreme}; our results show that KV-cache noise alone is sufficient to produce them, and that they set in only after a substantial stretch of normal reasoning (\S\ref{sec:loops}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.6\linewidth]{figures/fig7_period.pdf}
+  \caption{\textbf{Loop period} (length of the repeating unit in the final 4k tokens of looping Qwen3-8B traces). Quantization-induced loops are predominantly short-period lexical stutter rather than paragraph-level re-verification cycles.}
+  \label{fig:period}
+\end{figure}
+
+\paragraph{Premature termination is a secondary mode.} We call a finished trace \emph{early} if it is shorter than half its problem's BF16 reference length. Early stops are rare under BF16 (${\le}0.5\%$) but reach 3.1\% (AIME) and 8.8\% (GPQA) under 8B INT3, and these early answers are mostly wrong (Table~\ref{tab:premature}). Moreover, even 8B INT3 traces that finish at a normal length are markedly less accurate than BF16 (AIME: 51\% vs.\ 78\%), so collapse coexists with a substantial silent-error component. For Qwen3-14B, early stops stay at ${\le}2.3\%$ in every configuration.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{\textbf{Premature termination.} ``Early stop'': finished traces shorter than half the BF16 reference length of their problem, as \% of all traces; accuracy of early-stopped (with count) vs.\ other finished traces.}
+  \label{tab:premature}
+  \input{tables/premature.tex}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig8_examples.pdf}
+  \caption{\textbf{Real excerpts} (Qwen3-8B). (a) INT3: coherent reasoning for ${\sim}13.5$k tokens, then collapse into a one-token-period loop that runs to the budget. (b) INT3: a rarer paragraph-level cycle. (c) INT4: a normal-looking solution that terminates with a wrong answer on a problem BF16 solves in 8/8 samples. (d) INT2: degeneration within the first few hundred tokens.}
+  \label{fig:examples}
+\end{figure}
+
+%=====================================================================
+\section{Mechanism: Where Does the Noise Bite?}
+\label{sec:mech}
+
+Why does the same 3-bit cache collapse Qwen3-8B but barely affect Qwen3-14B? We answer with three teacher-forced probes (HF Transformers, BF16 weights), each implemented as a custom attention function that sees post-RoPE keys and the exact query vectors.
+
+\paragraph{Probe 1: attention along each model's own traces.} For a length-stratified subset of traces from each configuration (40 per precision for 8B, 24 for 14B), we replay the trace with its own cache precision and, every 512 tokens, record attention entropy and the distortion $\mathrm{KL}(p_{\text{BF16}}\,\|\,p_Q)$ between attention computed with exact and with quantized keys for the same query (Fig.~\ref{fig:entropy}). Two observations. First, per-step distortion is set by the precision and is nearly \emph{flat} along the trace: for 8B INT3 it is 0.36 nats in the first 4k tokens and 0.40 at 16--32k; for INT4, 0.066 and 0.077. Only FP8 distortion grows with position (0.008$\to$0.023), and it remains $3\times$ below INT4 throughout. The length dependence of collapse is therefore not caused by attention getting noisier with context; it is consistent with a roughly constant per-step corruption whose consequences \emph{accumulate} as the model conditions on more of its own output. Second, at INT4 and INT3, 8B's distortion is 1.6--2$\times$ 14B's (INT3: 0.36--0.43 vs.\ 0.17--0.20 nats; INT4: 0.07--0.08 vs.\ 0.04--0.05), whereas FP8 distortion is the same for both.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig6_entropy.pdf}
+  \caption{\textbf{Attention along each configuration's own traces} (teacher forcing with the trace's cache precision; mean over layers and heads, 2k-token bins). Top: attention entropy. Bottom: distortion KL$(p_{\text{BF16}}\,\|\,p_Q)$ for the same query vectors (log scale; zero for BF16 by construction). Distortion is set by precision and is nearly constant along the trace; at INT4 and INT3, Qwen3-8B's is 1.6--2$\times$ Qwen3-14B's.}
+  \label{fig:entropy}
+\end{figure}
+
+\paragraph{Probe 2: matched traces, layer by layer.} To compare models without confounding by what each generated, we take 32 length-stratified BF16 traces per model and, in a single forward pass with exact keys and values, apply every quantizer to the cached K/V at each layer, measuring at query positions every 1{,}024 tokens the relative key and value error, attention KL and the relative error of the attention output. The relative quantization error is \emph{identical} across models (INT3: $\|K{-}\hat K\|/\|K\|{=}0.212$ for 8B vs.\ $0.210$ for 14B; INT4: $0.099$ vs.\ $0.098$), yet mean attention KL differs by $2\times$ (INT3: 0.37 vs.\ 0.19 nats). Figure~\ref{fig:layers}a shows where: in Qwen3-8B, layer 0 has an INT3 attention KL of \textbf{5.2 nats}, against 0.65 for 14B's layer 0 and a median of ${\approx}0.2$ elsewhere; layers 5 and 4 are the next worst (0.90, 0.52). At INT4 the same layer is again the outlier (0.85 vs.\ 0.29 nats).
+
+\paragraph{Probe 3: logit signal-to-quantization-noise.} Attention is perturbed through the logits: quantizing keys adds $\delta_{ij} = q_i^\top(\hat k_j - k_j)/\sqrt{d}$ to logit $\ell_{ij}$, and softmax is sensitive to $\delta$ relative to the spread of $\ell$. On 2k-token prefixes of the same BF16 traces we measure, per layer, the ratio of the across-key standard deviation of the logits to that of the perturbation. In Qwen3-8B's layer 0 this ratio is \textbf{0.98} under INT3 (2.5 under INT4): the quantization noise in the logits is as large as the signal. In Qwen3-14B's layer 0 it is 2.4 (3.4), and the median layer in both models sits at 3.6--4.0 (7.7--8.6) (Fig.~\ref{fig:layers}b). The cause is visible in the keys: the mean key norm in 8B's layer 0 is 145, against 72 in 14B's layer 0 and ${\approx}23$ in a typical layer of either model. Large keys reflect a few massive channels: on the same prefixes, 98.7\% of the key energy in 8B's layer 0 lies in just 4 of its 128 channels, and the largest channel of a token's key is on average $437\times$ its median channel, versus 92.6\% and $181\times$ for 14B's layer 0 and 36--38\% and $12$--$14\times$ for the median layer of either model. Under per-token min/max grouping these channels set the quantization step for their whole group, so the remaining channels---which carry most of the query-dependent signal---are quantized coarsely. This is the outlier-channel phenomenon that motivates per-channel key quantization~\citep{liu2024kivi,hooper2024kvquant} and channel-wise precision boosts~\citep{xia2025kitty,zhang2025mixkvq}, here concentrated in a single layer, consistent with massive activations in early layers~\citep{sun2024massive}. Layers 4 and 5 of Qwen3-8B, the next-worst by distortion, also have elevated concentration (79\% and 67\%). The three worst-SNR layers of 8B (0, 5, 4) are exactly its three worst-KL layers.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig9_layers.pdf}
+  \caption{\textbf{Where the noise bites} (matched BF16 traces, all quantizers applied to the same keys/values). (a) Per-layer attention KL. (b) Per-layer ratio of logit spread to quantization-induced logit noise (dotted line: ratio 1). Qwen3-8B's layer 0 is an extreme outlier: under INT3 its logit noise equals its signal, producing $8\times$ the attention distortion of Qwen3-14B's layer 0.}
+  \label{fig:layers}
+\end{figure}
+
+\paragraph{Causal test: protect one layer.} The probes identify layer 0 as the locus of damage in Qwen3-8B, but they are correlational. We therefore re-ran the full Qwen3-8B INT3 generation sweep (876 traces, identical per-request seeds) with the KV cache of a \emph{single} layer left in BF16 and every other layer at INT3. As a control we protect layer 18, a mid-depth layer with typical distortion, at identical memory cost (1 of 36 layers, 2.8\% of the cache). Table~\ref{tab:ablation} shows the result. Protecting layer 0 raises accuracy from 28.7\% to 55.8\% on AIME and from 38.4\% to 53.3\% on GPQA ($+17.7$ points pooled, 95\% CI $[+13.1,+22.5]$, $p{<}0.001$), recovering 64\% and 67\% of the gap to BF16, and cuts the loop rate from 30.3\% to 1.8\%---close to BF16's 0.9\%---with truncation back at BF16 levels (5.4\% vs.\ 5.0\%). Protecting layer 18 has no measurable effect ($+1.0$ points, $p{=}0.57$; loops 31.4\%). The remaining gap to BF16 consists almost entirely of \emph{silent} wrong answers (39.7\% of traces vs.\ 28.4\% under BF16), consistent with the residual low-SNR layers (5 and 4) in Fig.~\ref{fig:layers}b. Layer 0 is thus the trigger of the loop collapse, while the silent-error component is spread over several layers.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{\textbf{Causal ablation} (Qwen3-8B, all 876 traces, same seeds). One layer's KV cache kept in BF16, all others INT3. $\Delta$: pooled accuracy change vs.\ INT3 on all layers, with 95\% paired cluster-bootstrap CI over problems.}
+  \label{tab:ablation}
+  \input{tables/ablation.tex}
+\end{table}
+
+%=====================================================================
+\section{Discussion}
+
+\paragraph{Practical guidance.} For long-CoT serving, FP8 KV caches appear to be a free $1.5$--$1.7\times$ throughput gain on these models. Below 8 bits, robustness is model-specific: simple group-wise INT4 is lossless for Qwen3-14B but costs Qwen3-8B a few points, \emph{silently}---the failures cannot be caught by monitoring loops or truncations and must be validated with end-task accuracy on long problems. Per-layer logit signal-to-quantization-noise, measured on a handful of prefixes, flagged the layer whose protection removed INT3's loop collapse in Qwen3-8B at a cost of 2.8\% of the cache. This complements layer-adaptive allocation schemes~\citep{li2025kvtuner,liu2026pmkvq}, which our results support for long-CoT decoding. We caution, however, that we validated the diagnostic only for ranking layers within one model and one cache format; \citet{li2026breadthkv} report that offline attention error does not reliably predict end-to-end accuracy when choosing bit-widths, so end-task validation on long problems remains necessary.
+
+\paragraph{Why short problems survive.} Per-step attention distortion is roughly constant along a trace, yet failures concentrate on long problems and loop onsets appear after a ${\sim}6$k-token grace period. This is consistent with small per-step corruptions that compound as the model increasingly conditions on a long, self-generated, already-perturbed history. An important caveat is that trace position and problem difficulty are confounded: long traces occur on hard problems. Our reference-length bucketing controls for outcome leakage but not for this confound; the survival analysis partially disentangles it by measuring \emph{when} loops start within a trace.
+
+\paragraph{Revisiting the hypothesis.} Our data support the existence of a critical trace length beyond which KV quantization triggers loops---but only when quantization noise is large relative to the model's tolerance, and the triggered loops are mostly lexical degeneration rather than self-doubt spirals. Closer to the tolerance boundary (8B INT4, 14B INT3) the dominant effect is a silent accuracy tax.
+
+%=====================================================================
+\section{Limitations}
+\label{sec:limits}
+\begin{itemize}
+  \item \textbf{Simulated integer caches.} INT-$b$ caches are simulated by quantize--dequantize on write. This reproduces the numerics of a round-to-nearest per-token group-wise cache, but not the kernels of any particular system; stronger schemes---per-channel keys and residual windows~\citep{liu2024kivi}, outlier handling~\citep{hooper2024kvquant}, rotations~\citep{ashkboos2024quarot,muller2026kvarn}, channel-wise precision boosts~\citep{xia2025kitty,zhang2025mixkvq} or progressive mixed precision~\citep{liu2026pmkvq}---report near-lossless reasoning accuracy at 2--4 bits and would move the thresholds we report. Our results characterize \emph{how} a naive cache fails, and our mechanism suggests these schemes succeed largely by neutralizing outlier key channels; we did not evaluate them.
+  \item \textbf{Uncalibrated FP8.} FP8 uses unit scales; calibrated per-layer scales could only help.
+  \item \textbf{Models and benchmarks.} Two models from one family (prior work covers more families~\citep{liu2025quanthurts}); we attribute the 8B/14B gap to a layer-specific property, not to parameter count as such. 60 AIME problems limit the power to detect effects below ${\sim}4$ points. Qwen3-14B INT2 was not run.
+  \item \textbf{Confounding of length and difficulty} (see Discussion).
+  \item \textbf{Heuristic detectors.} Loop and onset detectors use fixed thresholds; categories are mutually exclusive by construction and priority order.
+  \item \textbf{Probes and ablation.} Attention probes use teacher forcing on a subset of traces (24--40 per configuration) and short prefixes for the logit analysis. The layer ablation was run for Qwen3-8B INT3 with a single control layer; we did not search over layer subsets.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion}
+
+Long chain-of-thought reasoning writes and re-reads its own long context, which makes it a distinct stress test for KV-cache quantization. Across 7{,}884 reasoning traces from two model sizes we find that FP8 is free; that as precision falls, failures progress from silent wrong answers to a length-dependent collapse into short-period lexical loops after a ${\sim}6$k-token grace period; and that where a model sits on this progression is governed less by quantization error itself, which is the same for both models, than by how sensitive particular layers are to it---for Qwen3-8B, chiefly a first layer with outsized keys, whose protection alone removes the collapse.
+We hope these length-resolved measurements, the survival framing and the released traces help the community evaluate KV compression on the workloads where it matters most.
+
+\paragraph{Reproducibility.} Code (generation, simulated quantization, analysis, probes, figures and tables) and all generated traces are available at \url{TODO-repository-URL}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

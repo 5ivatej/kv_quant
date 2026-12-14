@@ -1,0 +1,3 @@
+model_tag,mode,cat,pct
+smoke,bf16,budget exhausted: non-repetitive (self-doubt / over-exploration),100.0
+smoke,int4,budget exhausted: non-repetitive (self-doubt / over-exploration),100.0

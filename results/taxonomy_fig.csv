@@ -1,0 +1,49 @@
+model_tag,mode,tax,n
+qwen3-14b,int4,Correct,618
+qwen3-14b,bf16,Correct,615
+qwen3-14b,fp8,Correct,607
+qwen3-8b,int2,"Loop, period ≤16 tok",597
+qwen3-14b,int3,Correct,585
+qwen3-8b,bf16,Correct,582
+qwen3-8b,fp8,Correct,578
+qwen3-8b,int4,Correct,548
+qwen3-8b,int3,Wrong final answer,296
+qwen3-8b,int3,Correct,290
+qwen3-8b,int4,Wrong final answer,289
+qwen3-8b,int2,"Loop, period >16 tok",279
+qwen3-14b,int3,Wrong final answer,256
+qwen3-8b,bf16,Wrong final answer,249
+qwen3-8b,fp8,Wrong final answer,242
+qwen3-14b,fp8,Wrong final answer,231
+qwen3-14b,int4,Wrong final answer,223
+qwen3-14b,bf16,Wrong final answer,216
+qwen3-8b,int3,"Loop, period ≤16 tok",153
+qwen3-8b,int3,"Loop, period >16 tok",112
+qwen3-8b,fp8,"Budget exhausted, non-repetitive",48
+qwen3-14b,bf16,"Budget exhausted, non-repetitive",38
+qwen3-8b,bf16,"Budget exhausted, non-repetitive",36
+qwen3-14b,fp8,"Budget exhausted, non-repetitive",35
+qwen3-8b,int4,"Budget exhausted, non-repetitive",34
+qwen3-14b,int4,"Budget exhausted, non-repetitive",33
+qwen3-14b,int3,"Budget exhausted, non-repetitive",26
+qwen3-8b,int3,"Budget exhausted, non-repetitive",21
+qwen3-8b,fp8,"Loop, period >16 tok",6
+qwen3-14b,int3,"Loop, period ≤16 tok",6
+qwen3-8b,bf16,"Loop, period >16 tok",4
+qwen3-8b,bf16,"Loop, period ≤16 tok",4
+qwen3-8b,int3,Other,4
+qwen3-8b,int4,"Loop, period >16 tok",3
+qwen3-14b,bf16,"Loop, period ≤16 tok",3
+qwen3-14b,bf16,Other,3
+qwen3-14b,int3,"Loop, period >16 tok",2
+qwen3-8b,fp8,"Loop, period ≤16 tok",2
+qwen3-14b,fp8,Other,1
+qwen3-14b,bf16,"Loop, period >16 tok",1
+qwen3-14b,fp8,"Loop, period ≤16 tok",1
+qwen3-14b,fp8,"Loop, period >16 tok",1
+qwen3-14b,int4,Other,1
+qwen3-14b,int4,"Loop, period >16 tok",1
+qwen3-8b,bf16,Other,1
+qwen3-14b,int3,Other,1
+qwen3-8b,int4,"Loop, period ≤16 tok",1
+qwen3-8b,int4,Other,1

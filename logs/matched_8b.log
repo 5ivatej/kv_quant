@@ -1,0 +1,33 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 88.17it/s]
+[matched] gpqa_192#0 L=4071 fp8:kl=7.71e-03 int4:kl=6.57e-02 int3:kl=3.53e-01 int2:kl=1.29e+00
+[matched] gpqa_161#0 L=5396 fp8:kl=8.78e-03 int4:kl=7.27e-02 int3:kl=3.28e-01 int2:kl=1.21e+00
+[matched] aime25_II_03#1 L=10260 fp8:kl=1.09e-02 int4:kl=7.26e-02 int3:kl=3.50e-01 int2:kl=1.22e+00
+[matched] aime25_I_08#6 L=15282 fp8:kl=1.24e-02 int4:kl=7.68e-02 int3:kl=3.87e-01 int2:kl=1.27e+00
+[matched] aime25_I_04#2 L=18339 fp8:kl=1.36e-02 int4:kl=7.25e-02 int3:kl=3.85e-01 int2:kl=1.30e+00
+[matched] aime25_I_06#6 L=24522 fp8:kl=1.52e-02 int4:kl=7.88e-02 int3:kl=4.05e-01 int2:kl=1.32e+00
+[matched] aime24_17#7 L=25915 fp8:kl=1.61e-02 int4:kl=7.33e-02 int3:kl=3.87e-01 int2:kl=1.28e+00
+[matched] aime24_27#7 L=31916 fp8:kl=1.81e-02 int4:kl=7.57e-02 int3:kl=3.98e-01 int2:kl=1.29e+00
+[matched] gpqa_148#0 L=3441 fp8:kl=7.83e-03 int4:kl=7.24e-02 int3:kl=3.64e-01 int2:kl=1.29e+00
+[matched] gpqa_004#0 L=7888 fp8:kl=9.59e-03 int4:kl=7.30e-02 int3:kl=3.47e-01 int2:kl=1.23e+00
+[matched] aime25_II_08#6 L=12041 fp8:kl=1.06e-02 int4:kl=7.23e-02 int3:kl=3.71e-01 int2:kl=1.26e+00
+[matched] aime24_07#7 L=14485 fp8:kl=1.21e-02 int4:kl=7.35e-02 int3:kl=3.65e-01 int2:kl=1.25e+00
+[matched] aime24_05#1 L=19022 fp8:kl=1.40e-02 int4:kl=7.57e-02 int3:kl=3.92e-01 int2:kl=1.28e+00
+[matched] aime25_II_02#0 L=23081 fp8:kl=1.53e-02 int4:kl=7.40e-02 int3:kl=3.90e-01 int2:kl=1.31e+00
+[matched] aime25_I_10#4 L=26227 fp8:kl=1.63e-02 int4:kl=7.44e-02 int3:kl=3.86e-01 int2:kl=1.27e+00
+[matched] aime25_II_12#2 L=32919 fp8:kl=1.85e-02 int4:kl=7.29e-02 int3:kl=3.84e-01 int2:kl=1.25e+00
+[matched] gpqa_021#1 L=4124 fp8:kl=7.79e-03 int4:kl=6.78e-02 int3:kl=3.18e-01 int2:kl=1.21e+00
+[matched] aime25_I_00#6 L=5308 fp8:kl=8.34e-03 int4:kl=6.89e-02 int3:kl=3.28e-01 int2:kl=1.23e+00
+[matched] gpqa_018#0 L=11084 fp8:kl=1.08e-02 int4:kl=7.77e-02 int3:kl=3.76e-01 int2:kl=1.29e+00
+[matched] gpqa_128#0 L=13286 fp8:kl=1.15e-02 int4:kl=7.36e-02 int3:kl=3.71e-01 int2:kl=1.28e+00
+[matched] aime24_17#6 L=16720 fp8:kl=1.29e-02 int4:kl=7.27e-02 int3:kl=3.70e-01 int2:kl=1.26e+00
+[matched] aime24_18#6 L=21116 fp8:kl=1.51e-02 int4:kl=7.45e-02 int3:kl=3.86e-01 int2:kl=1.30e+00
+[matched] aime25_I_11#5 L=25033 fp8:kl=1.58e-02 int4:kl=7.76e-02 int3:kl=3.99e-01 int2:kl=1.28e+00
+[matched] aime25_II_12#5 L=32919 fp8:kl=1.88e-02 int4:kl=7.35e-02 int3:kl=3.92e-01 int2:kl=1.28e+00
+[matched] gpqa_008#1 L=4002 fp8:kl=7.05e-03 int4:kl=6.45e-02 int3:kl=3.09e-01 int2:kl=1.18e+00
+[matched] aime24_12#1 L=6928 fp8:kl=9.65e-03 int4:kl=7.26e-02 int3:kl=3.28e-01 int2:kl=1.27e+00
+[matched] aime25_II_06#0 L=12294 fp8:kl=1.09e-02 int4:kl=7.32e-02 int3:kl=3.58e-01 int2:kl=1.24e+00
+[matched] aime24_08#0 L=12882 fp8:kl=1.13e-02 int4:kl=7.55e-02 int3:kl=3.72e-01 int2:kl=1.27e+00
+[matched] gpqa_121#0 L=16625 fp8:kl=1.27e-02 int4:kl=7.45e-02 int3:kl=3.94e-01 int2:kl=1.27e+00
+[matched] aime25_I_06#0 L=24678 fp8:kl=1.56e-02 int4:kl=7.92e-02 int3:kl=4.14e-01 int2:kl=1.32e+00
+[matched] aime25_II_05#2 L=24825 fp8:kl=1.63e-02 int4:kl=7.58e-02 int3:kl=3.89e-01 int2:kl=1.26e+00
+[matched] aime24_28#3 L=29955 fp8:kl=1.73e-02 int4:kl=7.72e-02 int3:kl=3.98e-01 int2:kl=1.30e+00

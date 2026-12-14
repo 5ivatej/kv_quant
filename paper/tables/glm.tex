@@ -1,0 +1,12 @@
+\begin{tabular}{llrrrr}
+\toprule
+Model & KV & $\beta_{Q}$ & $p$ & $\beta_{Q\times\log_2 L}$ & $p$ \\
+\midrule
+Qwen3-8B & FP8 & -0.017 & 0.843 & -0.015 & 0.859 \\
+Qwen3-8B & INT4-g32 & -0.175 & 0.065 & -0.078 & 0.457 \\
+Qwen3-8B & INT3-g32 & -1.674 & 0.000 & -0.520 & 0.007 \\
+Qwen3-14B & FP8 & -0.133 & 0.125 & +0.125 & 0.078 \\
+Qwen3-14B & INT4-g32 & -0.011 & 0.904 & +0.055 & 0.585 \\
+Qwen3-14B & INT3-g32 & -0.122 & 0.197 & -0.166 & 0.116 \\
+\bottomrule
+\end{tabular}
