@@ -9,7 +9,9 @@
         independent reference: HF transformers, eager full-sequence attention, K/V quantized
         post-RoPE by a separately written quantizer. Same tokens -> NLL should match vLLM's.
 """
-import argparse, json, os, sys
+import argparse, json, os
+from pathlib import Path
+from trace_io import read_jsonl
 os.environ.setdefault("VLLM_ENABLE_V1_MULTIPROCESSING", "0")
 os.environ.setdefault("VLLM_PLUGINS", "")
 import torch
@@ -20,9 +22,10 @@ MODEL = "Qwen/Qwen3-8B"
 
 
 def texts():
-    rows = [json.loads(l) for l in open("runs/qwen3-8b/bf16.jsonl")]
-    rows = [r for r in rows if len(r["token_ids"]) >= T][:N_TRACES]
-    return [r["token_ids"][:T] for r in rows]
+    from itertools import islice
+
+    eligible = (r["token_ids"][:T] for r in read_jsonl("runs/qwen3-8b/bf16.jsonl") if r["n_tokens"] >= T)
+    return list(islice(eligible, N_TRACES))
 
 
 # ---------- independent reference quantizer (integer codes, written without kvq) ----------
@@ -32,8 +35,8 @@ def ref_quant(x, bits, group=32):
     flat = xs.reshape(-1, group)
     lo, hi = flat.min(1).values, flat.max(1).values
     L = 2 ** bits - 1
-    step = torch.where(hi > lo, (hi - lo) / L, torch.full_like(hi, 1e-8))
-    codes = torch.floor((flat - lo[:, None]) / step[:, None] + 0.5).clamp(0, L)
+    step = ((hi - lo) / L).clamp_min(1e-8)
+    codes = torch.round((flat - lo[:, None]) / step[:, None]).clamp(0, L)
     return (codes * step[:, None] + lo[:, None]).reshape(xs.shape), codes, step
 
 
@@ -47,18 +50,21 @@ def unit():
     x = x.to(torch.bfloat16)
     for b in (8, 4, 3, 2):
         y = kvq.fake_quant_int(x, b, 32)
-        r, codes, step = ref_quant(x, b)
-        xf = x.double()
-        err = (y.double() - xf).abs().reshape(-1, 32)
-        # bound: RTN error <= step/2 (+ bf16 output rounding of the dequantized value)
-        bound = step[:, None] / 2 + xf.abs().reshape(-1, 32) * 2 ** -8 + 1e-6
+        r, _, step = ref_quant(x, b)
+        before_cast = kvq.fake_quant_int(x.float(), b, 32)
+        xf = x.double().reshape(-1, 32)
+        err = (before_cast.double().reshape_as(xf) - xf).abs()
+        # Account for cancellation and division in the simulator's FP32 round trip.
+        tolerance = 8 * torch.finfo(torch.float32).eps * xf.abs().amax(dim=-1, keepdim=True).clamp_min(1)
+        bound = step[:, None] / 2 + tolerance
         lv = torch.tensor([g.unique().numel() for g in y.reshape(-1, 32)[:5000]])
         # per-token independence: quantizing tokens one-at-a-time gives identical results
         y1 = torch.cat([kvq.fake_quant_int(x[i:i + 1], b, 32) for i in range(64)])
         res[f"int{b}"] = dict(
             max_abs_diff_vs_reference=float((y.double() - r.to(torch.bfloat16).double()).abs().max()),
             frac_elems_differ_vs_reference=float((y != r.to(torch.bfloat16)).float().mean()),
-            error_within_half_step=bool((err <= bound).all()),
+            error_within_half_step_before_cast=bool((err <= bound).all()),
+            output_matches_bf16_cast=bool(torch.equal(before_cast.to(x.dtype), y)),
             max_levels_per_group=int(lv.max()), allowed_levels=2 ** b,
             batch_independent=bool(torch.equal(y1, y[:64])),
             shape_dtype_ok=(y.shape == x.shape and y.dtype == x.dtype),
@@ -68,60 +74,111 @@ def unit():
     res["constant_input_exact"] = bool(torch.equal(kvq.fake_quant_int(c, 3, 32), c))
     res["parse"] = {m: [list(kvq.parse_mode(m)), sorted(kvq.parse_skip(m))]
                     for m in ["int4", "int3", "int3_skip0", "int3_g32_skip0-1", "int2", "fp8", "bf16"]}
+    expected = {
+        "int3_skipk0": ((False, True), (True, True)),
+        "int3_skipv0": ((True, False), (True, True)),
+        "int3_skip0": ((False, False), (True, True)),
+        "int3_onlyk0": ((True, False), (False, False)),
+        "int3_onlyv0": ((False, True), (False, False)),
+        "int3_only0": ((True, True), (False, False)),
+    }
+    for mode, layers in expected.items():
+        policy = kvq.cache_policy(mode)
+        for layer, (use_k, use_v) in zip((0, 18), layers):
+            k, v = kvq.quantize_kv(policy, lambda a: kvq.fake_quant_int(a, 3), layer, x[:8], x[8:16])
+            assert torch.equal(k, kvq.fake_quant_int(x[:8], 3) if use_k else x[:8]), mode
+            assert torch.equal(v, kvq.fake_quant_int(x[8:16], 3) if use_v else x[8:16]), mode
+    res["layer_kv_policies_passed"] = list(expected)
+    fp8 = kvq.make_quantizer("fp8_sim")
+    fp8_input = torch.tensor([-512, -448, -1.2, 0, 1.2, 448, 512], dtype=torch.bfloat16)
+    assert fp8(fp8_input).tolist() == [-448, -448, -1.25, 0, 1.25, 448, 448]
+    example = torch.tensor([[[[0., 1., 2., 3., 4., 5., 7., 1024.]]]], dtype=torch.bfloat16)
+    mask = example == 1024
+    assert torch.equal(kvq.fake_quant_int(example, 3, 8, preserve=mask), example)
+    assert torch.equal(kvq.fake_quant_int(example, 3, 8, preserve=torch.ones_like(mask)), example)
+    assert torch.equal(kvq.fake_quant_int(example, 3, 8, preserve=torch.zeros_like(mask)),
+                       kvq.fake_quant_int(example, 3, 8))
+    res["outlier_range_controls_passed"] = True
+    for b in (8, 4, 3, 2):
+        row = res[f"int{b}"]
+        assert all(row[k] for k in ("error_within_half_step_before_cast", "output_matches_bf16_cast",
+                                    "batch_independent", "shape_dtype_ok", "nan_free")), row
+        assert row["max_levels_per_group"] <= row["allowed_levels"], row
+    assert res["constant_input_exact"]
     return res
 
 
 # ------------------------------------------- vLLM -------------------------------------------
-def run_vllm(mode, eager, record):
+def run_vllm(mode, eager, record, revision):
     import kvq
-    kvq.patch_vllm(mode if mode != "bf16" else "bf16")
-    rec = {"calls": 0, "prefill_calls": 0, "decode_calls": 0, "max_err": 0.0, "skip_max_err": 0.0,
-           "layers_seen": set()}
+    if record and (not eager or mode == "fp8"):
+        raise ValueError("Cache readback requires --eager and BF16 storage; use fp8_sim for simulated FP8")
+    kvq.patch_vllm(mode, required_backend="FLASH_ATTN")
+    checks = {}
+    phase = None
     if record:
         from vllm.v1.attention.backends.flash_attn import FlashAttentionImpl
         patched = FlashAttentionImpl.do_kv_cache_update
         qfn = kvq.make_quantizer(mode) or (lambda t: t)
-        skip = kvq.parse_skip(mode)
+        policy = kvq.cache_policy(mode)
 
         def recorder(self, layer, key, value, kv_cache, slot_mapping, *a, **kw):
-            raw_k, raw_v = key.clone(), value.clone()
             out = patched(self, layer, key, value, kv_cache, slot_mapping, *a, **kw)
-            n = slot_mapping.shape[0]
-            kc, vc = kv_cache.unbind(0)               # [blocks, block_size, H, D]
-            sk = kc.reshape(-1, *kc.shape[2:])[slot_mapping.long()]
-            sv = vc.reshape(-1, *vc.shape[2:])[slot_mapping.long()]
+            if phase is None or key is None or value is None:
+                return out
+            valid = slot_mapping >= 0
+            slots = slot_mapping[valid].long()
+            if not slots.numel():
+                return out
+            raw_k, raw_v = key[:valid.numel()][valid], value[:valid.numel()][valid]
+            kc, vc = kv_cache.unbind(0)
+            blocks, offsets = slots // kc.shape[1], slots % kc.shape[1]
+            stored_k, stored_v = kc[blocks, offsets], vc[blocks, offsets]
             li = kvq._layer_idx(layer)
-            if li in skip:
-                ek, ev = raw_k[:n], raw_v[:n]
-                rec["skip_max_err"] = max(rec["skip_max_err"], float((sk - ek).abs().max()),
-                                          float((sv - ev).abs().max()))
-            else:
-                ek, ev = qfn(raw_k[:n]), qfn(raw_v[:n])
-                rec["max_err"] = max(rec["max_err"], float((sk - ek).abs().max()),
-                                     float((sv - ev).abs().max()))
-            rec["calls"] += 1; rec["layers_seen"].add(li)
-            rec["prefill_calls" if n > 1 else "decode_calls"] += 1
+            assert li >= 0, "Could not identify cache layer"
+            expected_k, expected_v = kvq.quantize_kv(policy, qfn, li, raw_k, raw_v)
+            group = "prefill" if phase == "prompt_logprobs" or slots.numel() > 1 else "single_request_decode"
+            counts = checks.setdefault(group, {})
+            stats = counts.setdefault(li, dict(writes=0, changed_k=0, changed_v=0))
+            assert torch.equal(stored_k, expected_k), (group, li, "K readback")
+            assert torch.equal(stored_v, expected_v), (group, li, "V readback")
+            stats["writes"] += 1
+            stats["changed_k"] += int((stored_k != raw_k).any())
+            stats["changed_v"] += int((stored_v != raw_v).any())
             return out
         recorder._kvq = True
         FlashAttentionImpl.do_kv_cache_update = recorder
 
     from vllm import LLM, SamplingParams
     from vllm.inputs import TokensPrompt
-    llm = LLM(model=MODEL, dtype="bfloat16", kv_cache_dtype="auto", max_model_len=8192,
-              gpu_memory_utilization=0.45, enable_prefix_caching=False, seed=0, enforce_eager=eager)
+    llm = LLM(model=MODEL, revision=revision, tokenizer_revision=revision, dtype="bfloat16",
+              kv_cache_dtype="fp8_e4m3" if mode == "fp8" else "auto", max_model_len=8192,
+              gpu_memory_utilization=0.45, enable_prefix_caching=False, seed=0, enforce_eager=eager,
+              attention_config={"backend": "FLASH_ATTN"})
     toks = texts()
+    phase = "prompt_logprobs"
     outs = llm.generate([TokensPrompt(prompt_token_ids=t) for t in toks],
                         SamplingParams(max_tokens=1, prompt_logprobs=0, temperature=0))
     nll = []
     for t, o in zip(toks, outs):
         lp = o.prompt_logprobs
         nll.append([-lp[i][t[i]].logprob for i in range(1, len(t))])
-    # greedy decode from a short prefix (exercises the decode path / CUDA graphs)
-    g = llm.generate([TokensPrompt(prompt_token_ids=t[:512]) for t in toks],
-                     SamplingParams(max_tokens=256, temperature=0))
+    # One request at a time exposes actual single-token decoding to the eager recorder.
+    phase = "greedy"
+    params = SamplingParams(max_tokens=256, temperature=0, ignore_eos=True)
+    g = []
+    for t in toks:
+        g.extend(llm.generate([TokensPrompt(prompt_token_ids=t[:512])], params))
     res = dict(mode=mode, eager=eager, nll=nll, greedy=[list(x.outputs[0].token_ids) for x in g])
     if record:
-        rec["layers_seen"] = len(rec["layers_seen"]); res["record"] = rec
+        expected_layers = set(range(llm.model_config.hf_config.num_hidden_layers))
+        assert set(checks.get("prefill", {})) == expected_layers, "Missing prefill layers"
+        assert set(checks.get("single_request_decode", {})) == expected_layers, "Missing decode layers"
+        for group in checks.values():
+            for layer, stats in group.items():
+                assert stats["writes"] > 1
+                assert (stats["changed_k"] > 0, stats["changed_v"] > 0) == policy.quantized(layer)
+        res["record"] = checks
     tag = f"vllm_{mode}{'_eager' if eager else ''}{'_rec' if record else ''}"
     json.dump(res, open(f"{OUT}/{tag}.json", "w"))
     print(tag, "mean NLL", sum(map(sum, nll)) / sum(map(len, nll)), res.get("record"))
@@ -173,17 +230,20 @@ def run_hf(modes):
 
 
 if __name__ == "__main__":
-    os.makedirs(OUT, exist_ok=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd")
     ap.add_argument("--mode", default="bf16")
     ap.add_argument("--modes", default="bf16,int8,int4,int3,int2")
     ap.add_argument("--eager", action="store_true")
     ap.add_argument("--record", action="store_true")
+    ap.add_argument("--revision")
+    ap.add_argument("--out-dir", type=Path, default=Path(OUT))
     a = ap.parse_args()
+    OUT = str(a.out_dir)
+    os.makedirs(OUT, exist_ok=True)
     if a.cmd == "unit":
         r = unit(); json.dump(r, open(f"{OUT}/unit.json", "w"), indent=1); print(json.dumps(r, indent=1))
     elif a.cmd == "vllm":
-        run_vllm(a.mode, a.eager, a.record)
+        run_vllm(a.mode, a.eager, a.record, a.revision)
     elif a.cmd == "hf":
         run_hf(a.modes.split(","))

@@ -1,5 +1,6 @@
 """Build data/problems.jsonl: AIME24 (30) + AIME25 (30) + GPQA-Diamond (198)."""
 import json, random, re
+from pathlib import Path
 from datasets import load_dataset
 
 MATH_TMPL = "{q}\n\nPlease reason step by step, and put your final answer within \\boxed{{}}."
@@ -27,6 +28,7 @@ for i, r in enumerate(load_dataset("Idavidrein/gpqa", "gpqa_diamond")["train"]):
                      prompt=GPQA_TMPL.format(q=r["Question"].strip(), A=shuffled[0], B=shuffled[1],
                                              C=shuffled[2], D=shuffled[3]), answer=gold))
 
+Path("data").mkdir(exist_ok=True)
 with open("data/problems.jsonl", "w") as f:
     for r in rows:
         f.write(json.dumps(r) + "\n")
