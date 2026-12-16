@@ -1,0 +1,33 @@
+{
+  "allow_context_cap": false,
+  "backend": "FLASH_ATTN",
+  "data_sha256": "2bd67913f87fedc17d6143ca2709f2caca7b9f1bfef2e6795358cf8c49eab0d3",
+  "enforce_eager": true,
+  "flash_attn_version": 3,
+  "generator_sha256": "7aff557662a2fa9ec9fb18dff12a634ea05eebac0f6989c9950d54087ef51cbc",
+  "gpu_mem": 0.88,
+  "limit": 2,
+  "max_model_len": 4352,
+  "max_num_seqs": 2,
+  "max_tokens": 256,
+  "mode": "int3_only0",
+  "model": "Qwen/Qwen3-8B",
+  "n_math": 8,
+  "n_mc": 2,
+  "prefix_caching": true,
+  "prefix_len": null,
+  "prefix_source_sha256": null,
+  "quantizer_sha256": "6a9bbe1c5bc86c40895d991fb87a9feb21b4603b59c9734aa734769ee3595817",
+  "revision": null,
+  "sampling": {
+    "min_p": 0.0,
+    "temperature": 0.6,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "tasks": [
+    "aime24",
+    "aime25",
+    "gpqa"
+  ]
+}

@@ -30,6 +30,26 @@ large as the attention-logit signal there (logit SNR 0.98 vs 2.39 for 14B).
 - `runs/<model>/<mode>.jsonl.gz` - all generated traces (8 samples/AIME problem, 2/GPQA question)
 - `results/` - graded traces, tables, probe outputs
 
+## Layer-0 key/value follow-up (Qwen3-8B, Dec 2026)
+
+Full sweep, 876 traces per arm, identical seeds, one fresh run of every arm (`runs/followup/layer0/*.jsonl.gz`;
+table built by `followup_table.py` -> `results/followup_layer0.csv`, `paper/tables/ablation.tex`; audit in `results/audit/layer0/`).
+
+| Rest of cache | Layer setting | AIME | GPQA | Loops | Δ acc (all) |
+|---|---|---|---|---|---|
+| - | BF16 (all layers) | 71.2 | 60.9 | 0.9% | - |
+| - | INT3 (all layers) | 28.7 | 38.4 | 30.3% | - |
+| INT3 | layer 0 K+V in BF16 | 55.8 | 53.3 | 1.8% | +17.7 vs INT3 (p<0.001) |
+| INT3 | layer 0 K in BF16 | 55.8 | 55.1 | 2.4% | +19.1 vs INT3 (p<0.001) |
+| INT3 | layer 0 V in BF16 | 32.5 | 37.6 | 33.9% | +0.3 vs INT3 (p=0.89) |
+| INT3 | layer 18 K+V in BF16 (control) | 32.9 | 38.1 | 31.7% | +0.8 vs INT3 (p=0.66) |
+| BF16 | layer 0 K+V in INT3 | 53.8 | 50.8 | 13.4% | -11.8 vs BF16 (p<0.001) |
+| BF16 | layer 0 K in INT3 | 54.4 | 48.5 | 14.7% | -13.4 vs BF16 (p<0.001) |
+| BF16 | layer 0 V in INT3 | 70.6 | 58.3 | 0.8% | -2.1 vs BF16 (p=0.22) |
+
+Layer 0's keys are necessary and sufficient for most of the INT3 loop collapse; its values are not involved.
+The rerun endpoints reproduce the original sweep, and `trace_audit.py` reproduces the original paper numbers.
+
 ## Reanalyze existing traces
 
 The compressed traces can be read directly. This audit writes a per-trace manifest, counts,
