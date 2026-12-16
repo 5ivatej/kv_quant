@@ -6,7 +6,7 @@ import pandas as pd
 os.makedirs("paper/tables", exist_ok=True)
 MODES = ["bf16", "fp8", "int4", "int3", "int2"]
 LAB = {"bf16": "BF16", "fp8": "FP8 (E4M3)", "int4": "INT4-g32", "int3": "INT3-g32", "int2": "INT2-g32"}
-BITS = {"bf16": "16", "fp8": "8", "int4": "4.5", "int3": "3.5", "int2": "2.5"}  # effective bits incl. fp16 scale+zero per 32
+BITS = {"bf16": "16", "fp8": "8", "int4": "5", "int3": "4", "int2": "3"}  # b + (16+16)/32: FP16 scale and zero per group of 32
 MODEL_LAB = {"qwen3-8b": "Qwen3-8B", "qwen3-14b": "Qwen3-14B"}
 
 g = pd.read_parquet("results/graded.parquet")
@@ -66,7 +66,7 @@ open("paper/tables/buckets.tex", "w").write("\n".join(L) + "\n")
 
 # ---------------- Table 3: loop onset / survival
 L = [r"\begin{tabular}{llrrrrr}", r"\toprule",
-     r"Model & KV & Loop (\%) & Onset p10 & Onset median & $S(8\text{k})$ & $S(16\text{k})$ \\", r"\midrule"]
+     r"Model & KV & Onset (\%) & Onset p10 & Onset median & $S(8\text{k})$ & $S(16\text{k})$ \\", r"\midrule"]
 for mt in models:
     for m in MODES:
         r = lo[(lo.model == mt) & (lo["mode"] == m)]
@@ -81,6 +81,7 @@ L += [r"\bottomrule", r"\end{tabular}"]
 open("paper/tables/loops.tex", "w").write("\n".join(L) + "\n")
 
 # ---------------- Table 4: GLM interaction (if available)
+fp = lambda p: "$<$0.001" if p < 0.001 else f"{p:.3f}"
 if os.path.exists("results/glm_interaction.csv"):
     gl = pd.read_csv("results/glm_interaction.csv")
     if "model" not in gl:
@@ -89,7 +90,7 @@ if os.path.exists("results/glm_interaction.csv"):
          r"Model & KV & $\beta_{Q}$ & $p$ & $\beta_{Q\times\log_2 L}$ & $p$ \\", r"\midrule"]
     gl["_o"] = gl.model.map({m: i for i, m in enumerate(MODEL_LAB)}) * 10 + gl["mode"].map({m: i for i, m in enumerate(MODES)})
     for _, r in gl.sort_values("_o").iterrows():
-        L.append(f"{MODEL_LAB.get(r.model, r.model)} & {LAB[r['mode']].split(' ')[0]} & {r.q:+.3f} & {r.q_p:.3f} & {r.qxlen:+.3f} & {r.qxlen_p:.3f} \\\\")
+        L.append(f"{MODEL_LAB.get(r.model, r.model)} & {LAB[r['mode']].split(' ')[0]} & {r.q:+.3f} & {fp(r.q_p)} & {r.qxlen:+.3f} & {fp(r.qxlen_p)} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     open("paper/tables/glm.tex", "w").write("\n".join(L) + "\n")
 

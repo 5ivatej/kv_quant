@@ -110,32 +110,50 @@ def fig_acc_vs_len():
 
 
 # ------------------------------------------------------------------ Fig 3: loop-free survival
-def fig_survival():
+def fig_survival(min_risk=30):
+    """KM loop-free survival. Curves stop once fewer than `min_risk` traces remain at risk; at-risk counts below."""
     if on is None:
         return
     grid = np.arange(0, 32769, 512)
-    fig, axes = plt.subplots(1, len(models), figsize=(3.6 * len(models), 2.9), sharey=True, squeeze=False)
+    ticks = [0, 8192, 16384, 24576, 32768]
+    fig, axes = plt.subplots(1, len(models), figsize=(3.6 * len(models), 3.5), sharey=True, squeeze=False)
     for ax, mt in zip(axes[0], models):
+        risk_rows = []
         for m in MODES:
             d = on[(on.model_tag == mt) & (on["mode"] == m)]
             if d.empty:
                 continue
             ev = d.onset.notna().values
             t = np.where(ev, d.onset.fillna(0).values, d.n_tokens.values)
-            S, surv = 1.0, [1.0]
+            S, surv, risk = 1.0, [1.0], [len(t)]
             for a, b in zip(grid[:-1], grid[1:]):
                 r = (t >= a).sum(); e = ((t >= a) & (t < b) & ev).sum()
-                S *= 1 - (e / r if r else 0); surv.append(S)
-            ax.step(grid, 100 * np.array(surv), where="post", color=COL[m], lw=1.8)
-            ax.plot(grid[::8], 100 * np.array(surv)[::8], ls="none", marker=MRK[m], ms=4, color=COL[m], mec="white", mew=0.5)
-            ax.plot([], [], color=COL[m], marker=MRK[m], ms=4, lw=1.8, label=f"{LAB[m]} ({100*surv[-1]:.0f}% at 32k)")
+                S *= 1 - (e / r if r else 0); surv.append(S); risk.append((t >= b).sum())
+            surv, risk = np.array(surv), np.array(risk)
+            keep = risk >= min_risk
+            last = np.max(np.nonzero(keep)[0]) if keep.any() else 0
+            g, sv = grid[:last + 1], 100 * surv[:last + 1]
+            ax.step(g, sv, where="post", color=COL[m], lw=1.8)
+            ax.plot(g[::8], sv[::8], ls="none", marker=MRK[m], ms=4, color=COL[m], mec="white", mew=0.5)
+            s24 = f"{100 * surv[48]:.0f}% at 24k" if risk[48] >= min_risk else f"n<{min_risk} by {grid[last]/1024:.0f}k"
+            ax.plot([], [], color=COL[m], marker=MRK[m], ms=4, lw=1.8, label=f"{LAB[m]} ({s24})")
+            risk_rows.append((LAB[m].split(" ")[0], [int((t >= x).sum()) for x in ticks]))
         ax.axvline(8192, color="#9c9c9c", ls=":", lw=0.8)
-        ax.set_xticks([0, 8192, 16384, 24576, 32768]); ax.set_xticklabels(["0", "8k", "16k", "24k", "32k"])
+        ax.set_xticks(ticks); ax.set_xticklabels(["0", "8k", "16k", "24k", "32k"])
         ax.set_xlabel("Generated tokens"); ax.set_title(f"{MODEL_LAB[mt]}: loop-free survival (Kaplan–Meier)")
         ax.grid(axis="y"); ax.set_xlim(0, 32768); ax.set_ylim(-3, 103)
+        # at-risk table under the axis
+        y0 = -0.30
+        ax.text(-0.09, y0, "At risk", transform=ax.transAxes, ha="right", va="top", fontsize=6.5, weight="bold")
+        for k, (lab, nums) in enumerate(risk_rows):
+            yy = y0 - 0.075 * (k + 1)
+            ax.text(-0.09, yy, lab, transform=ax.transAxes, ha="right", va="top", fontsize=6.2)
+            for x, n in zip(ticks, nums):
+                ax.text(x / 32768, yy, str(n), transform=ax.transAxes, ha="center", va="top", fontsize=6.2)
     axes[0][0].set_ylabel("Loop-free traces (%)")
     for ax in axes[0]:
         ax.legend(loc="lower left", bbox_to_anchor=(0.03, 0.07), handlelength=1.8)
+    fig.subplots_adjust(bottom=0.42, wspace=0.32)
     save(fig, "fig3_survival")
 
 
@@ -252,35 +270,29 @@ def fig_entropy():
 
 # ------------------------------------------------------------------ Fig 7: loop period histogram
 def fig_period():
-    import collections
-    bins = [1, 2, 5, 17, 65, 257, 4097]
-    names = ["1", "2–4", "5–16", "17–64", "65–256", ">256"]
+    """Period of the repeating unit for traces counted as loops in Table 1 (taxonomy definition):
+    smallest p <= 1024 with the final 2,048 tokens >= 95% p-periodic (grading.tail_period); loops with
+    no exact period (near-verbatim, n-gram criterion only) are shown as a separate bar."""
+    bins = [1, 2, 5, 17, 65, 257, 1025]
+    names = ["1", "2–4", "5–16", "17–64", "65–256", "257–1024", "no exact\nperiod"]
     rows = []
     for mt in models:
         for m in ["int3", "int2"]:
-            p = f"runs/{mt}/{m}.jsonl"
-            if not os.path.exists(p):
+            d = g[(g.model_tag == mt) & (g["mode"] == m) & g.cat.str.startswith("loop")]
+            if d.empty:
                 continue
-            ps = []
-            for l in open(p):
-                t = json.loads(l)
-                if t["finish_reason"] != "length":
-                    continue
-                x = np.asarray(t["token_ids"][-4096:])
-                per = next((k for k in range(1, 2049) if (x[k:] == x[:-k]).mean() >= 0.9), 0)
-                if per:
-                    ps.append(per)
-            h = np.histogram(ps, bins=bins)[0]
-            rows.append((f"{MODEL_LAB[mt]} · {LAB[m]}", m, 100 * h / max(1, h.sum()), len(ps)))
+            per = d.period.values
+            h = np.append(np.histogram(per[per > 0], bins=bins)[0], (per == 0).sum())
+            rows.append((f"{MODEL_LAB[mt]} · {LAB[m]}", m, 100 * h / max(1, len(per)), len(per)))
     if not rows:
         return
-    fig, ax = plt.subplots(figsize=(4.6, 2.5))
+    fig, ax = plt.subplots(figsize=(5.2, 2.6))
     w = 0.8 / len(rows)
     for i, (lab, m, h, n) in enumerate(rows):
         hatch = None if "8B" in lab else "///"
         ax.bar(np.arange(len(names)) + (i - (len(rows) - 1) / 2) * w, h, width=w * 0.92, color=COL[m],
                edgecolor="white", hatch=hatch, label=f"{lab} (n={n})")
-    ax.set_xticks(range(len(names))); ax.set_xticklabels(names)
+    ax.set_xticks(range(len(names))); ax.set_xticklabels(names, fontsize=7)
     ax.set_xlabel("Loop period (tokens)"); ax.set_ylabel("% of looping traces"); ax.grid(axis="y")
     ax.legend(fontsize=7)
     save(fig, "fig7_period")

@@ -33,6 +33,7 @@ def parse_args():
     parser.add_argument("--flash_attn_version", choices=[2, 3], type=int)
     parser.add_argument("--enforce_eager", action="store_true")
     parser.add_argument("--no_prefix_caching", action="store_true")
+    parser.add_argument("--block_size", type=int, help="Paged KV block size (int*_kivi needs 32)")
     parser.add_argument("--prefix_traces", type=Path)
     parser.add_argument("--prefix_len", type=int)
     args = parser.parse_args()
@@ -149,6 +150,7 @@ def main():
         "gpu_mem": args.gpu_mem, "max_num_seqs": args.max_num_seqs,
         "backend": args.backend, "flash_attn_version": args.flash_attn_version,
         "enforce_eager": args.enforce_eager, "prefix_caching": not args.no_prefix_caching,
+        "block_size": args.block_size,
         "generator_sha256": file_digest(Path(__file__)),
         "quantizer_sha256": file_digest(Path(__file__).with_name("kvq.py")),
     }
@@ -163,6 +165,8 @@ def main():
     from vllm.config.attention import AttentionConfig
     from vllm.inputs import TokensPrompt
 
+    if kvq.special_mode(args.mode) == "kivi" and args.block_size != 32:
+        raise ValueError("int*_kivi uses one 32-token paged block per key group; pass --block_size 32")
     policy = kvq.cache_policy(args.mode)
     if policy.enabled and args.mode != "fp8" and os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"] != "0":
         raise ValueError("Simulated KV cache modes require VLLM_ENABLE_V1_MULTIPROCESSING=0")
@@ -173,6 +177,7 @@ def main():
         max_model_len=max_model_len, gpu_memory_utilization=args.gpu_mem,
         max_num_seqs=args.max_num_seqs, enable_prefix_caching=not args.no_prefix_caching,
         enforce_eager=args.enforce_eager, seed=0,
+        **({"block_size": args.block_size} if args.block_size else {}),
         attention_config=AttentionConfig(backend=args.backend, flash_attn_version=args.flash_attn_version),
     )
     tok = llm.get_tokenizer()

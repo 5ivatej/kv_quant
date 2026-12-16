@@ -45,7 +45,7 @@ def parse_mode(mode: str):
         return ("none", None, None)
     if mode in ("fp8", "fp8_sim"):
         return ("fp8", 8, None)
-    spec = re.fullmatch(r"int([2-8])(?:_g([1-9]\d*))?(?:_(?:skip|only)[kv]?\d+(?:-\d+)*)?", mode)
+    spec = re.fullmatch(r"int([2-8])(?:_g([1-9]\d*))?(?:_(?:skip|only)[kv]?\d+(?:-\d+)*|_kivi|_sinkk)?", mode)
     if spec:
         bits, group = spec.groups()
         return ("int", int(bits), int(group or 32))
@@ -114,8 +114,103 @@ def quantize_kv(policy, quantize, layer_idx, key, value):
     return key, value
 
 
+# ------------------------------------------------------------------------------------------
+# Review follow-ups (FLASH_ATTN only):
+#   int<b>_kivi  : KIVI-style. Keys per-CHANNEL over 32-token groups = one paged-cache block (run with
+#                  block_size=32), quantized in place when the block fills; the incomplete block is a
+#                  BF16 residual (<32 tokens). Values per-token g32 as in the main sweep. Same +1 bit of
+#                  FP16 scale/zero overhead per element as per-token g32.
+#   int<b>_sinkk : main-sweep per-token INT-b everywhere, except the KEYS of sequence position 0
+#                  (the attention-sink token) in every layer, which stay BF16.
+# Full CUDA graphs are only captured for pure-decode batches (vLLM splits the cache-update op out of
+# piecewise graphs), so both hooks use shape-static tensor ops on the decode path.
+STATS = {}  # GPU counters for verification: kivi_blocks, sink_tokens
+
+
+def special_mode(mode):
+    m = re.fullmatch(r"int[2-8](?:_g\d+)?_(kivi|sinkk)", mode)
+    return m[1] if m else None
+
+
+def _kivi_finalize_blocks(kv_cache, slot_mapping, bits):
+    kc = kv_cache.unbind(0)[0]                      # [num_blocks, block_size, H, D], view
+    bs = kc.shape[1]
+    s = slot_mapping.long()
+    done = (s >= 0) & (s % bs == bs - 1)            # this write completed a block
+    if torch.cuda.is_current_stream_capturing():
+        blk = torch.where(done, s // bs, torch.zeros_like(s))   # others -> null block 0 (never used)
+    else:
+        blk = (s[done] // bs)
+        if blk.numel() == 0:
+            return
+    grp = kc[blk].float()                           # [n, bs, H, D]
+    mn = grp.amin(1, keepdim=True); mx = grp.amax(1, keepdim=True)
+    qmax = (1 << bits) - 1
+    scale = ((mx - mn) / qmax).clamp_min(1e-8)
+    q = (torch.round((grp - mn) / scale).clamp_(0, qmax) * scale + mn).to(kc.dtype)
+    kc.index_copy_(0, blk, q)
+    if "kivi_blocks" in STATS:
+        STATS["kivi_blocks"] += done.sum()
+
+
+def _sink_positions(layer, n_tokens):
+    """Token indices (into this step's key tensor) at sequence position 0; None during graph capture."""
+    if torch.cuda.is_current_stream_capturing():
+        return None                                  # pure decode: never position 0
+    from vllm.forward_context import get_forward_context
+    md = get_forward_context().attn_metadata
+    if isinstance(md, dict):
+        md = md.get(layer.layer_name)
+    if md is None:
+        return None                                  # profiling/dummy run (no requests)
+    nr = md.seq_lens.shape[0]
+    qsl = md.query_start_loc[: nr + 1].long()
+    qlen = qsl[1:] - qsl[:-1]
+    first = (md.seq_lens.long() - qlen == 0) & (qlen > 0)
+    idx = qsl[:-1][first]
+    return idx[idx < n_tokens]
+
+
+def _patch_special(kind, mode):
+    from vllm.v1.attention.backends.flash_attn import FlashAttentionImpl
+    _, bits, group = parse_mode(mode)
+    qfn = make_quantizer(mode)
+    original = FlashAttentionImpl.do_kv_cache_update
+    if getattr(original, "_kvq", False):
+        raise RuntimeError("KV cache hooks are already patched; use a fresh process for each arm")
+    if kind == "kivi":
+        if group != 32:
+            raise ValueError("kivi mode assumes g32 values")
+
+        def wrapped(self, layer, key, value, kv_cache, slot_mapping, *args, **kwargs):
+            out = original(self, layer, key, qfn(value), kv_cache, slot_mapping, *args, **kwargs)
+            if key is not None:
+                _kivi_finalize_blocks(kv_cache, slot_mapping, bits)
+            return out
+    else:
+        def wrapped(self, layer, key, value, kv_cache, slot_mapping, *args, **kwargs):
+            if key is None:
+                return original(self, layer, key, value, kv_cache, slot_mapping, *args, **kwargs)
+            kq = qfn(key)
+            idx = _sink_positions(layer, key.shape[0])
+            if idx is not None and idx.numel():
+                kq[idx] = key[idx]
+                if "sink_tokens" in STATS:
+                    STATS["sink_tokens"] += idx.numel()
+            return original(self, layer, kq, qfn(value), kv_cache, slot_mapping, *args, **kwargs)
+    wrapped._kvq = True
+    FlashAttentionImpl.do_kv_cache_update = wrapped
+    print(f"[kvq] mode={mode} special={kind} patched: ['FlashAttentionImpl.do_kv_cache_update']", flush=True)
+    return ["FlashAttentionImpl.do_kv_cache_update"]
+
+
 def patch_vllm(mode: str, required_backend=None):
     """Monkeypatch vLLM attention backends so new K/V are fake-quantized before caching."""
+    kind = special_mode(mode)
+    if kind is not None:
+        if required_backend not in (None, "FLASH_ATTN"):
+            raise ValueError(f"{mode} is implemented for FLASH_ATTN only")
+        return _patch_special(kind, mode)
     qfn = make_quantizer(mode)
     policy = cache_policy(mode)
     if qfn is None or mode == "fp8":
