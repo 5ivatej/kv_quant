@@ -52,6 +52,8 @@ def readback(mode):
               **({"block_size": 32} if kind == "kivi" else {}))
     raw.clear(); first_slot.clear()                                # drop the profiling dummy run
     p = prompts(1, 3000)[0]
+    if kind in ("newq", "histq"):
+        kvq.set_runner(llm)
     out = llm.generate([TokensPrompt(prompt_token_ids=p)], SamplingParams(max_tokens=300, temperature=0))
     written = len(p) + len(out[0].outputs[0].token_ids) - 1
     res = {"written_tokens": written}
@@ -96,13 +98,23 @@ def readback(mode):
             ex = res.pop(f"layer{li}_exact_vs_reference")
             res[f"layer{li}"] = dict(full_blocks_quantized=full, residual_blocks_bf16=part,
                                      min_frac_exact_vs_reference=round(min(ex), 5))
-        else:
+        elif kind == "sinkk":
             s0 = first_slot[li]
             assert torch.equal(flat[s0].cpu(), raw[li][s0]), (li, "position-0 key must be BF16")
             others = [s for s in slots if s != s0]
             st = flat[torch.tensor(others)].cpu(); r = torch.stack([raw[li][s] for s in others])
             assert torch.equal(st, kvq.fake_quant_int(r.cuda(), 3, 32).cpu()), (li, "other keys must be INT3")
             res[f"layer{li}"] = dict(pos0_bf16=True, other_keys_int3=len(others))
+        else:  # newq / histq: positions < prompt length are "history"
+            order = list(raw[li].keys())                       # write order == position order (1 request)
+            P = len(p)
+            st = flat[torch.tensor(order)].cpu(); r = torch.stack([raw[li][s] for s in order])
+            q = kvq.fake_quant_int(r.cuda(), 3, 32).cpu()
+            hist_exp, new_exp = (r[:P], q[P:]) if kind == "newq" else (q[:P], r[P:])
+            assert torch.equal(st[:P], hist_exp), (li, kind, "history keys wrong")
+            assert torch.equal(st[P:], new_exp), (li, kind, "new keys wrong")
+            res[f"layer{li}"] = dict(history_tokens=P, history="bf16" if kind == "newq" else "int3",
+                                     new_tokens=len(order) - P, new="int3" if kind == "newq" else "bf16")
     print(json.dumps({"mode": mode, "check": "readback", **res}), flush=True)
 
 
@@ -110,8 +122,10 @@ def graph(mode):
     kind = kvq.special_mode(mode)
     if kind == "kivi":
         kvq.STATS["kivi_blocks"] = torch.zeros((), dtype=torch.long, device="cuda")
-    else:
+    elif kind == "sinkk":
         kvq.STATS["sink_tokens"] = 0
+    else:
+        kvq.STATS["hist_tokens"] = 0
     kvq.patch_vllm(mode, required_backend="FLASH_ATTN")
     from vllm import LLM, SamplingParams
     from vllm.inputs import TokensPrompt
@@ -122,16 +136,20 @@ def graph(mode):
     ps = [p[: 700 + 97 * i] for i, p in enumerate(ps)]          # ragged lengths
     if kind == "kivi":
         kvq.STATS["kivi_blocks"].zero_()
-    else:
+    elif kind == "sinkk":
         kvq.STATS["sink_tokens"] = 0
+    else:
+        kvq.set_runner(llm); kvq.STATS["hist_tokens"] = 0
     outs = llm.generate([TokensPrompt(prompt_token_ids=p) for p in ps],
                         SamplingParams(max_tokens=400, temperature=0, ignore_eos=True))
     written = [len(p) + len(o.outputs[0].token_ids) - 1 for p, o in zip(ps, outs)]
     L = llm.llm_engine.model_config.hf_config.num_hidden_layers
     if kind == "kivi":
         got, exp = int(kvq.STATS["kivi_blocks"].item()), L * sum(w // 32 for w in written)
-    else:
+    elif kind == "sinkk":
         got, exp = int(kvq.STATS["sink_tokens"]), L * len(ps)
+    else:
+        got, exp = int(kvq.STATS["hist_tokens"]), L * sum(len(p) for p in ps)
     assert got == exp, (mode, got, exp)
     print(json.dumps({"mode": mode, "check": "graph", "counted": got, "expected": exp,
                       "decode_tokens": sum(len(o.outputs[0].token_ids) for o in outs)}), flush=True)

@@ -1,0 +1,5 @@
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:00<00:00, 105.28it/s]
+[logit] Qwen/Qwen3-14B aime24_10#7 L0 logit_std=2.68 dlogit_int3=1.134
+[logit] Qwen/Qwen3-14B aime24_07#5 L0 logit_std=2.71 dlogit_int3=1.166
+[logit] Qwen/Qwen3-14B aime25_II_04#4 L0 logit_std=2.79 dlogit_int3=1.228
+[logit] Qwen/Qwen3-14B gpqa_162#0 L0 logit_std=2.74 dlogit_int3=1.163

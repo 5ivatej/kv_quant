@@ -39,10 +39,17 @@ def save(fig, name):
     print("wrote", name)
 
 
-def boot(x, B=2000, seed=0):
+def boot(x, groups=None, B=2000, seed=0):
+    """Percentile bootstrap of a mean; with `groups`, resample whole clusters (questions)."""
     x = np.asarray(x, float)
     rng = np.random.default_rng(seed)
-    bs = rng.choice(x, (B, len(x))).mean(1)
+    if groups is None:
+        bs = rng.choice(x, (B, len(x))).mean(1)
+    else:
+        df = pd.DataFrame(dict(x=x, g=np.asarray(groups))).groupby("g").x.agg(["sum", "count"])
+        s, c = df["sum"].values, df["count"].values
+        idx = rng.integers(0, len(df), (B, len(df)))
+        bs = s[idx].sum(1) / c[idx].sum(1)
     return np.percentile(bs, 2.5), np.percentile(bs, 97.5)
 
 
@@ -92,10 +99,11 @@ def fig_acc_vs_len():
                 continue
             xs, ys, lo, hi = [], [], [], []
             for i, b in enumerate(BL):
-                v = dm[dm.ref_bucket == b].correct
+                sub = dm[dm.ref_bucket == b]
+                v = sub.correct
                 if len(v) < 10:
                     continue
-                l, h = boot(v)
+                l, h = boot(v, groups=sub.id)  # question-level clusters
                 xs.append(i); ys.append(100 * v.mean()); lo.append(100 * l); hi.append(100 * h)
             ax.fill_between(xs, lo, hi, color=COL[m], alpha=0.13, lw=0)
             ax.plot(xs, ys, color=COL[m], marker=MRK[m], ms=4.5, lw=1.8, mec="white", mew=0.6, label=LAB[m])
@@ -110,50 +118,42 @@ def fig_acc_vs_len():
 
 
 # ------------------------------------------------------------------ Fig 3: loop-free survival
-def fig_survival(min_risk=30):
-    """KM loop-free survival. Curves stop once fewer than `min_risk` traces remain at risk; at-risk counts below."""
-    if on is None:
+def fig_survival():
+    """Fig 3: observed cumulative incidence of the first prospective repetition detection (window end),
+    from results/incidence_curves.csv (incidence.py). No censoring model: every trace is complete."""
+    p = "results/incidence_curves.csv"
+    if not os.path.exists(p):
         return
-    grid = np.arange(0, 32769, 512)
+    c = pd.read_csv(p)
     ticks = [0, 8192, 16384, 24576, 32768]
-    fig, axes = plt.subplots(1, len(models), figsize=(3.6 * len(models), 3.5), sharey=True, squeeze=False)
-    for ax, mt in zip(axes[0], models):
-        risk_rows = []
+    fig, axes = plt.subplots(1, 3, figsize=(10.8, 3.0), gridspec_kw=dict(width_ratios=[1, 1, 1.05]))
+    for ax, mt in zip(axes[:2], ["qwen3-8b", "qwen3-14b"]):
         for m in MODES:
-            d = on[(on.model_tag == mt) & (on["mode"] == m)]
+            d = c[(c.model == mt) & (c["mode"] == m) & (c.outcome == "detect")]
             if d.empty:
                 continue
-            ev = d.onset.notna().values
-            t = np.where(ev, d.onset.fillna(0).values, d.n_tokens.values)
-            S, surv, risk = 1.0, [1.0], [len(t)]
-            for a, b in zip(grid[:-1], grid[1:]):
-                r = (t >= a).sum(); e = ((t >= a) & (t < b) & ev).sum()
-                S *= 1 - (e / r if r else 0); surv.append(S); risk.append((t >= b).sum())
-            surv, risk = np.array(surv), np.array(risk)
-            keep = risk >= min_risk
-            last = np.max(np.nonzero(keep)[0]) if keep.any() else 0
-            g, sv = grid[:last + 1], 100 * surv[:last + 1]
-            ax.step(g, sv, where="post", color=COL[m], lw=1.8)
-            ax.plot(g[::8], sv[::8], ls="none", marker=MRK[m], ms=4, color=COL[m], mec="white", mew=0.5)
-            s24 = f"{100 * surv[48]:.0f}% at 24k" if risk[48] >= min_risk else f"n<{min_risk} by {grid[last]/1024:.0f}k"
-            ax.plot([], [], color=COL[m], marker=MRK[m], ms=4, lw=1.8, label=f"{LAB[m]} ({s24})")
-            risk_rows.append((LAB[m].split(" ")[0], [int((t >= x).sum()) for x in ticks]))
-        ax.axvline(8192, color="#9c9c9c", ls=":", lw=0.8)
-        ax.set_xticks(ticks); ax.set_xticklabels(["0", "8k", "16k", "24k", "32k"])
-        ax.set_xlabel("Generated tokens"); ax.set_title(f"{MODEL_LAB[mt]}: loop-free survival (Kaplan–Meier)")
-        ax.grid(axis="y"); ax.set_xlim(0, 32768); ax.set_ylim(-3, 103)
-        # at-risk table under the axis
-        y0 = -0.30
-        ax.text(-0.09, y0, "At risk", transform=ax.transAxes, ha="right", va="top", fontsize=6.5, weight="bold")
-        for k, (lab, nums) in enumerate(risk_rows):
-            yy = y0 - 0.075 * (k + 1)
-            ax.text(-0.09, yy, lab, transform=ax.transAxes, ha="right", va="top", fontsize=6.2)
-            for x, n in zip(ticks, nums):
-                ax.text(x / 32768, yy, str(n), transform=ax.transAxes, ha="center", va="top", fontsize=6.2)
-    axes[0][0].set_ylabel("Loop-free traces (%)")
-    for ax in axes[0]:
-        ax.legend(loc="lower left", bbox_to_anchor=(0.03, 0.07), handlelength=1.8)
-    fig.subplots_adjust(bottom=0.42, wspace=0.32)
+            y = 100 * d.cuminc.values
+            ax.step(d.t, y, where="post", color=COL[m], lw=1.8)
+            ax.plot(d.t[::32], y[::32], ls="none", marker=MRK[m], ms=4, color=COL[m], mec="white", mew=0.5)
+            ax.plot([], [], color=COL[m], marker=MRK[m], ms=4, lw=1.8, label=f"{LAB[m]} ({y[-1]:.0f}%)")
+        ax.set_title(f"{MODEL_LAB[mt]}: first repetition detection")
+        ax.set_ylim(-3, 103); ax.legend(loc="center right", fontsize=7, handlelength=1.6)
+    d = c[(c.model == "qwen3-8b") & (c["mode"] == "int3")]
+    t = d[d.outcome == "detect"].t.values
+    det = 100 * d[d.outcome == "detect"].cuminc.values
+    cor = 100 * d[d.outcome == "t_correct"].cuminc.values
+    oth = 100 * d[d.outcome == "t_other"].cuminc.values
+    ax = axes[2]
+    ax.stackplot(t, det, cor, oth, 100 - det - cor - oth,
+                 colors=[COL["int3"], "#2ca25f", "#9c9c9c", "#eeeeee"],
+                 labels=["repetition detected", "stopped, correct", "stopped, wrong / no answer", "still generating"])
+    ax.set_title("Qwen3-8B INT3: first outcome by length"); ax.set_ylim(0, 100)
+    ax.legend(loc="upper left", fontsize=6.5, framealpha=0.9)
+    for ax in axes:
+        ax.set_xticks(ticks); ax.set_xticklabels(["0", "8k", "16k", "24k", "32k"]); ax.set_xlim(0, 32768)
+        ax.axvline(8192, color="#9c9c9c", ls=":", lw=0.8); ax.grid(axis="y"); ax.set_xlabel("Generated tokens")
+    axes[0].set_ylabel("Cumulative share of traces (%)")
+    fig.tight_layout()
     save(fig, "fig3_survival")
 
 
@@ -333,7 +333,7 @@ def fig_layers():
     for mt, f in files.items():
         R = [json.loads(l) for l in open(f)]
         nL = len(R[0]["layers"])
-        lp = f"results/logits_{mt}.json"
+        lp = f"results/logits_causal_{mt}.json" if os.path.exists(f"results/logits_causal_{mt}.json") else f"results/logits_{mt}.json"
         LG = json.load(open(lp)) if os.path.exists(lp) else None
         for m in ["int4", "int3"]:
             sty = dict(color=COL[m], ls=LS[mt], lw=1.6, marker=MRK[m], ms=3,

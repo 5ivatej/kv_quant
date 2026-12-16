@@ -180,6 +180,8 @@ def main():
         **({"block_size": args.block_size} if args.block_size else {}),
         attention_config=AttentionConfig(backend=args.backend, flash_attn_version=args.flash_attn_version),
     )
+    if kvq.special_mode(args.mode) in ("newq", "histq"):
+        kvq.set_runner(llm)
     tok = llm.get_tokenizer()
     eng = llm.llm_engine
     layer_count = eng.model_config.hf_config.num_hidden_layers

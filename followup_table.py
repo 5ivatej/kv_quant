@@ -76,3 +76,33 @@ for _, r in out.iterrows():
 L += [r"\bottomrule", r"\end{tabular}"]
 open("paper/tables/ablation.tex", "w").write("\n".join(L) + "\n")
 print("wrote paper/tables/ablation.tex")
+
+
+# ---------------- reviewer: loop-risk contrasts and the K x rest-of-cache interaction (paired, by problem)
+def interaction(col, B=4000, seed=0):
+    """Effect of quantizing layer-0 K with the rest BF16 (onlyk0 - bf16) vs with the rest INT3 (int3 - skipk0).
+    Question-weighted: per-problem means, cluster bootstrap over problems."""
+    per = d.pivot_table(index="id", columns="mode", values=col, aggfunc="mean")
+    a = (per["int3_onlyk0"] - per["bf16"]).values          # K effect, rest BF16
+    b = (per["int3"] - per["int3_skipk0"]).values          # K effect, rest INT3
+    tot = (per["int3"] - per["bf16"]).values               # full INT3 effect
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(a), (B, len(a)))
+    out = {}
+    for name, v in [("K_rest_bf16", a), ("K_rest_int3", b), ("interaction", b - a), ("full_int3", tot)]:
+        bs = v[idx].mean(1)
+        out[name] = (100 * v.mean(), 100 * np.percentile(bs, 2.5), 100 * np.percentile(bs, 97.5))
+    share = a[idx].mean(1) / tot[idx].mean(1)
+    out["share_K_alone_of_full"] = (100 * a.mean() / tot.mean(), 100 * np.percentile(share, 2.5),
+                                    100 * np.percentile(share, 97.5))
+    return out
+
+
+rows = []
+for col in ["loop", "correct"]:
+    d[col] = d[col].astype(float)
+    for k, (m, lo, hi) in interaction(col).items():
+        rows.append(dict(outcome=col, contrast=k, est=m, lo=lo, hi=hi))
+ia = pd.DataFrame(rows)
+ia.to_csv("results/followup_interaction.csv", index=False)
+print(ia.round(1).to_string(index=False))

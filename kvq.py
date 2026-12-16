@@ -45,7 +45,7 @@ def parse_mode(mode: str):
         return ("none", None, None)
     if mode in ("fp8", "fp8_sim"):
         return ("fp8", 8, None)
-    spec = re.fullmatch(r"int([2-8])(?:_g([1-9]\d*))?(?:_(?:skip|only)[kv]?\d+(?:-\d+)*|_kivi|_sinkk)?", mode)
+    spec = re.fullmatch(r"int([2-8])(?:_g([1-9]\d*))?(?:_(?:skip|only)[kv]?\d+(?:-\d+)*|_kivi|_sinkk|_newq|_histq)?", mode)
     if spec:
         bits, group = spec.groups()
         return ("int", int(bits), int(group or 32))
@@ -124,11 +124,44 @@ def quantize_kv(policy, quantize, layer_idx, key, value):
 #                  (the attention-sink token) in every layer, which stay BF16.
 # Full CUDA graphs are only captured for pure-decode batches (vLLM splits the cache-update op out of
 # piecewise graphs), so both hooks use shape-static tensor ops on the decode path.
-STATS = {}  # GPU counters for verification: kivi_blocks, sink_tokens
+#   int<b>_newq  : prompt tokens (for landmark runs: prompt + saved BF16 prefix) keep BF16 K/V; tokens
+#                  generated in this run are INT-b.  int<b>_histq: the reverse.  "Prompt" is taken from
+#                  vLLM's per-request num_prompt_tokens, so recomputation after preemption is labelled correctly.
+STATS = {}  # counters for verification: kivi_blocks, sink_tokens, hist_tokens
+RUNNER = None  # vLLM GPUModelRunner (in-process), set by set_runner(llm) for newq/histq
+
+
+def set_runner(llm):
+    global RUNNER
+    RUNNER = llm.llm_engine.model_executor.driver_worker.worker.model_runner
+
+
+def _history_mask(layer, n_tokens):
+    """Bool mask over this step's tokens: position < request's prompt length. None while capturing
+    (pure decode, never history) or before the runner is registered (profiling)."""
+    if torch.cuda.is_current_stream_capturing() or RUNNER is None:
+        return None
+    from vllm.forward_context import get_forward_context
+    md = get_forward_context().attn_metadata
+    if isinstance(md, dict):
+        md = md.get(layer.layer_name)
+    if md is None:
+        return None
+    nr = md.seq_lens.shape[0]
+    dev = md.seq_lens.device
+    qsl = md.query_start_loc[: nr + 1].long()
+    qlen = qsl[1:] - qsl[:-1]
+    start = md.seq_lens.long() - qlen
+    npt = torch.as_tensor(RUNNER.input_batch.num_prompt_tokens[:nr], device=dev).long()
+    tok_req = torch.repeat_interleave(torch.arange(nr, device=dev), qlen)
+    pos = start[tok_req] + torch.arange(tok_req.numel(), device=dev) - qsl[:-1][tok_req]
+    mask = torch.zeros(n_tokens, dtype=torch.bool, device=dev)
+    mask[: tok_req.numel()] = pos < npt[tok_req]
+    return mask
 
 
 def special_mode(mode):
-    m = re.fullmatch(r"int[2-8](?:_g\d+)?_(kivi|sinkk)", mode)
+    m = re.fullmatch(r"int[2-8](?:_g\d+)?_(kivi|sinkk|newq|histq)", mode)
     return m[1] if m else None
 
 
@@ -187,6 +220,21 @@ def _patch_special(kind, mode):
             if key is not None:
                 _kivi_finalize_blocks(kv_cache, slot_mapping, bits)
             return out
+    elif kind in ("newq", "histq"):
+        def wrapped(self, layer, key, value, kv_cache, slot_mapping, *args, **kwargs):
+            if key is None:
+                return original(self, layer, key, value, kv_cache, slot_mapping, *args, **kwargs)
+            hist = _history_mask(layer, key.shape[0])
+            if hist is None:            # decode under graph capture / profiling: all tokens are "new"
+                if kind == "histq":
+                    return original(self, layer, key, value, kv_cache, slot_mapping, *args, **kwargs)
+                return original(self, layer, qfn(key), qfn(value), kv_cache, slot_mapping, *args, **kwargs)
+            q = hist if kind == "histq" else ~hist
+            m = q[:, None, None]
+            k2 = torch.where(m, qfn(key), key); v2 = torch.where(m, qfn(value), value)
+            if "hist_tokens" in STATS:
+                STATS["hist_tokens"] += int(hist.sum())
+            return original(self, layer, k2, v2, kv_cache, slot_mapping, *args, **kwargs)
     else:
         def wrapped(self, layer, key, value, kv_cache, slot_mapping, *args, **kwargs):
             if key is None:

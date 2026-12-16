@@ -19,7 +19,7 @@ from trace_io import read_jsonl
 WINDOW, STRIDE, NGRAM = 2048, 256, 32
 
 
-def repetition_windows(ids, window=WINDOW, stride=STRIDE, ngram=NGRAM):
+def repetition_windows(ids, window=WINDOW, stride=STRIDE, ngram=NGRAM, threshold=0.5):
     """Return first detection at window end and legacy persistent onset at window start."""
     if len(ids) < window:
         return None, None
@@ -40,7 +40,7 @@ def repetition_windows(ids, window=WINDOW, stride=STRIDE, ngram=NGRAM):
                 del counts[expired]
         end = start + ngram
         if end >= window and (end - window) % stride == 0:
-            if 2 * (gram_count - len(counts)) >= gram_count:
+            if (gram_count - len(counts)) >= threshold * gram_count:
                 if first is None:
                     first = end
                 if persistent_start is None:

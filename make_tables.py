@@ -50,9 +50,13 @@ BLT = ["$<$4k", "4--8k", "8--12k", "12--16k", "16--24k", "24--32k"]
 L = [r"\begin{tabular}{ll" + "r" * len(BL) + "}", r"\toprule",
      "Model & KV & " + " & ".join(BLT) + r" \\"]
 for mt in models:
-    n = g[(g.model_tag == mt) & (g["mode"] == "bf16")].groupby("ref_bucket", observed=False).size()
+    gb = g[(g.model_tag == mt) & (g["mode"] == "bf16")]
+    n = gb.groupby("ref_bucket", observed=False).size()
+    nq = gb.groupby("ref_bucket", observed=False).id.nunique()
+    ngp = gb[gb.task == "gpqa"].groupby("ref_bucket", observed=False).size()
     L.append(r"\midrule")
-    L.append(f"\\multicolumn{{2}}{{l}}{{\\textit{{{MODEL_LAB[mt]}: traces per bucket}}}} & " + " & ".join(f"\\textit{{{n.get(b,0)}}}" for b in BL) + r" \\")
+    L.append(f"\\multicolumn{{2}}{{l}}{{\\textit{{{MODEL_LAB[mt]}: traces / questions}}}} & " + " & ".join(f"\\textit{{{n.get(b,0)}/{nq.get(b,0)}}}" for b in BL) + r" \\")
+    L.append(f"\\multicolumn{{2}}{{l}}{{\\textit{{\\quad of which GPQA traces}}}} & " + " & ".join(f"\\textit{{{ngp.get(b,0)}}}" for b in BL) + r" \\")
     for m in MODES:
         d = g[(g.model_tag == mt) & (g["mode"] == m)]
         if d.empty:
@@ -78,7 +82,8 @@ for mt in models:
         L.append(f"{MODEL_LAB[mt]} & {LAB[m].split(' ')[0]} & {r.loop_frac:.1f} & {f(r.onset_p10)} & {f(r.onset_median)} & "
                  f"{r.surv_at_8k:.1f} & {r.surv_at_16k:.1f} \\\\")
 L += [r"\bottomrule", r"\end{tabular}"]
-open("paper/tables/loops.tex", "w").write("\n".join(L) + "\n")
+if not os.path.exists("results/incidence_table.csv"):  # superseded by incidence.py (observed incidence)
+    open("paper/tables/loops.tex", "w").write("\n".join(L) + "\n")
 
 # ---------------- Table 4: GLM interaction (if available)
 fp = lambda p: "$<$0.001" if p < 0.001 else f"{p:.3f}"
