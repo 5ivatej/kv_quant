@@ -64,6 +64,15 @@ def file_digest(path):
         return hashlib.file_digest(source, "sha256").hexdigest()
 
 
+def resolved_revision(model, revision):
+    """Commit hash of the Hugging Face snapshot that will actually be loaded (recorded in the manifest)."""
+    try:
+        from huggingface_hub import snapshot_download
+        return Path(snapshot_download(model, revision=revision, local_files_only=True)).name
+    except Exception as exc:  # offline cache miss: record why
+        return f"unresolved: {type(exc).__name__}"
+
+
 def load_prefixes(args, problems):
     prefixes = {}
     if args.prefix_traces is None:
@@ -142,6 +151,7 @@ def main():
     max_model_len = args.max_model_len or (args.max_tokens + (args.prefix_len or 0) + 4096)
     config = {
         "mode": args.mode, "model": args.model, "revision": args.revision,
+        "resolved_revision": resolved_revision(args.model, args.revision),
         "data_sha256": file_digest(args.data), "tasks": sorted(tasks), "limit": args.limit,
         "n_math": args.n_math, "n_mc": args.n_mc,
         "prefix_source_sha256": file_digest(args.prefix_traces), "prefix_len": args.prefix_len,
@@ -165,6 +175,10 @@ def main():
     from vllm.config.attention import AttentionConfig
     from vllm.inputs import TokensPrompt
 
+    if kvq.special_mode(args.mode) in ("histt", "allt", "newq", "histq") and not (
+            args.enforce_eager and args.no_prefix_caching):
+        raise ValueError("history/new-write modes need --enforce_eager --no_prefix_caching (no graph replay, "
+                         "no shared prompt blocks)")
     if kvq.special_mode(args.mode) == "kivi" and args.block_size != 32:
         raise ValueError("int*_kivi uses one 32-token paged block per key group; pass --block_size 32")
     policy = kvq.cache_policy(args.mode)
@@ -180,7 +194,7 @@ def main():
         **({"block_size": args.block_size} if args.block_size else {}),
         attention_config=AttentionConfig(backend=args.backend, flash_attn_version=args.flash_attn_version),
     )
-    if kvq.special_mode(args.mode) in ("newq", "histq"):
+    if kvq.special_mode(args.mode) in ("newq", "histq", "histt", "allt"):
         kvq.set_runner(llm)
     tok = llm.get_tokenizer()
     eng = llm.llm_engine

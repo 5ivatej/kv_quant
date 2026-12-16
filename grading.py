@@ -109,11 +109,12 @@ def lang_switch(text):
 
 # ---------------------------------------------------------------- taxonomy
 def classify(r):
-    """Mutually exclusive failure categories (ordered by priority)."""
-    if r["correct"]:
-        return "correct"
-    trunc = r["finish_reason"] == "length" or "</think>" not in r["text"]
-    if trunc:
+    """Mutually exclusive outcome categories, one loop definition everywhere (= trace_audit.py):
+    a loop is a trace that hits the generation cap AND whose final 2,048 tokens are >=95% periodic
+    (period <= 1024) or have >50% repeated 32-grams. Cap-ending categories take priority over answer
+    status, so the 3 cap hits whose boxed answer is credited for accuracy are counted here as loops/caps;
+    answer correctness stays a separate field (r["correct"])."""
+    if r["finish_reason"] == "length":
         if r["period"] > 0:
             return "loop: verbatim cycle (truncated)"
         if r["rep32"] > 0.5:
@@ -121,18 +122,24 @@ def classify(r):
         if r["lang_switch"]:
             return "degenerate: language/charset drift"
         return "budget exhausted: non-repetitive (self-doubt / over-exploration)"
+    if r["correct"]:
+        return "correct"
     if r["pred"] is None:
         return "terminated: no final answer"
     return "terminated: wrong answer"
 
 
+LOOP_WINDOW = 2048  # final-window length for the cap-ending loop rule (period and 32-gram tests)
+
+
 def load(path):
-    recs = [json.loads(l) for l in open(path)]
+    from trace_io import read_jsonl  # reads .jsonl or the committed .jsonl.gz
+    recs = list(read_jsonl(path))
     for r in recs:
         r["pred"], r["correct"] = grade(r)
         ids = r["token_ids"]
-        r["rep32"] = ngram_repeat_frac(ids)
-        r["period"] = tail_period(ids)
+        r["rep32"] = ngram_repeat_frac(ids, tail=LOOP_WINDOW)
+        r["period"] = tail_period(ids, tail=LOOP_WINDOW)
         r["doubt"] = doubt_rate(r["text"].split("</think>")[0])
         r["lang_switch"] = lang_switch(r["text"])
         r["think_closed"] = "</think>" in r["text"]

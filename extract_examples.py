@@ -1,6 +1,7 @@
 """Pick real trace excerpts for the qualitative figure -> results/examples.json"""
 import json, re
 import pandas as pd
+from trace_io import read_jsonl
 from transformers import AutoTokenizer
 
 tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
@@ -11,8 +12,7 @@ bf_acc = g8[g8["mode"] == "bf16"].groupby("id").correct.mean()
 
 
 def load(mode, pid, s):
-    for l in open(f"runs/qwen3-8b/{mode}.jsonl"):
-        t = json.loads(l)
+    for t in read_jsonl(f"runs/qwen3-8b/{mode}.jsonl"):
         if t["id"] == pid and t["sample"] == s:
             return t
 
@@ -32,8 +32,7 @@ ex.append(dict(mode="int3", title=f"(a) INT3 · {r.id} (BF16 solves {100*bf_acc[
 
 # (b) INT3 long-period loop (paragraph-level cycle)
 cand = []
-for l in open("runs/qwen3-8b/int3.jsonl"):
-    tt = json.loads(l)
+for tt in read_jsonl("runs/qwen3-8b/int3.jsonl"):
     if tt["finish_reason"] != "length":
         continue
     import numpy as np
@@ -58,7 +57,7 @@ if len(w):
                    text=clean(ans)[max(0, clean(ans).rfind("boxed") - 520):clean(ans).rfind("boxed") + 40]))
 
 # (d) INT2: degeneration from the first few hundred tokens
-t = json.loads(open("runs/qwen3-8b/int2.jsonl").readline())
+t = next(read_jsonl("runs/qwen3-8b/int2.jsonl"))
 ex.append(dict(mode="int2", title=f"(d) INT2 · {t['id']} — degenerates almost immediately",
                text=clean(tok.decode(t["token_ids"][:220]))))
 json.dump(ex, open("results/examples.json", "w"), indent=1, ensure_ascii=False)

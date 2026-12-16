@@ -28,7 +28,7 @@ for rd in args.runs:
     model = os.path.basename(rd.rstrip("/"))
     for m in MODE_ORDER:
         p = os.path.join(rd, f"{m}.jsonl")
-        if os.path.exists(p):
+        if os.path.exists(p) or os.path.exists(p + ".gz"):
             for r in load(p):
                 r["model_tag"] = model
                 rows.append(r)

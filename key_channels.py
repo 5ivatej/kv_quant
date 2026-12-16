@@ -32,7 +32,8 @@ for name, run in [("Qwen/Qwen3-8B", "runs/qwen3-8b"), ("Qwen/Qwen3-14B", "runs/q
     tok = AutoTokenizer.from_pretrained(name)
     model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, attn_implementation="chan_probe").eval()
     agg = None
-    rs = [json.loads(l) for l in open(f"{run}/bf16.jsonl")][:3]
+    from trace_io import read_jsonl
+    rs = list(read_jsonl(f"{run}/bf16.jsonl"))[:3]
     for r in rs:
         p = tok.apply_chat_template([{"role": "user", "content": probs[r["id"]]["prompt"]}], tokenize=True,
                                     add_generation_prompt=True, enable_thinking=True)

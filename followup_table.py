@@ -22,13 +22,17 @@ ARMS = [  # (mode, label, group)
 ]
 
 
-def paired(a, b, B=4000, seed=0):
-    """Cluster bootstrap over problems of mean(acc_a - acc_b) (identical to ablation.py)."""
-    pa = a.groupby("id").correct.mean(); pb = b.groupby("id").correct.mean()
-    ids = pa.index.intersection(pb.index); dlt = (pa[ids] - pb[ids]).values
+def paired(a, b, col="correct", B=4000, seed=0):
+    """Question-weighted cluster bootstrap over problems of mean(col_a - col_b) (identical to ablation.py)."""
+    pa = a.groupby("id")[col].mean(); pb = b.groupby("id")[col].mean()
+    ids = pa.index.intersection(pb.index); dlt = (pa[ids] - pb[ids]).values.astype(float)
     bs = np.random.default_rng(seed).choice(dlt, (B, len(dlt))).mean(1)
     p = 2 * min((bs <= 0).mean(), (bs >= 0).mean())
     return 100 * dlt.mean(), 100 * np.percentile(bs, 2.5), 100 * np.percentile(bs, 97.5), min(1.0, max(p, 1 / B))
+
+
+def fp(p):
+    return "$p{<}0.001$" if p < 0.001 else f"$p{{=}}{p:.2f}$"
 
 
 cols = ["mode", "id", "sample", "task", "correct", "cat", "finish_reason"]
@@ -47,6 +51,7 @@ for m, lab, grp in ARMS:
     base = "int3" if grp == "rescue" else "bf16"
     if m not in ("bf16", "int3"):
         r.update(zip(["d", "lo", "hi", "p"], paired(x, d[d["mode"] == base])))
+        r.update(zip(["dl", "dl_lo", "dl_hi", "dl_p"], paired(x, d[d["mode"] == base], "loop")))
         r["vs"] = base
     out.append(r)
 out = pd.DataFrame(out)
@@ -55,24 +60,22 @@ out.to_csv("results/followup_layer0.csv", index=False)
 print(out.round(2).to_string(index=False))
 
 
-def fp(p):
-    return "$<$0.001" if p < 0.001 else f"{p:.3f}"
 
 
-L = [r"\begin{tabular}{llrrrrl}", r"\toprule",
-     r"Rest of cache & Layer-0 / layer-18 setting & AIME & GPQA-D & Loop (\%) & $\Delta$ (all) [95\% CI] & $p$ \\",
+L = [r"\begin{tabular}{llrrrll}", r"\toprule",
+     r"Rest & Layer-0 / layer-18 setting & AIME & GPQA-D & Loop (\%) & $\Delta$acc [95\% CI], $p$ & $\Delta$loop [95\% CI] \\",
      r"\midrule"]
 for _, r in out.iterrows():
     if r.group == "ref":
-        rest, setting, delta, p = "---", r.label, "---", "---"
+        rest, setting, delta, dloop = "---", r.label, "---", "---"
     else:
         rest = "INT3" if r.group == "rescue" else "BF16"
         setting = r.label
-        delta = f"{r.d:+.1f} [{r.lo:+.1f}, {r.hi:+.1f}] vs.\\ {r.vs.upper()}"
-        p = fp(r.p)
+        delta = f"{r.d:+.1f} [{r.lo:+.1f}, {r.hi:+.1f}], {fp(r.p)}"
+        dloop = f"{r.dl:+.1f} [{r.dl_lo:+.1f}, {r.dl_hi:+.1f}]"
     if r["mode"] in ("int3_skip0", "int3_only0"):
         L.append(r"\midrule")
-    L.append(f"{rest} & {setting} & {r.aime:.1f} & {r.gpqa:.1f} & {r.loop:.1f} & {delta} & {p} \\\\")
+    L.append(f"{rest} & {setting} & {r.aime:.1f} & {r.gpqa:.1f} & {r.loop:.1f} & {delta} & {dloop} \\\\")
 L += [r"\bottomrule", r"\end{tabular}"]
 open("paper/tables/ablation.tex", "w").write("\n".join(L) + "\n")
 print("wrote paper/tables/ablation.tex")
@@ -98,10 +101,30 @@ def interaction(col, B=4000, seed=0):
     return out
 
 
+def contrast(col, terms, B=4000, seed=0):
+    """Question-weighted linear contrast sum(c * per-problem mean of arm), cluster bootstrap over problems."""
+    per = d.pivot_table(index="id", columns="mode", values=col, aggfunc="mean")
+    v = sum(c * per[m] for m, c in terms).values
+    idx = np.random.default_rng(seed).integers(0, len(v), (B, len(v)))
+    bs = v[idx].mean(1)
+    return 100 * v.mean(), 100 * np.percentile(bs, 2.5), 100 * np.percentile(bs, 97.5)
+
+
+# 2x2x2 factorial cells (layer-0 K, layer-0 V, other layers): interaction of K with the OTHER layers,
+# holding layer-0 V fixed (the contrast above also changes layer-0 V together with the rest).
+FACT = {
+    "K_x_rest_V0_bf16": [("int3_skipv0", 1), ("int3_skip0", -1), ("int3_onlyk0", -1), ("bf16", 1)],
+    "K_x_rest_V0_int3": [("int3", 1), ("int3_skipk0", -1), ("int3_only0", -1), ("int3_onlyv0", 1)],
+    "V_rescue_vs_int3": [("int3_skipv0", 1), ("int3", -1)],
+}
+
 rows = []
 for col in ["loop", "correct"]:
     d[col] = d[col].astype(float)
     for k, (m, lo, hi) in interaction(col).items():
+        rows.append(dict(outcome=col, contrast=k, est=m, lo=lo, hi=hi))
+    for k, terms in FACT.items():
+        m, lo, hi = contrast(col, terms)
         rows.append(dict(outcome=col, contrast=k, est=m, lo=lo, hi=hi))
 ia = pd.DataFrame(rows)
 ia.to_csv("results/followup_interaction.csv", index=False)

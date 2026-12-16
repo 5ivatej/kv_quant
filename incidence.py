@@ -13,6 +13,7 @@ from multiprocessing import Pool
 import numpy as np
 import pandas as pd
 from trace_audit import repetition_windows
+from trace_io import read_jsonl
 
 MODES = {"qwen3-8b": ["bf16", "fp8", "int4", "int3", "int2"], "qwen3-14b": ["bf16", "fp8", "int4", "int3"]}
 LAB = {"bf16": "BF16", "fp8": "FP8", "int4": "INT4-g32", "int3": "INT3-g32", "int2": "INT2-g32"}
@@ -31,8 +32,8 @@ def load(mt, m):
     g = pd.read_parquet("results/graded.parquet")
     g = g[(g.model_tag == mt) & (g["mode"] == m)][["id", "sample", "task", "correct", "finish_reason", "n_tokens"]]
     ids = {}
-    for l in open(f"runs/{mt}/{m}.jsonl"):
-        r = json.loads(l); ids[(r["id"], r["sample"])] = r["token_ids"]
+    for r in read_jsonl(f"runs/{mt}/{m}.jsonl"):  # .jsonl or the committed .jsonl.gz
+        ids[(r["id"], r["sample"])] = r["token_ids"]
     g = g.copy(); g["ids"] = [ids[(a, b)] for a, b in zip(g.id, g["sample"])]
     return g
 
@@ -43,6 +44,7 @@ def events(d, window=2048, stride=256, thr=0.5, pool=None):
     stop = d.finish_reason == "stop"
     d["t_correct"] = np.where(stop & d.correct & d.detect.isna(), d.n_tokens, np.nan)
     d["t_other"] = np.where(stop & ~d.correct & d.detect.isna(), d.n_tokens, np.nan)
+    d["t_cap"] = np.where(~stop & d.detect.isna(), d.n_tokens, np.nan)  # hit the cap, never detected
     return d
 
 
@@ -67,7 +69,7 @@ def main():
         for mt, modes in MODES.items():
             for m in modes:
                 d = events(load(mt, m), pool=pool)
-                for col in ["detect", "t_correct", "t_other"]:
+                for col in ["detect", "t_correct", "t_other", "t_cap"]:
                     curves.append(pd.DataFrame(dict(model=mt, mode=m, outcome=col, t=GRID, cuminc=cuminc(d, col))))
                 row = dict(model=mt, mode=m, n=len(d), n_detected=int(d.detect.notna().sum()))
                 for x in (8192, 16384, 32768):
@@ -75,7 +77,14 @@ def main():
                 det = d.detect.dropna()
                 row["p10"] = float(np.percentile(det, 10)) if len(det) >= 10 else np.nan
                 row["median"] = float(np.median(det)) if len(det) >= 10 else np.nan
-                row["detected_then_correct"] = int((d.detect.notna() & d.correct).sum())
+                det_ = d.detect.notna(); stop_ = d.finish_reason == "stop"
+                row["detected_then_correct_stop"] = int((det_ & d.correct & stop_).sum())
+                row["detected_then_cap_credited"] = int((det_ & d.correct & ~stop_).sum())
+                row["cap_without_detection"] = int(d.t_cap.notna().sum())
+                for bench, sub in [("AIME", d[d.task != "gpqa"]), ("GPQA", d[d.task == "gpqa"])]:
+                    row[f"inc32k_{bench}"] = 100 * (sub.detect <= 32768).mean()
+                    dd = sub.detect.dropna()
+                    row[f"median_{bench}"] = float(np.median(dd)) if len(dd) >= 10 else np.nan
                 table.append(row)
                 print(row, flush=True)
                 if mt == "qwen3-8b" and m == "int3":

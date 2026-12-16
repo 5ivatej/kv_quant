@@ -18,7 +18,14 @@ affects long-CoT reasoning in Qwen3-8B and Qwen3-14B on AIME 2024/2025 and GPQA-
 | | INT3 | 68.1 | 65.2 | no loops |
 
 Mechanism: in Qwen3-8B layer 0, 98.7% of key energy lies in 4 of 128 channels, so per-token INT3 noise is as
-large as the attention-logit signal there (logit SNR 0.98 vs 2.39 for 14B).
+large as the attention-logit signal there (causally masked logit SNR 0.95 vs 2.33 for 14B; a candidate explanation of the 8B/14B gap).
+
+## Reproducing the paper
+
+`./reproduce_paper.sh` regenerates every table, figure and quoted number from the committed `runs/**/*.jsonl.gz`
+(CPU only). One loop definition is used everywhere: cap hit + final 2,048 tokens periodic or >50% repeated 32-grams.
+Model loads were not pinned; the only cached snapshots were Qwen3-8B `b968826d9c46` and Qwen3-14B `40c069824f45`
+(new runs record `resolved_revision` in their manifest).
 
 ## Layout
 - `kvq.py` - simulated INT-b KV cache (quantize-dequantize on cache write, vLLM monkeypatch); `_skipN` keeps layer N in BF16

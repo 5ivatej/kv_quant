@@ -1,4 +1,6 @@
-"""Correctness checks for the review follow-up cache modes (kvq.py: int3_kivi, int3_sinkk).
+"""Correctness checks for the review follow-up cache modes (kvq.py: int3_kivi, int3_sinkk, int3_newq/histt/allt).
+
+  python check_review_modes.py online   --mode int3_histt [--preempt]  # per-step K/V invariant, chunked prefill
 
   python check_review_modes.py readback --mode int3_kivi|int3_sinkk   # eager, reads the paged cache back
   python check_review_modes.py graph    --mode int3_kivi|int3_sinkk   # CUDA graphs on, GPU-side counters
@@ -155,9 +157,95 @@ def graph(mode):
                       "decode_tokens": sum(len(o.outputs[0].token_ids) for o in outs)}), flush=True)
 
 
+def online(mode, model=MODEL, preempt=False):
+    """Step-by-step cache invariant for the history/new-write modes (newq, histt, allt), K and V, every request.
+    Chunked prefill with 1-token remainders (max_num_batched_tokens=512, prompts of 512k+1 tokens), eager,
+    no prefix caching; with --preempt the KV pool is too small for the batch, forcing preemption + recompute.
+    Expected value of position p of a request with prompt length P after this step's write:
+      p <  P: BF16 raw (newq; histt/allt before the branch token at position P is written), else Q(raw)
+      p >= P: Q(raw) (newq, allt) or BF16 raw (histt)."""
+    kind = kvq.special_mode(mode)
+    assert kind in ("newq", "histt", "allt"), mode
+    kvq.patch_vllm(mode, required_backend="FLASH_ATTN")
+    from vllm.v1.attention.backends.flash_attn import FlashAttentionImpl
+    inner = FlashAttentionImpl.do_kv_cache_update
+    raw, seen, stats = {}, set(), dict(steps=0, checked_positions=0, rewrites=0, branch_events=0)
+    watch = {0}
+
+    def chk(self, layer, key, value, kv_cache, slot_mapping, *a, **kw):
+        li = kvq._layer_idx(layer)
+        st = kvq._step_tokens(layer) if key is not None else None
+        out = inner(self, layer, key, value, kv_cache, slot_mapping, *a, **kw)
+        if st is None or li not in watch:
+            return out
+        md, tok_req, pos, npt = st
+        ids = kvq.RUNNER.input_batch.req_ids
+        flat = kv_cache.view(2, -1, *kv_cache.shape[3:])
+        bs = kv_cache.shape[2]
+        for i, (r, p_) in enumerate(zip(tok_req.tolist(), pos.tolist())):
+            key_ = (ids[r], p_)
+            stats["rewrites"] += key_ in seen
+            seen.add(key_)
+            raw[key_] = (key[i].detach().clone(), value[i].detach().clone())
+        stats["steps"] += 1
+        for r in tok_req.unique().tolist():
+            rid, P = ids[r], int(npt[r])
+            last = int(md.seq_lens[r]) - 1
+            branched = last >= P
+            stats["branch_events"] += int((pos[tok_req == r] == P).any())
+            ps = sorted(set([0, P - 1, P, last] + torch.randint(0, last + 1, (48,)).tolist()) & set(range(last + 1)))
+            if branched and int((pos[tok_req == r] == P).any()):
+                ps = list(range(last + 1))                       # full check at the branch step
+            pt = torch.tensor(ps, device=md.block_table.device)
+            slots = md.block_table[r, pt // bs].long() * bs + pt % bs
+            for kv in (0, 1):
+                got = flat[kv].index_select(0, slots)
+                r_ = torch.stack([raw[(rid, p_)][kv] for p_ in ps])
+                q_ = kvq.fake_quant_int(r_, 3, 32)
+                hist = (pt < P)[:, None, None]
+                if kind == "newq":
+                    exp = torch.where(hist, r_, q_)
+                else:
+                    exp_hist = q_ if branched else r_
+                    exp = torch.where(hist, exp_hist, q_ if kind == "allt" else r_)
+                if not torch.equal(got, exp):
+                    bad = (got != exp).flatten(1).any(1).nonzero().flatten().tolist()
+                    raise AssertionError((mode, "KV"[kv], rid, "P", P, "last", last, "bad positions",
+                                          [ps[b] for b in bad[:8]]))
+            stats["checked_positions"] += len(ps)
+        return out
+    chk._kvq = True
+    FlashAttentionImpl.do_kv_cache_update = chk
+
+    from vllm import LLM, SamplingParams
+    from vllm.inputs import TokensPrompt
+    llm = LLM(model=model, dtype="bfloat16", max_model_len=4096, gpu_memory_utilization=float(
+              os.environ.get("CHECK_GPU_MEM", "0.45")), enable_prefix_caching=False, enforce_eager=True, seed=0,
+              max_num_batched_tokens=512, enable_chunked_prefill=True, max_num_seqs=8,
+              **({"num_gpu_blocks_override": 200} if preempt else {}))
+    raw.clear(); seen.clear()
+    for k in stats:
+        stats[k] = 0
+    kvq.set_runner(llm)
+    toks = prompts(6, 2600)
+    lens = [513, 1025, 700, 2049, 1537, 2600]                      # 512k+1 -> one-token prefill remainders
+    outs = llm.generate([TokensPrompt(prompt_token_ids=t[:n]) for t, n in zip(toks, lens)],
+                        SamplingParams(max_tokens=160, temperature=0, ignore_eos=True))
+    assert all(len(o.outputs[0].token_ids) == 160 for o in outs)
+    assert stats["branch_events"] >= len(lens), stats
+    if preempt:
+        assert stats["rewrites"] > 0, ("no recompute happened", stats)
+    print(json.dumps({"mode": mode, "check": "online", "model": model, "preempt": preempt, **stats}), flush=True)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("check", choices=["readback", "graph"])
+    ap.add_argument("check", choices=["readback", "graph", "online"])
     ap.add_argument("--mode", required=True)
+    ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--preempt", action="store_true")
     a = ap.parse_args()
-    (readback if a.check == "readback" else graph)(a.mode)
+    if a.check == "online":
+        online(a.mode, a.model, a.preempt)
+    else:
+        (readback if a.check == "readback" else graph)(a.mode)

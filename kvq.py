@@ -45,7 +45,7 @@ def parse_mode(mode: str):
         return ("none", None, None)
     if mode in ("fp8", "fp8_sim"):
         return ("fp8", 8, None)
-    spec = re.fullmatch(r"int([2-8])(?:_g([1-9]\d*))?(?:_(?:skip|only)[kv]?\d+(?:-\d+)*|_kivi|_sinkk|_newq|_histq)?", mode)
+    spec = re.fullmatch(r"int([2-8])(?:_g([1-9]\d*))?(?:_(?:skip|only)[kv]?\d+(?:-\d+)*|_kivi|_sinkk|_newq|_histq|_histt|_allt)?", mode)
     if spec:
         bits, group = spec.groups()
         return ("int", int(bits), int(group or 32))
@@ -136,6 +136,48 @@ def set_runner(llm):
     RUNNER = llm.llm_engine.model_executor.driver_worker.worker.model_runner
 
 
+def _step_tokens(layer):
+    """(metadata, token->request index, token positions, per-request prompt length) for this step's tokens,
+    or None during graph capture / before the runner is registered / on the profiling dummy run."""
+    if torch.cuda.is_current_stream_capturing() or RUNNER is None:
+        return None
+    from vllm.forward_context import get_forward_context
+    md = get_forward_context().attn_metadata
+    if isinstance(md, dict):
+        md = md.get(layer.layer_name)
+    if md is None:
+        return None
+    nr = md.seq_lens.shape[0]
+    dev = md.seq_lens.device
+    qsl = md.query_start_loc[: nr + 1].long()
+    qlen = qsl[1:] - qsl[:-1]
+    start = md.seq_lens.long() - qlen
+    npt = torch.as_tensor(RUNNER.input_batch.num_prompt_tokens[:nr], device=dev).long()
+    tok_req = torch.repeat_interleave(torch.arange(nr, device=dev), qlen)
+    pos = start[tok_req] + torch.arange(tok_req.numel(), device=dev) - qsl[:-1][tok_req]
+    return md, tok_req, pos, npt
+
+
+def _transcode_history(md, tok_req, pos, npt, kv_cache, bits, group):
+    """For every request whose branch token (position == prompt length) is written in this step, quantize
+    its whole history (positions < prompt length; BF16 until now) in place, K and V, in this layer's cache.
+    Runs after the step's own write and before this layer's attention reads the cache."""
+    hit = tok_req[pos == npt[tok_req]].unique()
+    if hit.numel() == 0:
+        return
+    bt = md.block_table
+    flat = kv_cache.view(2, -1, *kv_cache.shape[3:])   # [2, num_blocks*block_size, H, D]; .view raises if not a view
+    bs = kv_cache.shape[2]
+    for r in hit.tolist():
+        n = int(npt[r])
+        p = torch.arange(n, device=bt.device)
+        slots = bt[r, p // bs].long() * bs + p % bs
+        for kv in (0, 1):
+            flat[kv].index_copy_(0, slots, fake_quant_int(flat[kv].index_select(0, slots), bits, group))
+        if "transcoded_tokens" in STATS:
+            STATS["transcoded_tokens"] += n
+
+
 def _history_mask(layer, n_tokens):
     """Bool mask over this step's tokens: position < request's prompt length. None while capturing
     (pure decode, never history) or before the runner is registered (profiling)."""
@@ -161,7 +203,7 @@ def _history_mask(layer, n_tokens):
 
 
 def special_mode(mode):
-    m = re.fullmatch(r"int[2-8](?:_g\d+)?_(kivi|sinkk|newq|histq)", mode)
+    m = re.fullmatch(r"int[2-8](?:_g\d+)?_(kivi|sinkk|newq|histq|histt|allt)", mode)
     return m[1] if m else None
 
 
@@ -235,6 +277,29 @@ def _patch_special(kind, mode):
             if "hist_tokens" in STATS:
                 STATS["hist_tokens"] += int(hist.sum())
             return original(self, layer, k2, v2, kv_cache, slot_mapping, *args, **kwargs)
+    elif kind in ("histt", "allt"):
+        # Transcoded history: the prompt (+ saved prefix) is prefilled with exact BF16 K/V (BF16 reads
+        # throughout prefill), then quantized in place when the request's first generated token is written.
+        # New writes: BF16 (histt) or INT-b (allt). Requires eager execution and no prefix caching.
+        def wrapped(self, layer, key, value, kv_cache, slot_mapping, *args, **kwargs):
+            if key is None:
+                return original(self, layer, key, value, kv_cache, slot_mapping, *args, **kwargs)
+            if torch.cuda.is_current_stream_capturing():
+                raise RuntimeError(f"{mode} requires enforce_eager=True")
+            st = _step_tokens(layer)
+            if st is None:                                  # profiling dummy run
+                return original(self, layer, key, value, kv_cache, slot_mapping, *args, **kwargs)
+            md, tok_req, pos, npt = st
+            k2, v2 = key, value
+            if kind == "allt":
+                n = tok_req.numel()
+                new = torch.zeros(key.shape[0], dtype=torch.bool, device=key.device)
+                new[:n] = pos >= npt[tok_req]
+                m = new[:, None, None]
+                k2 = torch.where(m, qfn(key), key); v2 = torch.where(m, qfn(value), value)
+            out = original(self, layer, k2, v2, kv_cache, slot_mapping, *args, **kwargs)
+            _transcode_history(md, tok_req, pos, npt, kv_cache, bits, group)
+            return out
     else:
         def wrapped(self, layer, key, value, kv_cache, slot_mapping, *args, **kwargs):
             if key is None:

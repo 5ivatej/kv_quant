@@ -83,7 +83,7 @@ def fig_method():
     ax.text(60, 17.2, "autoregressive loop — up to 32,768 tokens; every step attends over all quantized past K/V",
             ha="center", fontsize=6.9, color="#666666")
     box(0.5, 1, 31, 10, "Generation (vLLM, 876 traces/config)\naccuracy · length · truncation", fc="#ffffff", fs=6.8)
-    box(34.5, 1, 31, 10, "Trace analysis\nloop onset (Kaplan–Meier)\nloop period · failure taxonomy", fc="#ffffff", fs=6.8)
+    box(34.5, 1, 31, 10, "Trace analysis\nrepetition incidence\nloop period · failure taxonomy", fc="#ffffff", fs=6.8)
     box(68.5, 1, 31, 10, "Teacher-forced probe (HF)\nattention entropy\nKL(p_BF16 ‖ p_Q)", fc="#ffffff", fs=6.8)
     save(fig, "fig1_method")
 
@@ -143,10 +143,12 @@ def fig_survival():
     det = 100 * d[d.outcome == "detect"].cuminc.values
     cor = 100 * d[d.outcome == "t_correct"].cuminc.values
     oth = 100 * d[d.outcome == "t_other"].cuminc.values
+    cap = 100 * d[d.outcome == "t_cap"].cuminc.values if (d.outcome == "t_cap").any() else 0 * det
     ax = axes[2]
-    ax.stackplot(t, det, cor, oth, 100 - det - cor - oth,
-                 colors=[COL["int3"], "#2ca25f", "#9c9c9c", "#eeeeee"],
-                 labels=["repetition detected", "stopped, correct", "stopped, wrong / no answer", "still generating"])
+    ax.stackplot(t, det, cor, oth, cap, np.clip(100 - det - cor - oth - cap, 0, None),
+                 colors=[COL["int3"], "#2ca25f", "#9c9c9c", "#5b5b5b", "#eeeeee"],
+                 labels=["repetition detected", "stopped, correct", "stopped, wrong / no answer",
+                         "cap, no detection", "still generating"])
     ax.set_title("Qwen3-8B INT3: first outcome by length"); ax.set_ylim(0, 100)
     ax.legend(loc="upper left", fontsize=6.5, framealpha=0.9)
     for ax in axes:

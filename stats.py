@@ -2,6 +2,7 @@
 
 python stats.py --runs runs/qwen3-8b [runs/qwen3-14b] --out results
 """
+from trace_io import read_jsonl
 import argparse, json, os
 import numpy as np
 import pandas as pd
@@ -48,10 +49,9 @@ for rd in args.runs:
     tag = os.path.basename(rd.rstrip("/"))
     for m in MODES:
         p = os.path.join(rd, f"{m}.jsonl")
-        if not os.path.exists(p):
+        if not (os.path.exists(p) or os.path.exists(p + ".gz")):
             continue
-        for l in open(p):
-            r = json.loads(l)
+        for r in read_jsonl(p):
             rows.append(dict(model_tag=tag, mode=m, id=r["id"], sample=r["sample"], n_tokens=r["n_tokens"],
                              finish=r["finish_reason"], onset=loop_onset(r["token_ids"])))
 on = pd.DataFrame(rows)

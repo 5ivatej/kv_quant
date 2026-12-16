@@ -18,18 +18,18 @@ qwen3-14b,fp8,Wrong final answer,231
 qwen3-14b,int4,Wrong final answer,223
 qwen3-14b,bf16,Wrong final answer,216
 qwen3-8b,int3,"Loop, period ≤16 tok",153
-qwen3-8b,int3,"Loop, period >16 tok",112
+qwen3-8b,int3,"Loop, period >16 tok",113
 qwen3-8b,fp8,"Budget exhausted, non-repetitive",48
 qwen3-14b,bf16,"Budget exhausted, non-repetitive",38
-qwen3-8b,bf16,"Budget exhausted, non-repetitive",36
+qwen3-8b,bf16,"Budget exhausted, non-repetitive",35
 qwen3-14b,fp8,"Budget exhausted, non-repetitive",35
 qwen3-8b,int4,"Budget exhausted, non-repetitive",34
 qwen3-14b,int4,"Budget exhausted, non-repetitive",33
 qwen3-14b,int3,"Budget exhausted, non-repetitive",26
-qwen3-8b,int3,"Budget exhausted, non-repetitive",21
+qwen3-8b,int3,"Budget exhausted, non-repetitive",20
 qwen3-8b,fp8,"Loop, period >16 tok",6
 qwen3-14b,int3,"Loop, period ≤16 tok",6
-qwen3-8b,bf16,"Loop, period >16 tok",4
+qwen3-8b,bf16,"Loop, period >16 tok",5
 qwen3-8b,bf16,"Loop, period ≤16 tok",4
 qwen3-8b,int3,Other,4
 qwen3-8b,int4,"Loop, period >16 tok",3
