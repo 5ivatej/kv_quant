@@ -15,5 +15,5 @@ py="${PYTHON:-python3}"
 "$py" make_figures.py
 "$py" -m unittest test_followup
 # Optional (CPU, needs the two checkpoints in the HF cache): Probe 4 input hashes and outlier-channel groups
-# "$py" outlier_groups.py
+# "$py" outlier_groups.py   (review_table.py also writes results/review_outlier_probe_paired.csv)
 echo "paper inputs regenerated under results/ and paper/{tables,figures}/"

@@ -166,6 +166,22 @@ for m in ("Qwen3-8B", "Qwen3-14B"):
     prow.append(dict(model=m, variant="int3_other_layers", label="INT3, mean over layers 1+", n=len(rest), kl=rest.mean()))
 pr = pd.DataFrame(prow)
 pr.to_csv("results/review_outlier_probe.csv", index=False)
+# paired per-trace contrasts vs plain INT3 keys (same trace, same checkpoint); bootstrap over traces
+paired = []
+for m in ("Qwen3-8B", "Qwen3-14B"):
+    recs = list(read_jsonl(f"{R}/matched-{m}.jsonl.gz"))
+    for r in recs:
+        base = r["layers"][0]["int3_keys_only"]["kl"]
+        paired.append(dict(model=m, trace_model=r["trace_model"], id=r["id"], sample=r["sample"],
+                           prompt_sha256=r["prompt_sha256"], keys_only=base,
+                           **{f"{v}_minus_keys_only": r["layers"][0][v]["kl"] - base for v, _ in V[1:]}))
+pp = pd.DataFrame(paired)
+pp.to_csv("results/review_outlier_probe_paired.csv", index=False)
+for m, x in pp.groupby("model"):
+    for v, _ in V[1:]:
+        dl = x[f"{v}_minus_keys_only"].values
+        bs = np.random.default_rng(0).choice(dl, (4000, len(dl))).mean(1)
+        print(f"{m} {v} - keys_only: {dl.mean():+.3f} [{np.percentile(bs, 2.5):+.3f}, {np.percentile(bs, 97.5):+.3f}]")
 print(pr.round(3).to_string(index=False))
 
 # ---------------------------------------------------------------- figure 10
