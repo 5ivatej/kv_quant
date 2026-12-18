@@ -1,0 +1,68 @@
+    model        mode  aime  gpqa  loop  dacc_vs_bf16  dacc_vs_int3  dloop_vs_int3
+ Qwen3-8B        bf16  71.2  60.9   1.0           NaN           NaN            NaN
+ Qwen3-8B        int3  28.7  38.4  30.7         -27.1           NaN            NaN
+ Qwen3-8B   int3_bs32  33.3  35.9  30.7         -28.0          -0.9            0.0
+ Qwen3-8B  int3_sinkk  32.9  40.4  28.2         -24.6           2.5           -2.2
+ Qwen3-8B int3_skipk0  55.8  55.1   2.4          -8.0          19.1          -23.4
+ Qwen3-8B   int3_kivi  67.1  61.6   0.6          -0.4          26.7          -24.4
+Qwen3-14B        bf16  74.6  64.9   0.5           NaN           NaN            NaN
+Qwen3-14B        int3  68.1  65.2   0.9          -1.3           NaN            NaN
+Qwen3-14B   int3_bs32  70.0  61.6   0.6          -3.6          -2.3           -0.1
+Qwen3-14B int3_skipk0  69.2  59.6   1.0          -5.3          -4.0            0.2
+Qwen3-14B   int3_kivi  75.8  61.6   0.1          -2.2          -0.9           -0.5
+    L      pop       mode history  new   n  acc  loop  trunc
+ 4096      all       bf16    BF16 BF16 371 28.0   0.8   58.5
+ 4096      all  int3_newq    BF16 INT3 371 22.1   1.6   65.0
+ 4096      all int3_histt    INT3 BF16 371 24.5   1.6   59.3
+ 4096      all  int3_allt    INT3 INT3 371 15.9  21.6   69.5
+ 4096 thinking       bf16    BF16 BF16 370 28.1   0.5   58.4
+ 4096 thinking  int3_newq    BF16 INT3 370 22.2   1.4   64.9
+ 4096 thinking int3_histt    INT3 BF16 370 24.6   1.4   59.2
+ 4096 thinking  int3_allt    INT3 INT3 370 15.9  21.4   69.5
+12288      all       bf16    BF16 BF16 371 47.2   1.3   30.5
+12288      all  int3_newq    BF16 INT3 371 45.0   3.2   28.0
+12288      all int3_histt    INT3 BF16 371 41.8   7.5   34.8
+12288      all  int3_allt    INT3 INT3 371 36.7  23.7   40.2
+12288 thinking       bf16    BF16 BF16 315 42.9   1.3   35.6
+12288 thinking  int3_newq    BF16 INT3 315 41.0   3.5   32.7
+12288 thinking int3_histt    INT3 BF16 315 37.5   7.6   39.7
+12288 thinking  int3_allt    INT3 INT3 315 31.1  27.6   47.0
+    L pop outcome        effect     d    lo   hi   p
+ 4096 all correct       history  -5.4  -9.6 -1.2 0.0
+ 4096 all correct           new  -6.7 -11.6 -1.7 0.0
+ 4096 all correct history_alone  -2.4  -8.3  3.7 0.4
+ 4096 all correct     new_alone  -3.7 -10.5  3.5 0.3
+ 4096 all correct   interaction  -6.1 -14.9  2.3 0.2
+ 4096 all correct  both_vs_bf16 -12.1 -19.1 -5.1 0.0
+ 4096 all    loop       history  11.4   8.2 14.8 0.0
+ 4096 all    loop           new  11.5   8.4 14.8 0.0
+ 4096 all    loop history_alone   1.3   0.0  2.9 0.1
+ 4096 all    loop     new_alone   1.5   0.0  3.5 0.1
+ 4096 all    loop   interaction  20.1  13.8 27.0 0.0
+ 4096 all    loop  both_vs_bf16  22.9  17.1 29.3 0.0
+12288 all correct       history  -6.3 -10.5 -2.3 0.0
+12288 all correct           new  -3.3  -6.6 -0.2 0.0
+12288 all correct history_alone  -4.3  -9.5  0.8 0.1
+12288 all correct     new_alone  -1.3  -5.5  2.8 0.5
+12288 all correct   interaction  -4.0 -12.0  3.7 0.3
+12288 all correct  both_vs_bf16  -9.6 -15.1 -4.3 0.0
+12288 all    loop       history  14.2   9.9 18.8 0.0
+12288 all    loop           new   7.3   3.2 11.2 0.0
+12288 all    loop history_alone   8.5   3.8 13.7 0.0
+12288 all    loop     new_alone   1.6  -1.3  4.5 0.3
+12288 all    loop   interaction  11.4   4.3 18.4 0.0
+12288 all    loop  both_vs_bf16  21.5  15.2 28.2 0.0
+    model                 variant                                        label  n    kl    lo    hi  kerr  kl_on_8b  kl_on_14b
+ Qwen3-8B          int3_keys_only                    INT3 keys (per-token g32) 24 4.306 4.130 4.473 0.206     4.372      4.239
+ Qwen3-8B       int3_restore_high      then restore the 4 high-energy channels 24 4.101 3.924 4.270 0.203     4.171      4.030
+ Qwen3-8B int3_fit_without_random          fit range without 4 random channels 24 3.903 3.778 4.027 0.193     3.971      3.834
+ Qwen3-8B   int3_fit_without_high fit range without the 4 high-energy channels 24 0.061 0.058 0.064 0.028     0.062      0.060
+ Qwen3-8B       int3_restore_rest     quantize only the 4 high-energy channels 24 0.161 0.148 0.176 0.035     0.165      0.157
+ Qwen3-8B       int3_other_layers                    INT3, mean over layers 1+ 24 0.234   NaN   NaN   NaN       NaN        NaN
+Qwen3-14B          int3_keys_only                    INT3 keys (per-token g32) 24 0.537 0.514 0.558 0.200     0.544      0.530
+Qwen3-14B       int3_restore_high      then restore the 4 high-energy channels 24 0.511 0.487 0.533 0.199     0.520      0.501
+Qwen3-14B int3_fit_without_random          fit range without 4 random channels 24 0.525 0.502 0.546 0.196     0.531      0.519
+Qwen3-14B   int3_fit_without_high fit range without the 4 high-energy channels 24 0.041 0.040 0.042 0.040     0.042      0.041
+Qwen3-14B       int3_restore_rest     quantize only the 4 high-energy channels 24 0.024 0.018 0.031 0.015     0.022      0.026
+Qwen3-14B       int3_other_layers                    INT3, mean over layers 1+ 24 0.169   NaN   NaN   NaN       NaN        NaN
+wrote fig10_crossed

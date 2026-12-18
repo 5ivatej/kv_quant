@@ -1,0 +1,19 @@
+\begin{tabular}{llrrrr}
+\toprule
+Branch at & History / new tokens & $n$ & Accuracy (\%) & Loop (\%) & Truncated (\%) \\
+\midrule
+4{,}096 & BF16 / BF16 & 371 & 28.0 & 0.8 & 58.5 \\
+ & BF16 / INT3 & 371 & 22.1 & 1.6 & 65.0 \\
+ & INT3 / BF16 & 371 & 24.5 & 1.6 & 59.3 \\
+ & INT3 / INT3 & 371 & 15.9 & 21.6 & 69.5 \\
+ & \multicolumn{5}{l}{\emph{interaction (loop):} +20.1 [+13.8, +27.0]} \\
+ & \multicolumn{5}{l}{\emph{interaction (acc.):} -6.1 [-14.9, +2.3]} \\
+\midrule
+12{,}288 & BF16 / BF16 & 371 & 47.2 & 1.3 & 30.5 \\
+ & BF16 / INT3 & 371 & 45.0 & 3.2 & 28.0 \\
+ & INT3 / BF16 & 371 & 41.8 & 7.5 & 34.8 \\
+ & INT3 / INT3 & 371 & 36.7 & 23.7 & 40.2 \\
+ & \multicolumn{5}{l}{\emph{interaction (loop):} +11.4 [+4.3, +18.4]} \\
+ & \multicolumn{5}{l}{\emph{interaction (acc.):} -4.0 [-12.0, +3.7]} \\
+\bottomrule
+\end{tabular}

@@ -44,18 +44,40 @@ table built by `followup_table.py` -> `results/followup_layer0.csv`, `paper/tabl
 
 | Rest of cache | Layer setting | AIME | GPQA | Loops | Δ acc (all) |
 |---|---|---|---|---|---|
-| - | BF16 (all layers) | 71.2 | 60.9 | 0.9% | - |
-| - | INT3 (all layers) | 28.7 | 38.4 | 30.3% | - |
+| - | BF16 (all layers) | 71.2 | 60.9 | 1.0% | - |
+| - | INT3 (all layers) | 28.7 | 38.4 | 30.7% | - |
 | INT3 | layer 0 K+V in BF16 | 55.8 | 53.3 | 1.8% | +17.7 vs INT3 (p<0.001) |
 | INT3 | layer 0 K in BF16 | 55.8 | 55.1 | 2.4% | +19.1 vs INT3 (p<0.001) |
 | INT3 | layer 0 V in BF16 | 32.5 | 37.6 | 33.9% | +0.3 vs INT3 (p=0.89) |
 | INT3 | layer 18 K+V in BF16 (control) | 32.9 | 38.1 | 31.7% | +0.8 vs INT3 (p=0.66) |
-| BF16 | layer 0 K+V in INT3 | 53.8 | 50.8 | 13.4% | -11.8 vs BF16 (p<0.001) |
-| BF16 | layer 0 K in INT3 | 54.4 | 48.5 | 14.7% | -13.4 vs BF16 (p<0.001) |
+| BF16 | layer 0 K+V in INT3 | 53.8 | 50.8 | 13.6% | -11.8 vs BF16 (p<0.001) |
+| BF16 | layer 0 K in INT3 | 54.4 | 48.5 | 14.8% | -13.4 vs BF16 (p<0.001) |
 | BF16 | layer 0 V in INT3 | 70.6 | 58.3 | 0.8% | -2.1 vs BF16 (p=0.22) |
 
-Layer 0's keys are necessary and sufficient for most of the INT3 loop collapse; its values are not involved.
+Loops use the single cap-ending rule. Rescuing layer 0's keys removes about 95% of INT3's excess repetition, and quantizing
+them alone produces about half of it; the effect is amplified when the rest of the cache is also INT3. Its values show no detected rescue.
 The rerun endpoints reproduce the original sweep, and `trace_audit.py` reproduces the original paper numbers.
+
+## Cache-format controls and crossed design (third review, Dec 2026)
+
+Built by `review_table.py` from `runs/followup/review/**/*.jsonl.gz` -> `results/review_*.csv`,
+`paper/tables/{schemes,crossed}.tex`, `paper/figures/fig10_crossed.pdf`. Queue: `run_review.sh`, `run_review2.sh`.
+
+| Qwen3-8B, INT3 cache | AIME | GPQA | Loops | Δ acc vs BF16 [95% CI] |
+|---|---|---|---|---|
+| per-token g32 (main) | 28.7 | 38.4 | 30.7% | -27.1 |
+| per-token, 32-token pages | 33.3 | 35.9 | 30.7% | -28.0 |
+| first-token keys BF16 (sink) | 32.9 | 40.4 | 28.2% | -24.6 |
+| layer-0 keys BF16 | 55.8 | 55.1 | 2.4% | -8.0 [-12.2, -3.8] |
+| KIVI-style per-channel keys | 67.1 | 61.6 | 0.6% | -0.4 [-3.6, +3.0] |
+
+- KIVI-style arm keeps the newest incomplete 32-token page in BF16 (residual window not separated).
+- Qwen3-14B: no INT3 scheme differs detectably in loops; layer-0 keys BF16 is -4.0 [-7.6, -0.5] vs INT3 (borderline).
+- Crossed design (8B, 371 BF16 traces branched at 4,096 / 12,288, 12,288 more tokens): loops need both a quantized
+  history and quantized new tokens (interaction +20.1 [+13.8, +27.0] / +11.4 [+4.3, +18.4] loop points).
+  Modes `int3_newq/histt/allt` require `--enforce_eager --no_prefix_caching`; `check_review_modes.py online` verifies them.
+- Shared-bank probe (`entropy_matched.py --trace-files ... --outlier-calibration 512`): layer-0 INT3 key KL 4.31 (8B) vs
+  0.54 (14B) on identical inputs; fitting the range without the 4 high-energy channels -> 0.061; restoring them -> 4.10.
 
 ## Reanalyze existing traces
 

@@ -8,6 +8,7 @@ py="${PYTHON:-python3}"
 "$py" stats.py --runs runs/qwen3-8b runs/qwen3-14b        # paired bootstrap deltas, GLM
 "$py" incidence.py                                         # Fig 3 / Table 4: prospective repetition incidence + sensitivity
 "$py" followup_table.py                                    # Table 6: layer-0 K/V factorial + interaction contrasts
+"$py" review_table.py                                      # cache-format controls, crossed design, outlier probe (+ Fig 10)
 "$py" trace_audit.py runs/followup/layer0/*.jsonl.gz --out results/audit/layer0     # independent audit of the factorial
 "$py" make_tables.py
 "$py" make_figures.py
