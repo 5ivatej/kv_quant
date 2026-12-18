@@ -80,7 +80,7 @@ def fig_method():
         arr(x0 + w0 + 0.6, Y + H / 2, x1 - 0.6, Y + H / 2)
     ax.annotate("", xy=(28.5, Y - 0.6), xytext=(91.5, Y - 0.6),
                 arrowprops=dict(arrowstyle="-|>", color=COL["bf16"], lw=1.1, connectionstyle="arc3,rad=-0.18"))
-    ax.text(60, 17.2, "autoregressive loop — up to 32,768 tokens; every step attends over all quantized past K/V",
+    ax.text(60, 17.2, "autoregressive loop: up to 32,768 tokens; every step attends over all quantized past K/V",
             ha="center", fontsize=6.9, color="#666666")
     box(0.5, 1, 31, 10, "Generation (vLLM, 876 traces/config)\naccuracy · length · truncation", fc="#ffffff", fs=6.8)
     box(34.5, 1, 31, 10, "Trace analysis\nrepetition incidence\nloop period · failure taxonomy", fc="#ffffff", fs=6.8)
@@ -110,7 +110,7 @@ def fig_acc_vs_len():
         ax.set_xticks(range(len(BL))); ax.set_xticklabels(BL, fontsize=7.5)
         ax.set_xlim(-0.3, len(BL) - 0.1)
         ax.set_xlabel("Problem length class (BF16 median, tokens)")
-        ax.set_title(f"{MODEL_LAB[mt]}  —  AIME24/25 + GPQA-Diamond")
+        ax.set_title(f"{MODEL_LAB[mt]}: AIME24/25 + GPQA-Diamond")
         ax.grid(axis="y"); ax.set_ylim(-3, 100)
     axes[0][0].set_ylabel("Accuracy (%)")
     axes[0][0].legend(loc="lower left", handlelength=1.8)
@@ -174,7 +174,7 @@ def fig_lenhist():
                 cdf = [(fin <= x).sum() / len(d) * 100 for x in xs]
                 ax.plot(xs, cdf, color=COL[m], lw=1.7, label=LAB[m])
                 ax.plot(xs[::16], np.array(cdf)[::16], ls="none", marker=MRK[m], ms=3.6, color=COL[m], mec="white", mew=0.5)
-            ax.set_title(f"{MODEL_LAB[mt]} — {bench}")
+            ax.set_title(f"{MODEL_LAB[mt]}, {bench}")
             ax.set_xticks([0, 8192, 16384, 24576, 32768]); ax.set_xticklabels(["0", "8k", "16k", "24k", "32k"])
             ax.set_xlabel("Generated tokens"); ax.grid(axis="y"); ax.set_xlim(0, 32768); ax.set_ylim(-2, 102)
         axes[r][0].set_ylabel("Traces finished (%)")

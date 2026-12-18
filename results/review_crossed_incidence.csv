@@ -1,0 +1,2969 @@
+L,mode,id,sample,outcome,t
+4096,bf16,aime24_08,1,correct stop,4080
+4096,bf16,aime24_06,2,correct stop,5791
+4096,bf16,aime24_06,4,correct stop,6076
+4096,bf16,aime24_08,0,correct stop,6249
+4096,bf16,aime24_07,7,correct stop,6353
+4096,bf16,aime24_06,7,correct stop,6901
+4096,bf16,aime24_05,2,correct stop,7831
+4096,bf16,aime24_05,7,correct stop,7930
+4096,bf16,aime24_01,2,correct stop,8163
+4096,bf16,aime24_06,3,correct stop,8561
+4096,bf16,aime24_04,6,correct stop,8798
+4096,bf16,aime24_04,7,correct stop,9350
+4096,bf16,aime24_01,5,correct stop,9860
+4096,bf16,aime24_10,0,correct stop,10161
+4096,bf16,aime24_01,7,correct stop,10294
+4096,bf16,aime24_05,4,correct stop,10538
+4096,bf16,aime24_01,0,correct stop,11103
+4096,bf16,aime24_01,3,correct stop,11528
+4096,bf16,aime24_01,6,correct stop,11535
+4096,bf16,aime24_00,0,detected,2048
+4096,bf16,aime24_01,1,"cap, no detection",12288
+4096,bf16,aime24_02,0,"cap, no detection",12288
+4096,bf16,aime24_02,1,"cap, no detection",12288
+4096,bf16,aime24_02,2,"cap, no detection",12288
+4096,bf16,aime24_02,3,"cap, no detection",12288
+4096,bf16,aime24_02,4,"cap, no detection",12288
+4096,bf16,aime24_02,5,"cap, no detection",12288
+4096,bf16,aime24_02,6,"cap, no detection",12288
+4096,bf16,aime24_02,7,"cap, no detection",12288
+4096,bf16,aime24_03,0,"cap, no detection",12288
+4096,bf16,aime24_03,1,"cap, no detection",12288
+4096,bf16,aime24_03,2,"cap, no detection",12288
+4096,bf16,aime24_03,3,"cap, no detection",12288
+4096,bf16,aime24_03,4,"cap, no detection",12288
+4096,bf16,aime24_03,5,"cap, no detection",12288
+4096,bf16,aime24_03,6,"cap, no detection",12288
+4096,bf16,aime24_03,7,"cap, no detection",12288
+4096,bf16,aime24_05,1,"cap, no detection",12288
+4096,bf16,aime24_10,1,"cap, no detection",12288
+4096,bf16,aime24_16,4,correct stop,4618
+4096,bf16,aime24_10,2,"cap, no detection",12288
+4096,bf16,aime24_14,1,correct stop,6514
+4096,bf16,aime24_10,5,correct stop,9886
+4096,bf16,aime24_15,2,correct stop,7286
+4096,bf16,aime24_10,3,"cap, no detection",12288
+4096,bf16,aime24_10,4,"cap, no detection",12288
+4096,bf16,aime24_18,7,correct stop,6372
+4096,bf16,aime24_14,0,correct stop,8835
+4096,bf16,aime24_18,3,correct stop,7986
+4096,bf16,aime24_10,7,"cap, no detection",12288
+4096,bf16,aime24_13,0,"cap, no detection",12288
+4096,bf16,aime24_13,1,"cap, no detection",12288
+4096,bf16,aime24_13,2,"cap, no detection",12288
+4096,bf16,aime24_13,3,"cap, no detection",12288
+4096,bf16,aime24_13,5,"cap, no detection",12288
+4096,bf16,aime24_13,6,"cap, no detection",12288
+4096,bf16,aime24_13,7,"cap, no detection",12288
+4096,bf16,aime24_14,4,correct stop,12058
+4096,bf16,aime24_14,2,"cap, no detection",12288
+4096,bf16,aime24_17,6,correct stop,11276
+4096,bf16,aime24_20,1,correct stop,10593
+4096,bf16,aime24_15,1,"cap, no detection",12288
+4096,bf16,aime24_17,0,"cap, no detection",12288
+4096,bf16,aime24_17,1,"cap, no detection",12288
+4096,bf16,aime24_17,2,"cap, no detection",12288
+4096,bf16,aime24_17,3,"cap, no detection",12288
+4096,bf16,aime24_17,4,"cap, no detection",12288
+4096,bf16,aime24_17,5,"cap, no detection",12288
+4096,bf16,aime24_17,7,"cap, no detection",12288
+4096,bf16,aime24_18,1,"cap, no detection",12288
+4096,bf16,aime24_18,2,"cap, no detection",12288
+4096,bf16,aime24_18,4,"cap, no detection",12288
+4096,bf16,aime24_18,6,"cap, no detection",12288
+4096,bf16,aime24_20,0,"cap, no detection",12288
+4096,bf16,aime24_20,2,"cap, no detection",12288
+4096,bf16,aime24_20,3,"cap, no detection",12288
+4096,bf16,aime24_20,4,"cap, no detection",12288
+4096,bf16,aime24_21,1,other stop,6294
+4096,bf16,aime24_20,5,"cap, no detection",12288
+4096,bf16,aime24_21,0,other stop,9179
+4096,bf16,aime24_22,6,correct stop,6649
+4096,bf16,aime24_20,6,"cap, no detection",12288
+4096,bf16,aime24_21,5,other stop,8830
+4096,bf16,aime24_22,4,correct stop,8857
+4096,bf16,aime24_20,7,"cap, no detection",12288
+4096,bf16,aime24_22,3,correct stop,9792
+4096,bf16,aime24_23,0,correct stop,8930
+4096,bf16,aime24_23,2,correct stop,8716
+4096,bf16,aime24_22,5,correct stop,10519
+4096,bf16,aime24_21,2,"cap, no detection",12288
+4096,bf16,aime24_29,0,other stop,4264
+4096,bf16,aime24_27,0,correct stop,8665
+4096,bf16,aime24_21,4,"cap, no detection",12288
+4096,bf16,aime24_23,7,correct stop,9885
+4096,bf16,aime24_21,7,"cap, no detection",12288
+4096,bf16,aime24_25,6,correct stop,9794
+4096,bf16,aime24_23,3,detected,2048
+4096,bf16,aime24_27,2,correct stop,11204
+4096,bf16,aime24_25,0,"cap, no detection",12288
+4096,bf16,aime24_25,1,"cap, no detection",12288
+4096,bf16,aime24_25,2,"cap, no detection",12288
+4096,bf16,aime24_25,3,"cap, no detection",12288
+4096,bf16,aime24_25,4,"cap, no detection",12288
+4096,bf16,aime24_25,5,"cap, no detection",12288
+4096,bf16,aime24_25,7,"cap, no detection",12288
+4096,bf16,aime24_27,1,"cap, no detection",12288
+4096,bf16,aime24_27,3,"cap, no detection",12288
+4096,bf16,aime24_27,4,"cap, no detection",12288
+4096,bf16,aime24_27,5,"cap, no detection",12288
+4096,bf16,aime24_27,6,"cap, no detection",12288
+4096,bf16,aime24_27,7,"cap, no detection",12288
+4096,bf16,aime24_28,0,"cap, no detection",12288
+4096,bf16,aime24_28,1,"cap, no detection",12288
+4096,bf16,aime24_28,2,"cap, no detection",12288
+4096,bf16,aime24_28,3,"cap, no detection",12288
+4096,bf16,aime24_28,4,"cap, no detection",12288
+4096,bf16,aime24_28,5,"cap, no detection",12288
+4096,bf16,aime24_29,3,other stop,8131
+4096,bf16,aime24_28,6,"cap, no detection",12288
+4096,bf16,aime24_28,7,"cap, no detection",12288
+4096,bf16,aime24_29,2,other stop,11087
+4096,bf16,aime25_I_01,5,correct stop,6734
+4096,bf16,aime25_I_01,3,correct stop,8004
+4096,bf16,aime25_I_01,7,correct stop,7078
+4096,bf16,aime24_29,5,"cap, no detection",12288
+4096,bf16,aime25_I_03,0,correct stop,7207
+4096,bf16,aime25_I_01,1,correct stop,10498
+4096,bf16,aime24_29,6,"cap, no detection",12288
+4096,bf16,aime25_I_02,6,correct stop,8359
+4096,bf16,aime24_29,7,"cap, no detection",12288
+4096,bf16,aime25_I_01,4,"cap, no detection",12288
+4096,bf16,aime25_I_02,2,correct stop,11661
+4096,bf16,aime25_I_04,2,correct stop,10653
+4096,bf16,aime25_I_03,2,correct stop,11278
+4096,bf16,aime25_I_06,6,correct stop,10675
+4096,bf16,aime25_I_06,5,other stop,11442
+4096,bf16,aime25_I_04,0,"cap, no detection",12288
+4096,bf16,aime25_I_04,1,"cap, no detection",12288
+4096,bf16,aime25_I_04,3,correct stop,12271
+4096,bf16,aime25_I_04,6,"cap, no detection",12288
+4096,bf16,aime25_I_06,0,correct stop,12242
+4096,bf16,aime25_I_04,7,detected,2048
+4096,bf16,aime25_I_06,1,"cap, no detection",12288
+4096,bf16,aime25_I_06,2,"cap, no detection",12288
+4096,bf16,aime25_I_06,3,"cap, no detection",12288
+4096,bf16,aime25_I_06,4,"cap, no detection",12288
+4096,bf16,aime25_I_08,0,"cap, no detection",12288
+4096,bf16,aime25_I_08,1,"cap, no detection",12288
+4096,bf16,aime25_I_08,2,"cap, no detection",12288
+4096,bf16,aime25_I_08,3,"cap, no detection",12288
+4096,bf16,aime25_I_08,4,"cap, no detection",12288
+4096,bf16,aime25_I_08,5,"cap, no detection",12288
+4096,bf16,aime25_I_08,6,"cap, no detection",12288
+4096,bf16,aime25_I_08,7,"cap, no detection",12288
+4096,bf16,aime25_I_09,0,"cap, no detection",12288
+4096,bf16,aime25_I_09,1,"cap, no detection",12288
+4096,bf16,aime25_I_09,2,"cap, no detection",12288
+4096,bf16,aime25_I_09,3,"cap, no detection",12288
+4096,bf16,aime25_I_09,4,"cap, no detection",12288
+4096,bf16,aime25_I_09,5,"cap, no detection",12288
+4096,bf16,aime25_I_09,6,"cap, no detection",12288
+4096,bf16,aime25_I_09,7,"cap, no detection",12288
+4096,bf16,aime25_I_10,0,"cap, no detection",12288
+4096,bf16,aime25_I_10,1,"cap, no detection",12288
+4096,bf16,aime25_I_10,2,"cap, no detection",12288
+4096,bf16,aime25_I_10,3,"cap, no detection",12288
+4096,bf16,aime25_I_10,4,"cap, no detection",12288
+4096,bf16,aime25_I_10,5,"cap, no detection",12288
+4096,bf16,aime25_I_10,6,"cap, no detection",12288
+4096,bf16,aime25_I_10,7,"cap, no detection",12288
+4096,bf16,aime25_I_11,0,"cap, no detection",12288
+4096,bf16,aime25_I_11,1,"cap, no detection",12288
+4096,bf16,aime25_I_11,2,"cap, no detection",12288
+4096,bf16,aime25_I_11,3,"cap, no detection",12288
+4096,bf16,aime25_I_11,4,"cap, no detection",12288
+4096,bf16,aime25_I_11,5,"cap, no detection",12288
+4096,bf16,aime25_I_11,6,"cap, no detection",12288
+4096,bf16,aime25_I_11,7,"cap, no detection",12288
+4096,bf16,aime25_I_12,0,"cap, no detection",12288
+4096,bf16,aime25_I_12,1,"cap, no detection",12288
+4096,bf16,aime25_I_12,2,"cap, no detection",12288
+4096,bf16,aime25_I_12,3,"cap, no detection",12288
+4096,bf16,aime25_I_12,4,"cap, no detection",12288
+4096,bf16,aime25_I_12,5,"cap, no detection",12288
+4096,bf16,aime25_I_12,6,"cap, no detection",12288
+4096,bf16,aime25_I_12,7,"cap, no detection",12288
+4096,bf16,aime25_I_13,0,"cap, no detection",12288
+4096,bf16,aime25_I_13,1,"cap, no detection",12288
+4096,bf16,aime25_I_13,2,"cap, no detection",12288
+4096,bf16,aime25_I_13,3,"cap, no detection",12288
+4096,bf16,aime25_I_13,4,"cap, no detection",12288
+4096,bf16,aime25_I_13,5,"cap, no detection",12288
+4096,bf16,aime25_I_13,6,"cap, no detection",12288
+4096,bf16,aime25_I_13,7,"cap, no detection",12288
+4096,bf16,aime25_I_14,0,"cap, no detection",12288
+4096,bf16,aime25_II_03,6,correct stop,6505
+4096,bf16,aime25_I_14,1,"cap, no detection",12288
+4096,bf16,aime25_I_14,2,"cap, no detection",12288
+4096,bf16,aime25_I_14,3,"cap, no detection",12288
+4096,bf16,aime25_I_14,4,"cap, no detection",12288
+4096,bf16,aime25_I_14,5,"cap, no detection",12288
+4096,bf16,aime25_I_14,6,"cap, no detection",12288
+4096,bf16,aime25_II_05,2,correct stop,7323
+4096,bf16,aime25_I_14,7,"cap, no detection",12288
+4096,bf16,aime25_II_02,0,"cap, no detection",12288
+4096,bf16,aime25_II_05,0,correct stop,8182
+4096,bf16,aime25_II_06,6,correct stop,7891
+4096,bf16,aime25_II_02,1,"cap, no detection",12288
+4096,bf16,aime25_II_06,2,other stop,8105
+4096,bf16,aime25_II_05,4,correct stop,8318
+4096,bf16,aime25_II_02,2,"cap, no detection",12288
+4096,bf16,aime25_II_02,3,"cap, no detection",12288
+4096,bf16,aime25_II_02,4,"cap, no detection",12288
+4096,bf16,aime25_II_02,5,"cap, no detection",12288
+4096,bf16,aime25_II_05,1,correct stop,9998
+4096,bf16,aime25_II_02,6,"cap, no detection",12288
+4096,bf16,aime25_II_02,7,"cap, no detection",12288
+4096,bf16,aime25_II_05,3,correct stop,10540
+4096,bf16,aime25_II_04,0,"cap, no detection",12288
+4096,bf16,aime25_II_04,1,"cap, no detection",12288
+4096,bf16,aime25_II_04,5,correct stop,11820
+4096,bf16,aime25_II_04,2,"cap, no detection",12288
+4096,bf16,aime25_II_05,7,correct stop,11027
+4096,bf16,aime25_II_04,3,"cap, no detection",12288
+4096,bf16,aime25_II_04,4,"cap, no detection",12288
+4096,bf16,aime25_II_05,6,correct stop,11556
+4096,bf16,aime25_II_04,6,"cap, no detection",12288
+4096,bf16,aime25_II_04,7,"cap, no detection",12288
+4096,bf16,aime25_II_07,0,"cap, no detection",12288
+4096,bf16,aime25_II_07,1,"cap, no detection",12288
+4096,bf16,aime25_II_08,0,correct stop,8215
+4096,bf16,aime25_II_07,2,"cap, no detection",12288
+4096,bf16,aime25_II_09,7,correct stop,7370
+4096,bf16,aime25_II_07,3,"cap, no detection",12288
+4096,bf16,aime25_II_08,2,correct stop,9370
+4096,bf16,aime25_II_07,5,correct stop,11401
+4096,bf16,aime25_II_07,4,"cap, no detection",12288
+4096,bf16,aime25_II_08,7,correct stop,10243
+4096,bf16,aime25_II_08,3,correct stop,10752
+4096,bf16,aime25_II_07,6,"cap, no detection",12288
+4096,bf16,aime25_II_07,7,correct stop,12076
+4096,bf16,aime25_II_09,6,correct stop,10054
+4096,bf16,aime25_II_08,5,"cap, no detection",12288
+4096,bf16,aime25_II_09,1,"cap, no detection",12288
+4096,bf16,aime25_II_09,2,"cap, no detection",12288
+4096,bf16,aime25_II_10,7,correct stop,10129
+4096,bf16,aime25_II_09,3,"cap, no detection",12288
+4096,bf16,aime25_II_13,1,correct stop,9656
+4096,bf16,aime25_II_11,6,correct stop,10914
+4096,bf16,aime25_II_10,0,"cap, no detection",12288
+4096,bf16,aime25_II_10,2,"cap, no detection",12288
+4096,bf16,aime25_II_13,5,correct stop,9992
+4096,bf16,aime25_II_10,3,"cap, no detection",12288
+4096,bf16,aime25_II_10,4,"cap, no detection",12288
+4096,bf16,aime25_II_10,5,"cap, no detection",12288
+4096,bf16,aime25_II_10,6,"cap, no detection",12288
+4096,bf16,aime25_II_12,0,"cap, no detection",12288
+4096,bf16,aime25_II_12,1,"cap, no detection",12288
+4096,bf16,aime25_II_12,2,"cap, no detection",12288
+4096,bf16,aime25_II_12,3,"cap, no detection",12288
+4096,bf16,gpqa_005,0,correct stop,3033
+4096,bf16,aime25_II_12,4,"cap, no detection",12288
+4096,bf16,aime25_II_12,5,"cap, no detection",12288
+4096,bf16,aime25_II_12,6,"cap, no detection",12288
+4096,bf16,aime25_II_12,7,"cap, no detection",12288
+4096,bf16,aime25_II_13,0,"cap, no detection",12288
+4096,bf16,aime25_II_13,2,"cap, no detection",12288
+4096,bf16,aime25_II_13,3,"cap, no detection",12288
+4096,bf16,aime25_II_13,4,"cap, no detection",12288
+4096,bf16,aime25_II_13,6,"cap, no detection",12288
+4096,bf16,aime25_II_13,7,"cap, no detection",12288
+4096,bf16,aime25_II_14,0,"cap, no detection",12288
+4096,bf16,gpqa_027,0,other stop,5996
+4096,bf16,gpqa_067,0,correct stop,5194
+4096,bf16,aime25_II_14,1,"cap, no detection",12288
+4096,bf16,gpqa_015,1,other stop,7254
+4096,bf16,gpqa_023,1,other stop,7109
+4096,bf16,gpqa_025,0,other stop,7205
+4096,bf16,aime25_II_14,2,"cap, no detection",12288
+4096,bf16,gpqa_061,1,correct stop,6809
+4096,bf16,aime25_II_14,3,"cap, no detection",12288
+4096,bf16,gpqa_025,1,other stop,7943
+4096,bf16,gpqa_015,0,other stop,9487
+4096,bf16,gpqa_037,0,correct stop,7889
+4096,bf16,gpqa_061,0,correct stop,7718
+4096,bf16,aime25_II_14,4,"cap, no detection",12288
+4096,bf16,gpqa_056,1,correct stop,7959
+4096,bf16,gpqa_048,0,other stop,8359
+4096,bf16,gpqa_033,1,other stop,8498
+4096,bf16,gpqa_059,0,correct stop,8234
+4096,bf16,aime25_II_14,5,"cap, no detection",12288
+4096,bf16,gpqa_031,0,correct stop,9005
+4096,bf16,gpqa_056,0,correct stop,8835
+4096,bf16,gpqa_037,1,correct stop,9214
+4096,bf16,aime25_II_14,6,"cap, no detection",12288
+4096,bf16,gpqa_033,0,other stop,9502
+4096,bf16,gpqa_045,0,correct stop,9526
+4096,bf16,aime25_II_14,7,"cap, no detection",12288
+4096,bf16,gpqa_047,0,correct stop,9706
+4096,bf16,gpqa_074,1,detected,2304
+4096,bf16,gpqa_054,0,correct stop,9984
+4096,bf16,gpqa_023,0,other stop,11645
+4096,bf16,gpqa_031,1,correct stop,11168
+4096,bf16,gpqa_055,0,correct stop,11038
+4096,bf16,gpqa_078,0,correct stop,10212
+4096,bf16,gpqa_095,0,correct stop,5056
+4096,bf16,gpqa_086,1,correct stop,7419
+4096,bf16,gpqa_055,1,"cap, no detection",12288
+4096,bf16,gpqa_063,0,"cap, no detection",12288
+4096,bf16,gpqa_063,1,"cap, no detection",12288
+4096,bf16,gpqa_078,1,correct stop,10920
+4096,bf16,gpqa_090,0,other stop,7931
+4096,bf16,gpqa_095,1,correct stop,6629
+4096,bf16,gpqa_094,0,other stop,7637
+4096,bf16,gpqa_109,1,correct stop,6979
+4096,bf16,gpqa_090,1,other stop,8602
+4096,bf16,gpqa_149,0,other stop,5373
+4096,bf16,gpqa_079,0,"cap, no detection",12288
+4096,bf16,gpqa_079,1,correct stop,11635
+4096,bf16,gpqa_139,1,other stop,6068
+4096,bf16,gpqa_128,0,other stop,6957
+4096,bf16,gpqa_098,0,other stop,8658
+4096,bf16,gpqa_089,1,correct stop,10897
+4096,bf16,gpqa_110,1,other stop,8600
+4096,bf16,gpqa_084,1,"cap, no detection",12288
+4096,bf16,gpqa_121,1,other stop,8024
+4096,bf16,gpqa_153,1,correct stop,7294
+4096,bf16,gpqa_115,0,other stop,9522
+4096,bf16,gpqa_147,0,other stop,8264
+4096,bf16,gpqa_153,0,correct stop,8144
+4096,bf16,gpqa_115,1,other stop,9791
+4096,bf16,gpqa_131,1,other stop,8814
+4096,bf16,gpqa_152,1,other stop,8439
+4096,bf16,gpqa_155,0,other stop,8047
+4096,bf16,gpqa_130,0,other stop,9290
+4096,bf16,gpqa_091,0,"cap, no detection",12288
+4096,bf16,gpqa_142,1,other stop,9547
+4096,bf16,gpqa_091,1,"cap, no detection",12288
+4096,bf16,gpqa_131,0,other stop,10047
+4096,bf16,gpqa_099,0,"cap, no detection",12288
+4096,bf16,gpqa_121,0,correct stop,11432
+4096,bf16,gpqa_144,0,other stop,11066
+4096,bf16,gpqa_158,1,other stop,9619
+4096,bf16,gpqa_177,0,other stop,5763
+4096,bf16,gpqa_116,1,"cap, no detection",12288
+4096,bf16,gpqa_127,0,"cap, no detection",12288
+4096,bf16,gpqa_127,1,"cap, no detection",12288
+4096,bf16,gpqa_162,0,other stop,9658
+4096,bf16,gpqa_149,1,"cap, no detection",12288
+4096,bf16,gpqa_186,1,other stop,5457
+4096,bf16,gpqa_170,0,correct stop,8032
+4096,bf16,gpqa_173,0,correct stop,8057
+4096,bf16,gpqa_163,0,"cap, no detection",12288
+4096,bf16,gpqa_180,1,other stop,8338
+4096,bf16,gpqa_166,0,other stop,11085
+4096,bf16,gpqa_163,1,"cap, no detection",12288
+4096,bf16,gpqa_178,0,other stop,9891
+4096,bf16,gpqa_189,1,correct stop,8197
+4096,bf16,gpqa_196,1,other stop,7176
+4096,bf16,gpqa_173,1,other stop,10546
+4096,bf16,gpqa_179,1,other stop,9650
+4096,bf16,gpqa_186,0,other stop,9519
+4096,bf16,gpqa_166,1,"cap, no detection",12288
+4096,bf16,gpqa_190,1,correct stop,9017
+4096,bf16,gpqa_197,1,other stop,8929
+4096,bf16,gpqa_179,0,"cap, no detection",12288
+4096,bf16,gpqa_195,1,correct stop,10726
+4096,bf16,gpqa_187,0,"cap, no detection",12288
+4096,bf16,gpqa_187,1,"cap, no detection",12288
+4096,bf16,gpqa_194,0,"cap, no detection",12288
+4096,bf16,gpqa_194,1,"cap, no detection",12288
+4096,int3_newq,aime24_08,1,correct stop,3907
+4096,int3_newq,aime24_07,7,correct stop,4497
+4096,int3_newq,aime24_06,4,correct stop,5514
+4096,int3_newq,aime24_06,3,correct stop,6204
+4096,int3_newq,aime24_05,7,correct stop,6709
+4096,int3_newq,aime24_06,2,correct stop,6815
+4096,int3_newq,aime24_08,0,correct stop,7378
+4096,int3_newq,aime24_04,7,correct stop,9258
+4096,int3_newq,aime24_04,6,correct stop,9498
+4096,int3_newq,aime24_01,7,correct stop,9789
+4096,int3_newq,aime24_01,2,correct stop,10058
+4096,int3_newq,aime24_05,1,other stop,11331
+4096,int3_newq,aime24_00,0,detected,2048
+4096,int3_newq,aime24_01,0,"cap, no detection",12288
+4096,int3_newq,aime24_01,1,"cap, no detection",12288
+4096,int3_newq,aime24_01,3,"cap, no detection",12288
+4096,int3_newq,aime24_01,5,"cap, no detection",12288
+4096,int3_newq,aime24_01,6,"cap, no detection",12288
+4096,int3_newq,aime24_02,0,"cap, no detection",12288
+4096,int3_newq,aime24_02,1,"cap, no detection",12288
+4096,int3_newq,aime24_02,2,"cap, no detection",12288
+4096,int3_newq,aime24_02,3,"cap, no detection",12288
+4096,int3_newq,aime24_02,4,"cap, no detection",12288
+4096,int3_newq,aime24_02,5,"cap, no detection",12288
+4096,int3_newq,aime24_02,6,"cap, no detection",12288
+4096,int3_newq,aime24_02,7,"cap, no detection",12288
+4096,int3_newq,aime24_03,0,"cap, no detection",12288
+4096,int3_newq,aime24_03,1,"cap, no detection",12288
+4096,int3_newq,aime24_03,2,"cap, no detection",12288
+4096,int3_newq,aime24_03,3,"cap, no detection",12288
+4096,int3_newq,aime24_03,4,"cap, no detection",12288
+4096,int3_newq,aime24_03,5,"cap, no detection",12288
+4096,int3_newq,aime24_03,6,"cap, no detection",12288
+4096,int3_newq,aime24_03,7,"cap, no detection",12288
+4096,int3_newq,aime24_05,2,"cap, no detection",12288
+4096,int3_newq,aime24_06,7,correct stop,9388
+4096,int3_newq,aime24_05,4,"cap, no detection",12288
+4096,int3_newq,aime24_14,1,correct stop,5429
+4096,int3_newq,aime24_14,0,correct stop,6035
+4096,int3_newq,aime24_10,0,"cap, no detection",12288
+4096,int3_newq,aime24_10,2,correct stop,10870
+4096,int3_newq,aime24_18,2,correct stop,5931
+4096,int3_newq,aime24_10,1,"cap, no detection",12288
+4096,int3_newq,aime24_15,1,correct stop,7982
+4096,int3_newq,aime24_10,5,correct stop,10708
+4096,int3_newq,aime24_18,1,correct stop,7374
+4096,int3_newq,aime24_10,3,"cap, no detection",12288
+4096,int3_newq,aime24_18,4,correct stop,7670
+4096,int3_newq,aime24_10,4,"cap, no detection",12288
+4096,int3_newq,aime24_13,1,correct stop,11307
+4096,int3_newq,aime24_18,3,correct stop,8336
+4096,int3_newq,aime24_18,7,correct stop,8363
+4096,int3_newq,aime24_10,7,"cap, no detection",12288
+4096,int3_newq,aime24_14,4,correct stop,10136
+4096,int3_newq,aime24_15,2,correct stop,10051
+4096,int3_newq,aime24_13,0,"cap, no detection",12288
+4096,int3_newq,aime24_13,7,other stop,11392
+4096,int3_newq,aime24_13,2,"cap, no detection",12288
+4096,int3_newq,aime24_13,3,"cap, no detection",12288
+4096,int3_newq,aime24_13,5,"cap, no detection",12288
+4096,int3_newq,aime24_13,6,"cap, no detection",12288
+4096,int3_newq,aime24_14,2,"cap, no detection",12288
+4096,int3_newq,aime24_16,4,"cap, no detection",12288
+4096,int3_newq,aime24_17,0,"cap, no detection",12288
+4096,int3_newq,aime24_17,1,"cap, no detection",12288
+4096,int3_newq,aime24_17,2,"cap, no detection",12288
+4096,int3_newq,aime24_17,3,"cap, no detection",12288
+4096,int3_newq,aime24_17,4,"cap, no detection",12288
+4096,int3_newq,aime24_17,5,"cap, no detection",12288
+4096,int3_newq,aime24_17,6,"cap, no detection",12288
+4096,int3_newq,aime24_17,7,"cap, no detection",12288
+4096,int3_newq,aime24_18,6,"cap, no detection",12288
+4096,int3_newq,aime24_20,0,"cap, no detection",12288
+4096,int3_newq,aime24_20,1,"cap, no detection",12288
+4096,int3_newq,aime24_22,4,correct stop,5940
+4096,int3_newq,aime24_20,2,"cap, no detection",12288
+4096,int3_newq,aime24_23,2,correct stop,5699
+4096,int3_newq,aime24_20,3,"cap, no detection",12288
+4096,int3_newq,aime24_21,4,other stop,8858
+4096,int3_newq,aime24_23,0,correct stop,7492
+4096,int3_newq,aime24_22,6,correct stop,7865
+4096,int3_newq,aime24_20,4,"cap, no detection",12288
+4096,int3_newq,aime24_21,0,other stop,10577
+4096,int3_newq,aime24_20,5,"cap, no detection",12288
+4096,int3_newq,aime24_20,6,"cap, no detection",12288
+4096,int3_newq,aime24_20,7,"cap, no detection",12288
+4096,int3_newq,aime24_22,3,correct stop,10353
+4096,int3_newq,aime24_21,1,"cap, no detection",12288
+4096,int3_newq,aime24_23,7,correct stop,9303
+4096,int3_newq,aime24_21,2,"cap, no detection",12288
+4096,int3_newq,aime24_21,5,"cap, no detection",12288
+4096,int3_newq,aime24_21,7,"cap, no detection",12288
+4096,int3_newq,aime24_22,5,"cap, no detection",12288
+4096,int3_newq,aime24_23,3,detected,2048
+4096,int3_newq,aime24_29,0,other stop,4750
+4096,int3_newq,aime24_25,5,correct stop,10916
+4096,int3_newq,aime24_25,0,"cap, no detection",12288
+4096,int3_newq,aime24_25,1,"cap, no detection",12288
+4096,int3_newq,aime24_25,2,"cap, no detection",12288
+4096,int3_newq,aime24_25,3,"cap, no detection",12288
+4096,int3_newq,aime24_25,4,"cap, no detection",12288
+4096,int3_newq,aime24_25,6,"cap, no detection",12288
+4096,int3_newq,aime24_25,7,"cap, no detection",12288
+4096,int3_newq,aime24_27,0,"cap, no detection",12288
+4096,int3_newq,aime24_27,1,"cap, no detection",12288
+4096,int3_newq,aime24_27,2,"cap, no detection",12288
+4096,int3_newq,aime24_27,3,"cap, no detection",12288
+4096,int3_newq,aime24_27,4,"cap, no detection",12288
+4096,int3_newq,aime24_27,5,"cap, no detection",12288
+4096,int3_newq,aime24_27,6,"cap, no detection",12288
+4096,int3_newq,aime24_27,7,"cap, no detection",12288
+4096,int3_newq,aime24_28,0,"cap, no detection",12288
+4096,int3_newq,aime24_28,1,"cap, no detection",12288
+4096,int3_newq,aime24_28,2,"cap, no detection",12288
+4096,int3_newq,aime24_28,3,"cap, no detection",12288
+4096,int3_newq,aime24_28,4,"cap, no detection",12288
+4096,int3_newq,aime24_28,5,"cap, no detection",12288
+4096,int3_newq,aime25_I_02,2,correct stop,4922
+4096,int3_newq,aime24_29,3,other stop,9297
+4096,int3_newq,aime24_28,6,"cap, no detection",12288
+4096,int3_newq,aime25_I_03,0,correct stop,6299
+4096,int3_newq,aime25_I_02,6,correct stop,6454
+4096,int3_newq,aime24_28,7,"cap, no detection",12288
+4096,int3_newq,aime24_29,2,"cap, no detection",12288
+4096,int3_newq,aime25_I_04,1,correct stop,8570
+4096,int3_newq,aime25_I_01,5,correct stop,9124
+4096,int3_newq,aime24_29,5,"cap, no detection",12288
+4096,int3_newq,aime25_I_01,3,correct stop,10138
+4096,int3_newq,aime24_29,6,"cap, no detection",12288
+4096,int3_newq,aime25_I_01,1,correct stop,10955
+4096,int3_newq,aime25_I_01,7,correct stop,9979
+4096,int3_newq,aime25_I_06,4,other stop,8220
+4096,int3_newq,aime25_I_01,4,correct stop,10475
+4096,int3_newq,aime24_29,7,"cap, no detection",12288
+4096,int3_newq,aime25_I_03,2,correct stop,10546
+4096,int3_newq,aime25_I_04,0,"cap, no detection",12288
+4096,int3_newq,aime25_I_04,2,detected,12032
+4096,int3_newq,aime25_I_04,6,correct stop,11908
+4096,int3_newq,aime25_I_04,3,"cap, no detection",12288
+4096,int3_newq,aime25_I_04,7,detected,2816
+4096,int3_newq,aime25_I_06,0,"cap, no detection",12288
+4096,int3_newq,aime25_I_06,1,"cap, no detection",12288
+4096,int3_newq,aime25_I_06,2,"cap, no detection",12288
+4096,int3_newq,aime25_I_06,3,"cap, no detection",12288
+4096,int3_newq,aime25_I_06,5,"cap, no detection",12288
+4096,int3_newq,aime25_I_06,6,"cap, no detection",12288
+4096,int3_newq,aime25_I_08,0,"cap, no detection",12288
+4096,int3_newq,aime25_I_08,1,"cap, no detection",12288
+4096,int3_newq,aime25_I_08,2,"cap, no detection",12288
+4096,int3_newq,aime25_I_08,3,"cap, no detection",12288
+4096,int3_newq,aime25_I_08,4,"cap, no detection",12288
+4096,int3_newq,aime25_I_08,5,"cap, no detection",12288
+4096,int3_newq,aime25_I_08,6,"cap, no detection",12288
+4096,int3_newq,aime25_I_08,7,"cap, no detection",12288
+4096,int3_newq,aime25_I_09,0,"cap, no detection",12288
+4096,int3_newq,aime25_I_09,1,"cap, no detection",12288
+4096,int3_newq,aime25_I_09,2,"cap, no detection",12288
+4096,int3_newq,aime25_I_09,3,"cap, no detection",12288
+4096,int3_newq,aime25_I_09,4,"cap, no detection",12288
+4096,int3_newq,aime25_I_09,5,"cap, no detection",12288
+4096,int3_newq,aime25_I_09,6,"cap, no detection",12288
+4096,int3_newq,aime25_I_09,7,"cap, no detection",12288
+4096,int3_newq,aime25_I_10,0,"cap, no detection",12288
+4096,int3_newq,aime25_I_10,1,"cap, no detection",12288
+4096,int3_newq,aime25_I_10,2,"cap, no detection",12288
+4096,int3_newq,aime25_I_10,3,"cap, no detection",12288
+4096,int3_newq,aime25_I_10,4,"cap, no detection",12288
+4096,int3_newq,aime25_I_10,5,"cap, no detection",12288
+4096,int3_newq,aime25_I_10,6,"cap, no detection",12288
+4096,int3_newq,aime25_I_10,7,"cap, no detection",12288
+4096,int3_newq,aime25_I_11,0,"cap, no detection",12288
+4096,int3_newq,aime25_I_11,1,"cap, no detection",12288
+4096,int3_newq,aime25_I_11,2,"cap, no detection",12288
+4096,int3_newq,aime25_I_11,3,"cap, no detection",12288
+4096,int3_newq,aime25_I_11,4,"cap, no detection",12288
+4096,int3_newq,aime25_I_11,5,"cap, no detection",12288
+4096,int3_newq,aime25_I_11,6,"cap, no detection",12288
+4096,int3_newq,aime25_I_11,7,"cap, no detection",12288
+4096,int3_newq,aime25_I_12,0,"cap, no detection",12288
+4096,int3_newq,aime25_I_12,1,"cap, no detection",12288
+4096,int3_newq,aime25_I_12,2,"cap, no detection",12288
+4096,int3_newq,aime25_I_12,3,"cap, no detection",12288
+4096,int3_newq,aime25_I_12,4,"cap, no detection",12288
+4096,int3_newq,aime25_I_12,5,"cap, no detection",12288
+4096,int3_newq,aime25_I_12,6,"cap, no detection",12288
+4096,int3_newq,aime25_I_12,7,"cap, no detection",12288
+4096,int3_newq,aime25_I_13,0,"cap, no detection",12288
+4096,int3_newq,aime25_I_13,1,"cap, no detection",12288
+4096,int3_newq,aime25_I_13,2,"cap, no detection",12288
+4096,int3_newq,aime25_I_13,3,"cap, no detection",12288
+4096,int3_newq,aime25_I_13,4,"cap, no detection",12288
+4096,int3_newq,aime25_I_13,5,"cap, no detection",12288
+4096,int3_newq,aime25_I_13,6,"cap, no detection",12288
+4096,int3_newq,aime25_I_13,7,"cap, no detection",12288
+4096,int3_newq,aime25_I_14,0,"cap, no detection",12288
+4096,int3_newq,aime25_I_14,1,"cap, no detection",12288
+4096,int3_newq,aime25_II_03,6,correct stop,7022
+4096,int3_newq,aime25_I_14,2,"cap, no detection",12288
+4096,int3_newq,aime25_I_14,3,"cap, no detection",12288
+4096,int3_newq,aime25_I_14,4,"cap, no detection",12288
+4096,int3_newq,aime25_II_05,6,correct stop,7429
+4096,int3_newq,aime25_I_14,5,"cap, no detection",12288
+4096,int3_newq,aime25_I_14,6,"cap, no detection",12288
+4096,int3_newq,aime25_I_14,7,"cap, no detection",12288
+4096,int3_newq,aime25_II_02,0,"cap, no detection",12288
+4096,int3_newq,aime25_II_02,1,"cap, no detection",12288
+4096,int3_newq,aime25_II_02,2,"cap, no detection",12288
+4096,int3_newq,aime25_II_02,3,"cap, no detection",12288
+4096,int3_newq,aime25_II_02,4,"cap, no detection",12288
+4096,int3_newq,aime25_II_02,5,"cap, no detection",12288
+4096,int3_newq,aime25_II_02,6,"cap, no detection",12288
+4096,int3_newq,aime25_II_05,1,correct stop,10441
+4096,int3_newq,aime25_II_02,7,"cap, no detection",12288
+4096,int3_newq,aime25_II_04,0,"cap, no detection",12288
+4096,int3_newq,aime25_II_04,1,"cap, no detection",12288
+4096,int3_newq,aime25_II_04,2,"cap, no detection",12288
+4096,int3_newq,aime25_II_04,3,"cap, no detection",12288
+4096,int3_newq,aime25_II_04,4,"cap, no detection",12288
+4096,int3_newq,aime25_II_04,5,"cap, no detection",12288
+4096,int3_newq,aime25_II_04,6,"cap, no detection",12288
+4096,int3_newq,aime25_II_04,7,"cap, no detection",12288
+4096,int3_newq,aime25_II_06,6,correct stop,12180
+4096,int3_newq,aime25_II_05,0,"cap, no detection",12288
+4096,int3_newq,aime25_II_05,2,"cap, no detection",12288
+4096,int3_newq,aime25_II_05,3,"cap, no detection",12288
+4096,int3_newq,aime25_II_05,4,"cap, no detection",12288
+4096,int3_newq,aime25_II_05,7,"cap, no detection",12288
+4096,int3_newq,aime25_II_06,2,"cap, no detection",12288
+4096,int3_newq,aime25_II_07,0,"cap, no detection",12288
+4096,int3_newq,aime25_II_09,1,correct stop,5698
+4096,int3_newq,aime25_II_07,1,"cap, no detection",12288
+4096,int3_newq,aime25_II_07,2,"cap, no detection",12288
+4096,int3_newq,aime25_II_08,2,correct stop,8848
+4096,int3_newq,aime25_II_07,3,"cap, no detection",12288
+4096,int3_newq,aime25_II_09,2,correct stop,8511
+4096,int3_newq,aime25_II_07,4,"cap, no detection",12288
+4096,int3_newq,aime25_II_07,5,"cap, no detection",12288
+4096,int3_newq,aime25_II_07,6,other stop,11891
+4096,int3_newq,aime25_II_07,7,"cap, no detection",12288
+4096,int3_newq,aime25_II_08,0,"cap, no detection",12288
+4096,int3_newq,aime25_II_08,3,detected,8448
+4096,int3_newq,aime25_II_08,5,"cap, no detection",12288
+4096,int3_newq,aime25_II_08,7,"cap, no detection",12288
+4096,int3_newq,aime25_II_09,3,"cap, no detection",12288
+4096,int3_newq,aime25_II_09,6,"cap, no detection",12288
+4096,int3_newq,aime25_II_09,7,"cap, no detection",12288
+4096,int3_newq,aime25_II_10,0,"cap, no detection",12288
+4096,int3_newq,aime25_II_10,2,"cap, no detection",12288
+4096,int3_newq,aime25_II_10,3,"cap, no detection",12288
+4096,int3_newq,aime25_II_10,4,"cap, no detection",12288
+4096,int3_newq,aime25_II_10,5,"cap, no detection",12288
+4096,int3_newq,aime25_II_10,6,"cap, no detection",12288
+4096,int3_newq,aime25_II_10,7,"cap, no detection",12288
+4096,int3_newq,aime25_II_11,6,"cap, no detection",12288
+4096,int3_newq,aime25_II_12,0,"cap, no detection",12288
+4096,int3_newq,aime25_II_12,1,"cap, no detection",12288
+4096,int3_newq,aime25_II_12,2,"cap, no detection",12288
+4096,int3_newq,aime25_II_12,3,"cap, no detection",12288
+4096,int3_newq,aime25_II_12,4,"cap, no detection",12288
+4096,int3_newq,aime25_II_12,5,"cap, no detection",12288
+4096,int3_newq,aime25_II_12,6,"cap, no detection",12288
+4096,int3_newq,aime25_II_12,7,"cap, no detection",12288
+4096,int3_newq,aime25_II_13,0,"cap, no detection",12288
+4096,int3_newq,aime25_II_13,1,"cap, no detection",12288
+4096,int3_newq,aime25_II_13,2,"cap, no detection",12288
+4096,int3_newq,aime25_II_13,3,"cap, no detection",12288
+4096,int3_newq,aime25_II_13,4,"cap, no detection",12288
+4096,int3_newq,aime25_II_13,5,correct stop,11249
+4096,int3_newq,aime25_II_13,6,"cap, no detection",12288
+4096,int3_newq,gpqa_025,0,correct stop,6003
+4096,int3_newq,gpqa_027,0,other stop,6053
+4096,int3_newq,gpqa_061,1,correct stop,4223
+4096,int3_newq,aime25_II_13,7,"cap, no detection",12288
+4096,int3_newq,aime25_II_14,0,"cap, no detection",12288
+4096,int3_newq,gpqa_054,0,correct stop,5967
+4096,int3_newq,gpqa_033,0,other stop,6794
+4096,int3_newq,gpqa_015,1,correct stop,8523
+4096,int3_newq,gpqa_031,0,correct stop,7508
+4096,int3_newq,gpqa_031,1,correct stop,7388
+4096,int3_newq,aime25_II_14,1,"cap, no detection",12288
+4096,int3_newq,gpqa_059,0,correct stop,6301
+4096,int3_newq,gpqa_037,0,correct stop,7659
+4096,int3_newq,aime25_II_14,2,"cap, no detection",12288
+4096,int3_newq,gpqa_033,1,other stop,7835
+4096,int3_newq,gpqa_056,1,correct stop,6928
+4096,int3_newq,gpqa_025,1,other stop,9006
+4096,int3_newq,gpqa_045,0,correct stop,7777
+4096,int3_newq,aime25_II_14,3,"cap, no detection",12288
+4096,int3_newq,gpqa_023,0,other stop,10067
+4096,int3_newq,gpqa_015,0,correct stop,10432
+4096,int3_newq,gpqa_037,1,other stop,8515
+4096,int3_newq,aime25_II_14,4,"cap, no detection",12288
+4096,int3_newq,gpqa_005,0,correct stop,11281
+4096,int3_newq,aime25_II_14,5,"cap, no detection",12288
+4096,int3_newq,gpqa_048,0,other stop,8968
+4096,int3_newq,gpqa_061,0,correct stop,8439
+4096,int3_newq,aime25_II_14,6,"cap, no detection",12288
+4096,int3_newq,aime25_II_14,7,"cap, no detection",12288
+4096,int3_newq,gpqa_055,1,correct stop,9313
+4096,int3_newq,gpqa_086,1,correct stop,5276
+4096,int3_newq,gpqa_023,1,correct stop,12185
+4096,int3_newq,gpqa_055,0,correct stop,10292
+4096,int3_newq,gpqa_074,1,correct stop,9269
+4096,int3_newq,gpqa_056,0,correct stop,11234
+4096,int3_newq,gpqa_047,0,detected,11264
+4096,int3_newq,gpqa_063,0,detected,12032
+4096,int3_newq,gpqa_063,1,"cap, no detection",12288
+4096,int3_newq,gpqa_067,0,"cap, no detection",12288
+4096,int3_newq,gpqa_109,1,correct stop,6451
+4096,int3_newq,gpqa_099,0,other stop,6873
+4096,int3_newq,gpqa_098,0,other stop,7191
+4096,int3_newq,gpqa_078,0,other stop,11345
+4096,int3_newq,gpqa_090,0,other stop,9446
+4096,int3_newq,gpqa_079,0,other stop,11267
+4096,int3_newq,gpqa_139,1,other stop,6104
+4096,int3_newq,gpqa_121,1,other stop,7114
+4096,int3_newq,gpqa_089,1,correct stop,10526
+4096,int3_newq,gpqa_090,1,other stop,9692
+4096,int3_newq,gpqa_079,1,other stop,11444
+4096,int3_newq,gpqa_095,0,correct stop,9455
+4096,int3_newq,gpqa_078,1,"cap, no detection",12288
+4096,int3_newq,gpqa_115,1,other stop,8222
+4096,int3_newq,gpqa_094,0,other stop,9876
+4096,int3_newq,gpqa_128,0,other stop,7287
+4096,int3_newq,gpqa_149,0,other stop,6285
+4096,int3_newq,gpqa_153,0,correct stop,4225
+4096,int3_newq,gpqa_084,1,correct stop,11897
+4096,int3_newq,gpqa_127,0,other stop,8556
+4096,int3_newq,gpqa_095,1,correct stop,10563
+4096,int3_newq,gpqa_144,0,correct stop,7958
+4096,int3_newq,gpqa_115,0,other stop,10147
+4096,int3_newq,gpqa_142,1,other stop,8734
+4096,int3_newq,gpqa_147,0,other stop,8474
+4096,int3_newq,gpqa_121,0,other stop,9823
+4096,int3_newq,gpqa_149,1,other stop,7405
+4096,int3_newq,gpqa_091,0,"cap, no detection",12288
+4096,int3_newq,gpqa_091,1,"cap, no detection",12288
+4096,int3_newq,gpqa_130,0,other stop,9546
+4096,int3_newq,gpqa_110,1,other stop,11412
+4096,int3_newq,gpqa_153,1,correct stop,6410
+4096,int3_newq,gpqa_177,0,correct stop,3763
+4096,int3_newq,gpqa_152,1,other stop,8643
+4096,int3_newq,gpqa_116,1,"cap, no detection",12288
+4096,int3_newq,gpqa_155,0,correct stop,6905
+4096,int3_newq,gpqa_131,1,other stop,11443
+4096,int3_newq,gpqa_186,1,other stop,4978
+4096,int3_newq,gpqa_127,1,"cap, no detection",12288
+4096,int3_newq,gpqa_131,0,"cap, no detection",12288
+4096,int3_newq,gpqa_178,0,other stop,6091
+4096,int3_newq,gpqa_196,1,other stop,6851
+4096,int3_newq,gpqa_158,1,other stop,9559
+4096,int3_newq,gpqa_190,1,correct stop,8408
+4096,int3_newq,gpqa_180,1,other stop,8777
+4096,int3_newq,gpqa_186,0,other stop,9031
+4096,int3_newq,gpqa_163,1,other stop,9576
+4096,int3_newq,gpqa_170,0,other stop,9776
+4096,int3_newq,gpqa_173,1,other stop,9878
+4096,int3_newq,gpqa_189,1,correct stop,9986
+4096,int3_newq,gpqa_162,0,other stop,12098
+4096,int3_newq,gpqa_163,0,"cap, no detection",12288
+4096,int3_newq,gpqa_166,0,"cap, no detection",12288
+4096,int3_newq,gpqa_166,1,"cap, no detection",12288
+4096,int3_newq,gpqa_173,0,"cap, no detection",12288
+4096,int3_newq,gpqa_179,0,"cap, no detection",12288
+4096,int3_newq,gpqa_179,1,"cap, no detection",12288
+4096,int3_newq,gpqa_187,0,"cap, no detection",12288
+4096,int3_newq,gpqa_187,1,"cap, no detection",12288
+4096,int3_newq,gpqa_194,0,"cap, no detection",12288
+4096,int3_newq,gpqa_194,1,"cap, no detection",12288
+4096,int3_newq,gpqa_195,1,"cap, no detection",12288
+4096,int3_newq,gpqa_197,1,"cap, no detection",12288
+4096,int3_histt,aime24_06,2,correct stop,5061
+4096,int3_histt,aime24_08,1,correct stop,5059
+4096,int3_histt,aime24_07,7,correct stop,5208
+4096,int3_histt,aime24_08,0,correct stop,6302
+4096,int3_histt,aime24_06,4,correct stop,7379
+4096,int3_histt,aime24_04,6,correct stop,8011
+4096,int3_histt,aime24_04,7,correct stop,8664
+4096,int3_histt,aime24_05,7,correct stop,8717
+4096,int3_histt,aime24_02,3,other stop,9073
+4096,int3_histt,aime24_01,2,correct stop,9190
+4096,int3_histt,aime24_01,7,correct stop,9361
+4096,int3_histt,aime24_01,3,correct stop,10110
+4096,int3_histt,aime24_06,3,correct stop,11212
+4096,int3_histt,aime24_01,1,correct stop,11420
+4096,int3_histt,aime24_00,0,detected,2048
+4096,int3_histt,aime24_01,0,"cap, no detection",12288
+4096,int3_histt,aime24_01,5,"cap, no detection",12288
+4096,int3_histt,aime24_01,6,"cap, no detection",12288
+4096,int3_histt,aime24_02,0,"cap, no detection",12288
+4096,int3_histt,aime24_02,1,"cap, no detection",12288
+4096,int3_histt,aime24_02,2,"cap, no detection",12288
+4096,int3_histt,aime24_02,4,"cap, no detection",12288
+4096,int3_histt,aime24_02,5,"cap, no detection",12288
+4096,int3_histt,aime24_02,6,"cap, no detection",12288
+4096,int3_histt,aime24_02,7,"cap, no detection",12288
+4096,int3_histt,aime24_03,0,"cap, no detection",12288
+4096,int3_histt,aime24_03,1,"cap, no detection",12288
+4096,int3_histt,aime24_03,2,"cap, no detection",12288
+4096,int3_histt,aime24_03,3,"cap, no detection",12288
+4096,int3_histt,aime24_03,4,"cap, no detection",12288
+4096,int3_histt,aime24_03,5,"cap, no detection",12288
+4096,int3_histt,aime24_03,6,"cap, no detection",12288
+4096,int3_histt,aime24_03,7,"cap, no detection",12288
+4096,int3_histt,aime24_05,1,"cap, no detection",12288
+4096,int3_histt,aime24_05,2,"cap, no detection",12288
+4096,int3_histt,aime24_05,4,"cap, no detection",12288
+4096,int3_histt,aime24_06,7,"cap, no detection",12288
+4096,int3_histt,aime24_14,1,correct stop,5421
+4096,int3_histt,aime24_10,0,"cap, no detection",12288
+4096,int3_histt,aime24_18,3,correct stop,4626
+4096,int3_histt,aime24_16,4,correct stop,5904
+4096,int3_histt,aime24_10,2,correct stop,9909
+4096,int3_histt,aime24_10,1,"cap, no detection",12288
+4096,int3_histt,aime24_14,4,correct stop,8159
+4096,int3_histt,aime24_10,5,correct stop,10748
+4096,int3_histt,aime24_14,2,correct stop,9206
+4096,int3_histt,aime24_10,3,"cap, no detection",12288
+4096,int3_histt,aime24_18,1,correct stop,8259
+4096,int3_histt,aime24_10,4,"cap, no detection",12288
+4096,int3_histt,aime24_10,7,"cap, no detection",12288
+4096,int3_histt,aime24_13,0,"cap, no detection",12288
+4096,int3_histt,aime24_13,1,"cap, no detection",12288
+4096,int3_histt,aime24_13,2,"cap, no detection",12288
+4096,int3_histt,aime24_13,3,"cap, no detection",12288
+4096,int3_histt,aime24_13,5,"cap, no detection",12288
+4096,int3_histt,aime24_13,6,"cap, no detection",12288
+4096,int3_histt,aime24_13,7,"cap, no detection",12288
+4096,int3_histt,aime24_14,0,"cap, no detection",12288
+4096,int3_histt,aime24_17,6,other stop,11167
+4096,int3_histt,aime24_15,1,detected,2048
+4096,int3_histt,aime24_15,2,"cap, no detection",12288
+4096,int3_histt,aime24_17,0,"cap, no detection",12288
+4096,int3_histt,aime24_17,1,"cap, no detection",12288
+4096,int3_histt,aime24_17,2,"cap, no detection",12288
+4096,int3_histt,aime24_17,3,"cap, no detection",12288
+4096,int3_histt,aime24_18,2,correct stop,11815
+4096,int3_histt,aime24_17,4,"cap, no detection",12288
+4096,int3_histt,aime24_17,5,"cap, no detection",12288
+4096,int3_histt,aime24_17,7,"cap, no detection",12288
+4096,int3_histt,aime24_18,4,"cap, no detection",12288
+4096,int3_histt,aime24_18,6,"cap, no detection",12288
+4096,int3_histt,aime24_18,7,"cap, no detection",12288
+4096,int3_histt,aime24_20,0,"cap, no detection",12288
+4096,int3_histt,aime24_20,1,"cap, no detection",12288
+4096,int3_histt,aime24_20,2,"cap, no detection",12288
+4096,int3_histt,aime24_21,5,other stop,6136
+4096,int3_histt,aime24_20,3,"cap, no detection",12288
+4096,int3_histt,aime24_22,4,correct stop,6328
+4096,int3_histt,aime24_23,7,correct stop,5728
+4096,int3_histt,aime24_20,4,"cap, no detection",12288
+4096,int3_histt,aime24_23,0,correct stop,7728
+4096,int3_histt,aime24_22,6,correct stop,7849
+4096,int3_histt,aime24_20,5,"cap, no detection",12288
+4096,int3_histt,aime24_22,3,correct stop,9159
+4096,int3_histt,aime24_20,6,"cap, no detection",12288
+4096,int3_histt,aime24_20,7,"cap, no detection",12288
+4096,int3_histt,aime24_21,0,"cap, no detection",12288
+4096,int3_histt,aime24_21,1,"cap, no detection",12288
+4096,int3_histt,aime24_21,2,"cap, no detection",12288
+4096,int3_histt,aime24_23,2,correct stop,10143
+4096,int3_histt,aime24_21,4,"cap, no detection",12288
+4096,int3_histt,aime24_27,2,correct stop,9683
+4096,int3_histt,aime24_21,7,"cap, no detection",12288
+4096,int3_histt,aime24_29,0,other stop,3464
+4096,int3_histt,aime24_22,5,"cap, no detection",12288
+4096,int3_histt,aime24_25,5,correct stop,11011
+4096,int3_histt,aime24_23,3,detected,2048
+4096,int3_histt,aime24_25,4,other stop,11939
+4096,int3_histt,aime24_25,0,"cap, no detection",12288
+4096,int3_histt,aime24_25,1,"cap, no detection",12288
+4096,int3_histt,aime24_25,2,"cap, no detection",12288
+4096,int3_histt,aime24_25,3,"cap, no detection",12288
+4096,int3_histt,aime24_25,6,"cap, no detection",12288
+4096,int3_histt,aime24_25,7,"cap, no detection",12288
+4096,int3_histt,aime24_27,0,"cap, no detection",12288
+4096,int3_histt,aime24_27,1,"cap, no detection",12288
+4096,int3_histt,aime24_27,3,"cap, no detection",12288
+4096,int3_histt,aime24_27,4,"cap, no detection",12288
+4096,int3_histt,aime24_27,5,"cap, no detection",12288
+4096,int3_histt,aime24_27,6,"cap, no detection",12288
+4096,int3_histt,aime24_27,7,"cap, no detection",12288
+4096,int3_histt,aime24_28,0,"cap, no detection",12288
+4096,int3_histt,aime24_28,1,"cap, no detection",12288
+4096,int3_histt,aime24_28,2,"cap, no detection",12288
+4096,int3_histt,aime24_28,3,"cap, no detection",12288
+4096,int3_histt,aime24_28,4,"cap, no detection",12288
+4096,int3_histt,aime25_I_02,2,correct stop,4684
+4096,int3_histt,aime24_28,5,"cap, no detection",12288
+4096,int3_histt,aime25_I_01,4,correct stop,5837
+4096,int3_histt,aime25_I_03,0,correct stop,4937
+4096,int3_histt,aime24_29,2,other stop,9766
+4096,int3_histt,aime25_I_01,3,correct stop,6675
+4096,int3_histt,aime24_28,6,"cap, no detection",12288
+4096,int3_histt,aime25_I_01,5,correct stop,6241
+4096,int3_histt,aime24_29,7,other stop,8715
+4096,int3_histt,aime24_28,7,"cap, no detection",12288
+4096,int3_histt,aime25_I_01,1,correct stop,8871
+4096,int3_histt,aime24_29,6,other stop,10349
+4096,int3_histt,aime25_I_02,6,correct stop,7163
+4096,int3_histt,aime25_I_04,0,correct stop,7354
+4096,int3_histt,aime25_I_01,7,correct stop,8208
+4096,int3_histt,aime24_29,3,"cap, no detection",12288
+4096,int3_histt,aime24_29,5,detected,2048
+4096,int3_histt,aime25_I_03,2,correct stop,10075
+4096,int3_histt,aime25_I_06,4,other stop,10280
+4096,int3_histt,aime25_I_04,2,correct stop,10898
+4096,int3_histt,aime25_I_04,7,other stop,10933
+4096,int3_histt,aime25_I_04,6,correct stop,11470
+4096,int3_histt,aime25_I_04,3,correct stop,11490
+4096,int3_histt,aime25_I_04,1,correct stop,11723
+4096,int3_histt,aime25_I_08,7,correct stop,11544
+4096,int3_histt,aime25_I_06,0,"cap, no detection",12288
+4096,int3_histt,aime25_I_06,1,"cap, no detection",12288
+4096,int3_histt,aime25_I_06,2,"cap, no detection",12288
+4096,int3_histt,aime25_I_06,3,"cap, no detection",12288
+4096,int3_histt,aime25_I_06,5,"cap, no detection",12288
+4096,int3_histt,aime25_I_06,6,"cap, no detection",12288
+4096,int3_histt,aime25_I_08,0,"cap, no detection",12288
+4096,int3_histt,aime25_I_08,1,"cap, no detection",12288
+4096,int3_histt,aime25_I_08,2,"cap, no detection",12288
+4096,int3_histt,aime25_I_08,3,"cap, no detection",12288
+4096,int3_histt,aime25_I_08,4,"cap, no detection",12288
+4096,int3_histt,aime25_I_08,5,"cap, no detection",12288
+4096,int3_histt,aime25_I_08,6,"cap, no detection",12288
+4096,int3_histt,aime25_I_09,0,"cap, no detection",12288
+4096,int3_histt,aime25_I_09,1,"cap, no detection",12288
+4096,int3_histt,aime25_I_09,2,"cap, no detection",12288
+4096,int3_histt,aime25_I_09,3,"cap, no detection",12288
+4096,int3_histt,aime25_I_09,4,"cap, no detection",12288
+4096,int3_histt,aime25_I_09,5,"cap, no detection",12288
+4096,int3_histt,aime25_I_09,6,"cap, no detection",12288
+4096,int3_histt,aime25_I_09,7,"cap, no detection",12288
+4096,int3_histt,aime25_I_10,0,"cap, no detection",12288
+4096,int3_histt,aime25_I_10,1,"cap, no detection",12288
+4096,int3_histt,aime25_I_10,2,"cap, no detection",12288
+4096,int3_histt,aime25_I_10,3,"cap, no detection",12288
+4096,int3_histt,aime25_I_10,4,"cap, no detection",12288
+4096,int3_histt,aime25_I_10,5,"cap, no detection",12288
+4096,int3_histt,aime25_I_10,6,"cap, no detection",12288
+4096,int3_histt,aime25_I_10,7,"cap, no detection",12288
+4096,int3_histt,aime25_I_11,0,"cap, no detection",12288
+4096,int3_histt,aime25_I_11,1,"cap, no detection",12288
+4096,int3_histt,aime25_I_11,2,"cap, no detection",12288
+4096,int3_histt,aime25_I_11,3,"cap, no detection",12288
+4096,int3_histt,aime25_I_11,4,"cap, no detection",12288
+4096,int3_histt,aime25_I_12,2,other stop,11634
+4096,int3_histt,aime25_I_11,5,"cap, no detection",12288
+4096,int3_histt,aime25_I_11,6,"cap, no detection",12288
+4096,int3_histt,aime25_I_11,7,"cap, no detection",12288
+4096,int3_histt,aime25_I_12,0,"cap, no detection",12288
+4096,int3_histt,aime25_I_12,1,"cap, no detection",12288
+4096,int3_histt,aime25_I_12,3,"cap, no detection",12288
+4096,int3_histt,aime25_I_12,4,"cap, no detection",12288
+4096,int3_histt,aime25_I_12,5,"cap, no detection",12288
+4096,int3_histt,aime25_I_12,6,"cap, no detection",12288
+4096,int3_histt,aime25_I_12,7,"cap, no detection",12288
+4096,int3_histt,aime25_I_13,0,"cap, no detection",12288
+4096,int3_histt,aime25_I_13,1,"cap, no detection",12288
+4096,int3_histt,aime25_I_13,2,"cap, no detection",12288
+4096,int3_histt,aime25_I_13,3,"cap, no detection",12288
+4096,int3_histt,aime25_I_13,4,"cap, no detection",12288
+4096,int3_histt,aime25_I_13,5,"cap, no detection",12288
+4096,int3_histt,aime25_I_13,6,"cap, no detection",12288
+4096,int3_histt,aime25_I_13,7,"cap, no detection",12288
+4096,int3_histt,aime25_I_14,0,"cap, no detection",12288
+4096,int3_histt,aime25_I_14,1,"cap, no detection",12288
+4096,int3_histt,aime25_II_06,6,correct stop,4644
+4096,int3_histt,aime25_I_14,2,"cap, no detection",12288
+4096,int3_histt,aime25_I_14,3,"cap, no detection",12288
+4096,int3_histt,aime25_II_03,6,correct stop,8120
+4096,int3_histt,aime25_I_14,4,"cap, no detection",12288
+4096,int3_histt,aime25_I_14,5,"cap, no detection",12288
+4096,int3_histt,aime25_I_14,6,"cap, no detection",12288
+4096,int3_histt,aime25_I_14,7,"cap, no detection",12288
+4096,int3_histt,aime25_II_02,0,"cap, no detection",12288
+4096,int3_histt,aime25_II_02,2,correct stop,11743
+4096,int3_histt,aime25_II_02,1,"cap, no detection",12288
+4096,int3_histt,aime25_II_05,4,correct stop,8235
+4096,int3_histt,aime25_II_02,3,"cap, no detection",12288
+4096,int3_histt,aime25_II_02,4,"cap, no detection",12288
+4096,int3_histt,aime25_II_02,5,"cap, no detection",12288
+4096,int3_histt,aime25_II_05,6,correct stop,9413
+4096,int3_histt,aime25_II_02,6,"cap, no detection",12288
+4096,int3_histt,aime25_II_02,7,"cap, no detection",12288
+4096,int3_histt,aime25_II_07,4,other stop,6557
+4096,int3_histt,aime25_II_04,0,"cap, no detection",12288
+4096,int3_histt,aime25_II_04,1,"cap, no detection",12288
+4096,int3_histt,aime25_II_04,2,"cap, no detection",12288
+4096,int3_histt,aime25_II_05,1,correct stop,10771
+4096,int3_histt,aime25_II_05,7,correct stop,10916
+4096,int3_histt,aime25_II_04,3,"cap, no detection",12288
+4096,int3_histt,aime25_II_08,0,other stop,5780
+4096,int3_histt,aime25_II_04,4,"cap, no detection",12288
+4096,int3_histt,aime25_II_04,5,"cap, no detection",12288
+4096,int3_histt,aime25_II_04,7,correct stop,12044
+4096,int3_histt,aime25_II_04,6,"cap, no detection",12288
+4096,int3_histt,aime25_II_08,2,correct stop,6023
+4096,int3_histt,aime25_II_05,0,"cap, no detection",12288
+4096,int3_histt,aime25_II_05,2,"cap, no detection",12288
+4096,int3_histt,aime25_II_05,3,"cap, no detection",12288
+4096,int3_histt,aime25_II_06,2,"cap, no detection",12288
+4096,int3_histt,aime25_II_07,0,"cap, no detection",12288
+4096,int3_histt,aime25_II_07,1,"cap, no detection",12288
+4096,int3_histt,aime25_II_07,2,"cap, no detection",12288
+4096,int3_histt,aime25_II_07,6,other stop,8194
+4096,int3_histt,aime25_II_08,5,other stop,6750
+4096,int3_histt,aime25_II_07,3,"cap, no detection",12288
+4096,int3_histt,gpqa_005,0,correct stop,2839
+4096,int3_histt,aime25_II_09,2,correct stop,7530
+4096,int3_histt,aime25_II_09,1,correct stop,8231
+4096,int3_histt,aime25_II_08,7,correct stop,8901
+4096,int3_histt,aime25_II_07,5,"cap, no detection",12288
+4096,int3_histt,aime25_II_07,7,"cap, no detection",12288
+4096,int3_histt,aime25_II_08,3,correct stop,11100
+4096,int3_histt,aime25_II_13,2,correct stop,6982
+4096,int3_histt,aime25_II_10,7,correct stop,9506
+4096,int3_histt,aime25_II_10,2,other stop,10776
+4096,int3_histt,aime25_II_09,3,"cap, no detection",12288
+4096,int3_histt,aime25_II_09,6,"cap, no detection",12288
+4096,int3_histt,aime25_II_09,7,"cap, no detection",12288
+4096,int3_histt,aime25_II_10,0,"cap, no detection",12288
+4096,int3_histt,aime25_II_10,3,"cap, no detection",12288
+4096,int3_histt,aime25_II_10,4,"cap, no detection",12288
+4096,int3_histt,aime25_II_11,6,correct stop,11759
+4096,int3_histt,aime25_II_10,5,"cap, no detection",12288
+4096,int3_histt,aime25_II_10,6,"cap, no detection",12288
+4096,int3_histt,aime25_II_13,6,correct stop,10261
+4096,int3_histt,aime25_II_12,0,"cap, no detection",12288
+4096,int3_histt,aime25_II_12,1,"cap, no detection",12288
+4096,int3_histt,aime25_II_12,2,"cap, no detection",12288
+4096,int3_histt,aime25_II_12,3,"cap, no detection",12288
+4096,int3_histt,aime25_II_12,4,"cap, no detection",12288
+4096,int3_histt,aime25_II_12,5,"cap, no detection",12288
+4096,int3_histt,aime25_II_12,6,"cap, no detection",12288
+4096,int3_histt,aime25_II_12,7,"cap, no detection",12288
+4096,int3_histt,aime25_II_13,0,"cap, no detection",12288
+4096,int3_histt,aime25_II_13,1,"cap, no detection",12288
+4096,int3_histt,aime25_II_14,1,other stop,11941
+4096,int3_histt,aime25_II_13,3,"cap, no detection",12288
+4096,int3_histt,aime25_II_13,4,"cap, no detection",12288
+4096,int3_histt,aime25_II_13,5,"cap, no detection",12288
+4096,int3_histt,aime25_II_13,7,"cap, no detection",12288
+4096,int3_histt,aime25_II_14,0,"cap, no detection",12288
+4096,int3_histt,aime25_II_14,2,"cap, no detection",12288
+4096,int3_histt,gpqa_025,0,other stop,4994
+4096,int3_histt,aime25_II_14,3,"cap, no detection",12288
+4096,int3_histt,gpqa_031,1,correct stop,4089
+4096,int3_histt,gpqa_023,0,correct stop,6015
+4096,int3_histt,gpqa_086,1,correct stop,2364
+4096,int3_histt,aime25_II_14,4,"cap, no detection",12288
+4096,int3_histt,gpqa_015,1,other stop,7311
+4096,int3_histt,gpqa_027,0,other stop,6236
+4096,int3_histt,aime25_II_14,5,"cap, no detection",12288
+4096,int3_histt,gpqa_037,1,other stop,4890
+4096,int3_histt,gpqa_031,0,correct stop,6598
+4096,int3_histt,gpqa_045,0,other stop,5595
+4096,int3_histt,gpqa_025,1,other stop,8049
+4096,int3_histt,gpqa_054,0,correct stop,5774
+4096,int3_histt,aime25_II_14,6,"cap, no detection",12288
+4096,int3_histt,gpqa_037,0,other stop,6489
+4096,int3_histt,gpqa_109,1,correct stop,4589
+4096,int3_histt,gpqa_099,0,other stop,5380
+4096,int3_histt,gpqa_015,0,other stop,10936
+4096,int3_histt,gpqa_059,0,correct stop,6752
+4096,int3_histt,gpqa_047,0,correct stop,6971
+4096,int3_histt,gpqa_033,0,other stop,8034
+4096,int3_histt,aime25_II_14,7,"cap, no detection",12288
+4096,int3_histt,gpqa_061,1,correct stop,7160
+4096,int3_histt,gpqa_048,0,correct stop,7423
+4096,int3_histt,gpqa_079,1,other stop,7355
+4096,int3_histt,gpqa_023,1,other stop,11306
+4096,int3_histt,gpqa_090,1,other stop,7166
+4096,int3_histt,gpqa_055,0,correct stop,8586
+4096,int3_histt,gpqa_061,0,correct stop,8851
+4096,int3_histt,gpqa_089,1,correct stop,9298
+4096,int3_histt,gpqa_056,0,correct stop,10415
+4096,int3_histt,gpqa_055,1,correct stop,10494
+4096,int3_histt,gpqa_074,1,detected,5376
+4096,int3_histt,gpqa_079,0,other stop,10825
+4096,int3_histt,gpqa_115,0,other stop,7764
+4096,int3_histt,gpqa_115,1,other stop,6855
+4096,int3_histt,gpqa_033,1,"cap, no detection",12288
+4096,int3_histt,gpqa_078,0,other stop,11578
+4096,int3_histt,gpqa_098,0,other stop,10725
+4096,int3_histt,gpqa_090,0,other stop,11408
+4096,int3_histt,gpqa_110,1,other stop,9667
+4096,int3_histt,gpqa_121,0,other stop,6176
+4096,int3_histt,gpqa_056,1,"cap, no detection",12288
+4096,int3_histt,gpqa_063,0,detected,9216
+4096,int3_histt,gpqa_063,1,"cap, no detection",12288
+4096,int3_histt,gpqa_067,0,"cap, no detection",12288
+4096,int3_histt,gpqa_078,1,"cap, no detection",12288
+4096,int3_histt,gpqa_084,1,"cap, no detection",12288
+4096,int3_histt,gpqa_121,1,correct stop,6467
+4096,int3_histt,gpqa_095,0,correct stop,11783
+4096,int3_histt,gpqa_091,0,"cap, no detection",12288
+4096,int3_histt,gpqa_091,1,"cap, no detection",12288
+4096,int3_histt,gpqa_094,0,"cap, no detection",12288
+4096,int3_histt,gpqa_095,1,"cap, no detection",12288
+4096,int3_histt,gpqa_116,1,other stop,8011
+4096,int3_histt,gpqa_128,0,other stop,7486
+4096,int3_histt,gpqa_144,0,correct stop,5756
+4096,int3_histt,gpqa_130,0,other stop,8337
+4096,int3_histt,gpqa_131,1,other stop,8197
+4096,int3_histt,gpqa_139,1,other stop,7742
+4096,int3_histt,gpqa_147,0,other stop,5830
+4096,int3_histt,gpqa_142,1,other stop,7548
+4096,int3_histt,gpqa_149,0,other stop,5415
+4096,int3_histt,gpqa_127,0,detected,4096
+4096,int3_histt,gpqa_173,1,correct stop,4277
+4096,int3_histt,gpqa_178,0,other stop,4484
+4096,int3_histt,gpqa_189,1,correct stop,4677
+4096,int3_histt,gpqa_162,0,other stop,5483
+4096,int3_histt,gpqa_177,0,other stop,4942
+4096,int3_histt,gpqa_186,1,correct stop,5211
+4096,int3_histt,gpqa_152,1,other stop,6990
+4096,int3_histt,gpqa_158,1,other stop,6969
+4096,int3_histt,gpqa_166,0,correct stop,6589
+4096,int3_histt,gpqa_155,0,correct stop,7334
+4096,int3_histt,gpqa_186,0,other stop,6483
+4096,int3_histt,gpqa_180,1,other stop,6574
+4096,int3_histt,gpqa_127,1,"cap, no detection",12288
+4096,int3_histt,gpqa_131,0,"cap, no detection",12288
+4096,int3_histt,gpqa_153,1,correct stop,8005
+4096,int3_histt,gpqa_170,0,correct stop,7215
+4096,int3_histt,gpqa_166,1,other stop,7620
+4096,int3_histt,gpqa_196,1,other stop,7466
+4096,int3_histt,gpqa_149,1,other stop,9109
+4096,int3_histt,gpqa_163,1,other stop,8372
+4096,int3_histt,gpqa_153,0,correct stop,10750
+4096,int3_histt,gpqa_190,1,correct stop,9815
+4096,int3_histt,gpqa_197,1,other stop,10313
+4096,int3_histt,gpqa_163,0,"cap, no detection",12288
+4096,int3_histt,gpqa_179,1,other stop,11696
+4096,int3_histt,gpqa_173,0,"cap, no detection",12288
+4096,int3_histt,gpqa_179,0,detected,8192
+4096,int3_histt,gpqa_187,0,"cap, no detection",12288
+4096,int3_histt,gpqa_187,1,"cap, no detection",12288
+4096,int3_histt,gpqa_194,0,"cap, no detection",12288
+4096,int3_histt,gpqa_194,1,"cap, no detection",12288
+4096,int3_histt,gpqa_195,1,"cap, no detection",12288
+4096,int3_allt,aime24_08,1,correct stop,4854
+4096,int3_allt,aime24_06,4,correct stop,4858
+4096,int3_allt,aime24_06,7,correct stop,5925
+4096,int3_allt,aime24_06,2,correct stop,6825
+4096,int3_allt,aime24_07,7,other stop,7365
+4096,int3_allt,aime24_04,7,correct stop,8073
+4096,int3_allt,aime24_06,3,correct stop,8473
+4096,int3_allt,aime24_05,7,correct stop,8496
+4096,int3_allt,aime24_04,6,other stop,9895
+4096,int3_allt,aime24_00,0,detected,2048
+4096,int3_allt,aime24_01,0,"cap, no detection",12288
+4096,int3_allt,aime24_01,1,"cap, no detection",12288
+4096,int3_allt,aime24_01,2,"cap, no detection",12288
+4096,int3_allt,aime24_01,3,"cap, no detection",12288
+4096,int3_allt,aime24_01,5,"cap, no detection",12288
+4096,int3_allt,aime24_01,6,"cap, no detection",12288
+4096,int3_allt,aime24_01,7,"cap, no detection",12288
+4096,int3_allt,aime24_02,0,detected,9216
+4096,int3_allt,aime24_02,1,detected,9472
+4096,int3_allt,aime24_02,2,detected,8704
+4096,int3_allt,aime24_02,3,detected,12032
+4096,int3_allt,aime24_02,4,detected,9216
+4096,int3_allt,aime24_02,5,detected,9216
+4096,int3_allt,aime24_02,6,"cap, no detection",12288
+4096,int3_allt,aime24_02,7,detected,4608
+4096,int3_allt,aime24_03,0,"cap, no detection",12288
+4096,int3_allt,aime24_03,1,"cap, no detection",12288
+4096,int3_allt,aime24_03,2,"cap, no detection",12288
+4096,int3_allt,aime24_03,3,"cap, no detection",12288
+4096,int3_allt,aime24_03,4,"cap, no detection",12288
+4096,int3_allt,aime24_03,5,"cap, no detection",12288
+4096,int3_allt,aime24_03,6,"cap, no detection",12288
+4096,int3_allt,aime24_03,7,"cap, no detection",12288
+4096,int3_allt,aime24_05,1,"cap, no detection",12288
+4096,int3_allt,aime24_05,2,"cap, no detection",12288
+4096,int3_allt,aime24_10,4,other stop,7954
+4096,int3_allt,aime24_05,4,"cap, no detection",12288
+4096,int3_allt,aime24_14,1,correct stop,6024
+4096,int3_allt,aime24_08,0,detected,8960
+4096,int3_allt,aime24_10,0,other stop,11173
+4096,int3_allt,aime24_14,0,correct stop,7404
+4096,int3_allt,aime24_10,1,"cap, no detection",12288
+4096,int3_allt,aime24_10,2,"cap, no detection",12288
+4096,int3_allt,aime24_18,2,correct stop,7888
+4096,int3_allt,aime24_10,3,"cap, no detection",12288
+4096,int3_allt,aime24_10,5,"cap, no detection",12288
+4096,int3_allt,aime24_10,7,"cap, no detection",12288
+4096,int3_allt,aime24_13,0,detected,9216
+4096,int3_allt,aime24_13,1,detected,8704
+4096,int3_allt,aime24_13,2,"cap, no detection",12288
+4096,int3_allt,aime24_13,3,detected,6144
+4096,int3_allt,aime24_13,5,detected,6400
+4096,int3_allt,aime24_18,3,correct stop,10154
+4096,int3_allt,aime24_13,6,detected,7424
+4096,int3_allt,aime24_13,7,detected,4864
+4096,int3_allt,aime24_14,2,"cap, no detection",12288
+4096,int3_allt,aime24_14,4,"cap, no detection",12288
+4096,int3_allt,aime24_15,1,detected,3072
+4096,int3_allt,aime24_15,2,"cap, no detection",12288
+4096,int3_allt,aime24_16,4,"cap, no detection",12288
+4096,int3_allt,aime24_17,0,"cap, no detection",12288
+4096,int3_allt,aime24_17,1,"cap, no detection",12288
+4096,int3_allt,aime24_17,2,"cap, no detection",12288
+4096,int3_allt,aime24_17,3,"cap, no detection",12288
+4096,int3_allt,aime24_17,4,"cap, no detection",12288
+4096,int3_allt,aime24_17,5,"cap, no detection",12288
+4096,int3_allt,aime24_17,6,"cap, no detection",12288
+4096,int3_allt,aime24_17,7,"cap, no detection",12288
+4096,int3_allt,aime24_18,1,"cap, no detection",12288
+4096,int3_allt,aime24_18,4,"cap, no detection",12288
+4096,int3_allt,aime24_18,6,"cap, no detection",12288
+4096,int3_allt,aime24_22,4,correct stop,3484
+4096,int3_allt,aime24_18,7,detected,12288
+4096,int3_allt,aime24_21,1,other stop,5149
+4096,int3_allt,aime24_20,0,"cap, no detection",12288
+4096,int3_allt,aime24_23,2,correct stop,4680
+4096,int3_allt,aime24_23,0,correct stop,5402
+4096,int3_allt,aime24_22,5,other stop,5807
+4096,int3_allt,aime24_20,1,"cap, no detection",12288
+4096,int3_allt,aime24_22,6,correct stop,6831
+4096,int3_allt,aime24_21,4,other stop,7968
+4096,int3_allt,aime24_23,7,correct stop,7285
+4096,int3_allt,aime24_20,2,"cap, no detection",12288
+4096,int3_allt,aime24_25,6,correct stop,7350
+4096,int3_allt,aime24_20,3,"cap, no detection",12288
+4096,int3_allt,aime24_20,4,"cap, no detection",12288
+4096,int3_allt,aime24_21,0,other stop,10655
+4096,int3_allt,aime24_20,5,"cap, no detection",12288
+4096,int3_allt,aime24_20,6,"cap, no detection",12288
+4096,int3_allt,aime24_20,7,"cap, no detection",12288
+4096,int3_allt,aime24_21,2,detected,10496
+4096,int3_allt,aime24_21,5,detected,8448
+4096,int3_allt,aime24_21,7,"cap, no detection",12288
+4096,int3_allt,aime24_22,3,"cap, no detection",12288
+4096,int3_allt,aime24_23,3,detected,2048
+4096,int3_allt,aime24_25,0,"cap, no detection",12288
+4096,int3_allt,aime24_25,1,detected,9216
+4096,int3_allt,aime24_25,2,"cap, no detection",12288
+4096,int3_allt,aime24_25,3,"cap, no detection",12288
+4096,int3_allt,aime24_25,4,"cap, no detection",12288
+4096,int3_allt,aime24_25,5,"cap, no detection",12288
+4096,int3_allt,aime24_25,7,"cap, no detection",12288
+4096,int3_allt,aime24_27,0,"cap, no detection",12288
+4096,int3_allt,aime24_27,1,"cap, no detection",12288
+4096,int3_allt,aime24_29,0,other stop,3773
+4096,int3_allt,aime24_27,2,"cap, no detection",12288
+4096,int3_allt,aime24_27,3,"cap, no detection",12288
+4096,int3_allt,aime24_27,4,"cap, no detection",12288
+4096,int3_allt,aime24_27,5,"cap, no detection",12288
+4096,int3_allt,aime24_27,6,"cap, no detection",12288
+4096,int3_allt,aime24_27,7,"cap, no detection",12288
+4096,int3_allt,aime24_28,0,"cap, no detection",12288
+4096,int3_allt,aime24_28,1,detected,8704
+4096,int3_allt,aime24_28,2,"cap, no detection",12288
+4096,int3_allt,aime24_28,3,"cap, no detection",12288
+4096,int3_allt,aime24_29,2,other stop,5813
+4096,int3_allt,aime24_29,7,other stop,5322
+4096,int3_allt,aime24_28,4,detected,11520
+4096,int3_allt,aime25_I_02,2,correct stop,5227
+4096,int3_allt,aime25_I_01,5,correct stop,5584
+4096,int3_allt,aime24_28,5,"cap, no detection",12288
+4096,int3_allt,aime25_I_03,0,correct stop,5725
+4096,int3_allt,aime25_I_02,6,correct stop,6356
+4096,int3_allt,aime24_28,6,other stop,11861
+4096,int3_allt,aime25_I_01,3,other stop,7528
+4096,int3_allt,aime25_I_01,1,other stop,8062
+4096,int3_allt,aime25_I_01,4,correct stop,7776
+4096,int3_allt,aime25_I_06,2,other stop,7710
+4096,int3_allt,aime25_I_04,2,correct stop,7871
+4096,int3_allt,aime24_28,7,detected,9472
+4096,int3_allt,aime25_I_04,0,correct stop,8471
+4096,int3_allt,aime24_29,3,detected,7168
+4096,int3_allt,aime24_29,5,"cap, no detection",12288
+4096,int3_allt,aime24_29,6,detected,9728
+4096,int3_allt,aime25_I_03,2,correct stop,10810
+4096,int3_allt,aime25_I_04,1,correct stop,11231
+4096,int3_allt,aime25_I_04,6,correct stop,11284
+4096,int3_allt,aime25_I_01,7,detected,10496
+4096,int3_allt,aime25_I_04,3,"cap, no detection",12288
+4096,int3_allt,aime25_I_04,7,detected,2048
+4096,int3_allt,aime25_I_06,0,"cap, no detection",12288
+4096,int3_allt,aime25_I_06,1,"cap, no detection",12288
+4096,int3_allt,aime25_I_06,3,"cap, no detection",12288
+4096,int3_allt,aime25_I_06,4,detected,9472
+4096,int3_allt,aime25_I_06,5,"cap, no detection",12288
+4096,int3_allt,aime25_I_06,6,"cap, no detection",12288
+4096,int3_allt,aime25_I_08,0,detected,9472
+4096,int3_allt,aime25_I_08,1,"cap, no detection",12288
+4096,int3_allt,aime25_I_08,2,"cap, no detection",12288
+4096,int3_allt,aime25_I_08,3,"cap, no detection",12288
+4096,int3_allt,aime25_I_08,4,"cap, no detection",12288
+4096,int3_allt,aime25_I_08,5,detected,9728
+4096,int3_allt,aime25_I_08,6,"cap, no detection",12288
+4096,int3_allt,aime25_I_08,7,"cap, no detection",12288
+4096,int3_allt,aime25_I_09,0,"cap, no detection",12288
+4096,int3_allt,aime25_I_09,1,detected,11008
+4096,int3_allt,aime25_I_09,2,"cap, no detection",12288
+4096,int3_allt,aime25_I_09,3,detected,8704
+4096,int3_allt,aime25_I_09,4,detected,8704
+4096,int3_allt,aime25_I_09,5,"cap, no detection",12288
+4096,int3_allt,aime25_I_12,4,other stop,4922
+4096,int3_allt,aime25_I_09,6,detected,10496
+4096,int3_allt,aime25_I_09,7,"cap, no detection",12288
+4096,int3_allt,aime25_I_10,0,"cap, no detection",12288
+4096,int3_allt,aime25_I_10,1,"cap, no detection",12288
+4096,int3_allt,aime25_I_10,2,"cap, no detection",12288
+4096,int3_allt,aime25_I_10,3,"cap, no detection",12288
+4096,int3_allt,aime25_I_10,4,"cap, no detection",12288
+4096,int3_allt,aime25_I_10,5,"cap, no detection",12288
+4096,int3_allt,aime25_I_10,6,"cap, no detection",12288
+4096,int3_allt,aime25_I_10,7,"cap, no detection",12288
+4096,int3_allt,aime25_I_11,0,"cap, no detection",12288
+4096,int3_allt,aime25_I_11,1,"cap, no detection",12288
+4096,int3_allt,aime25_I_11,2,"cap, no detection",12288
+4096,int3_allt,aime25_I_11,3,"cap, no detection",12288
+4096,int3_allt,aime25_I_11,4,"cap, no detection",12288
+4096,int3_allt,aime25_I_11,5,"cap, no detection",12288
+4096,int3_allt,aime25_I_11,6,"cap, no detection",12288
+4096,int3_allt,aime25_I_11,7,"cap, no detection",12288
+4096,int3_allt,aime25_I_12,0,"cap, no detection",12288
+4096,int3_allt,aime25_I_12,1,"cap, no detection",12288
+4096,int3_allt,aime25_I_12,2,detected,8960
+4096,int3_allt,aime25_I_12,3,detected,9472
+4096,int3_allt,aime25_I_12,5,"cap, no detection",12288
+4096,int3_allt,aime25_I_12,6,"cap, no detection",12288
+4096,int3_allt,aime25_I_12,7,"cap, no detection",12288
+4096,int3_allt,aime25_I_13,0,"cap, no detection",12288
+4096,int3_allt,aime25_I_13,1,"cap, no detection",12288
+4096,int3_allt,aime25_I_13,2,"cap, no detection",12288
+4096,int3_allt,aime25_I_13,3,"cap, no detection",12288
+4096,int3_allt,aime25_I_13,4,"cap, no detection",12288
+4096,int3_allt,aime25_I_13,5,"cap, no detection",12288
+4096,int3_allt,aime25_II_03,6,correct stop,4845
+4096,int3_allt,aime25_I_13,6,"cap, no detection",12288
+4096,int3_allt,aime25_I_13,7,detected,8192
+4096,int3_allt,aime25_I_14,0,"cap, no detection",12288
+4096,int3_allt,aime25_I_14,1,"cap, no detection",12288
+4096,int3_allt,aime25_I_14,2,detected,8960
+4096,int3_allt,aime25_II_06,6,correct stop,5569
+4096,int3_allt,aime25_I_14,3,"cap, no detection",12288
+4096,int3_allt,aime25_I_14,4,"cap, no detection",12288
+4096,int3_allt,aime25_I_14,5,"cap, no detection",12288
+4096,int3_allt,aime25_I_14,6,"cap, no detection",12288
+4096,int3_allt,aime25_I_14,7,detected,9728
+4096,int3_allt,aime25_II_02,0,"cap, no detection",12288
+4096,int3_allt,aime25_II_02,1,detected,8448
+4096,int3_allt,aime25_II_02,2,"cap, no detection",12288
+4096,int3_allt,aime25_II_02,3,detected,9216
+4096,int3_allt,aime25_II_07,2,other stop,5642
+4096,int3_allt,aime25_II_02,4,detected,8704
+4096,int3_allt,aime25_II_06,2,other stop,8993
+4096,int3_allt,aime25_II_02,5,"cap, no detection",12288
+4096,int3_allt,aime25_II_02,6,"cap, no detection",12288
+4096,int3_allt,aime25_II_02,7,detected,9216
+4096,int3_allt,aime25_II_04,0,detected,9472
+4096,int3_allt,aime25_II_04,1,"cap, no detection",12288
+4096,int3_allt,aime25_II_04,2,detected,11520
+4096,int3_allt,aime25_II_04,3,"cap, no detection",12288
+4096,int3_allt,aime25_II_04,4,"cap, no detection",12288
+4096,int3_allt,aime25_II_05,4,other stop,11158
+4096,int3_allt,aime25_II_04,5,"cap, no detection",12288
+4096,int3_allt,aime25_II_04,6,detected,9472
+4096,int3_allt,aime25_II_04,7,"cap, no detection",12288
+4096,int3_allt,aime25_II_05,0,detected,9472
+4096,int3_allt,aime25_II_05,1,detected,6144
+4096,int3_allt,aime25_II_07,7,other stop,5651
+4096,int3_allt,aime25_II_05,2,detected,6912
+4096,int3_allt,aime25_II_05,3,detected,8448
+4096,int3_allt,aime25_II_05,6,"cap, no detection",12288
+4096,int3_allt,aime25_II_05,7,"cap, no detection",12288
+4096,int3_allt,aime25_II_07,0,detected,11008
+4096,int3_allt,aime25_II_07,1,"cap, no detection",12288
+4096,int3_allt,aime25_II_09,2,correct stop,6421
+4096,int3_allt,aime25_II_08,2,other stop,8039
+4096,int3_allt,aime25_II_07,6,other stop,9601
+4096,int3_allt,aime25_II_07,5,other stop,10102
+4096,int3_allt,aime25_II_07,3,"cap, no detection",12288
+4096,int3_allt,aime25_II_10,3,other stop,7364
+4096,int3_allt,aime25_II_08,0,correct stop,10535
+4096,int3_allt,aime25_II_07,4,"cap, no detection",12288
+4096,int3_allt,aime25_II_08,7,correct stop,9879
+4096,int3_allt,aime25_II_10,7,correct stop,8210
+4096,int3_allt,aime25_II_08,3,"cap, no detection",12288
+4096,int3_allt,aime25_II_10,4,other stop,10180
+4096,int3_allt,aime25_II_08,5,"cap, no detection",12288
+4096,int3_allt,aime25_II_09,1,"cap, no detection",12288
+4096,int3_allt,aime25_II_09,3,detected,11776
+4096,int3_allt,aime25_II_09,6,"cap, no detection",12288
+4096,int3_allt,aime25_II_09,7,"cap, no detection",12288
+4096,int3_allt,aime25_II_10,0,"cap, no detection",12288
+4096,int3_allt,aime25_II_10,2,"cap, no detection",12288
+4096,int3_allt,aime25_II_10,5,"cap, no detection",12288
+4096,int3_allt,aime25_II_10,6,detected,12032
+4096,int3_allt,aime25_II_13,2,correct stop,11650
+4096,int3_allt,aime25_II_11,6,"cap, no detection",12288
+4096,int3_allt,aime25_II_12,0,"cap, no detection",12288
+4096,int3_allt,aime25_II_12,1,"cap, no detection",12288
+4096,int3_allt,aime25_II_12,2,"cap, no detection",12288
+4096,int3_allt,aime25_II_12,3,"cap, no detection",12288
+4096,int3_allt,aime25_II_12,4,"cap, no detection",12288
+4096,int3_allt,aime25_II_12,5,"cap, no detection",12288
+4096,int3_allt,aime25_II_12,6,"cap, no detection",12288
+4096,int3_allt,aime25_II_12,7,"cap, no detection",12288
+4096,int3_allt,aime25_II_13,0,"cap, no detection",12288
+4096,int3_allt,aime25_II_13,1,"cap, no detection",12288
+4096,int3_allt,aime25_II_13,3,"cap, no detection",12288
+4096,int3_allt,aime25_II_13,4,"cap, no detection",12288
+4096,int3_allt,aime25_II_13,5,"cap, no detection",12288
+4096,int3_allt,aime25_II_13,6,"cap, no detection",12288
+4096,int3_allt,aime25_II_13,7,"cap, no detection",12288
+4096,int3_allt,aime25_II_14,0,"cap, no detection",12288
+4096,int3_allt,aime25_II_14,1,other stop,11436
+4096,int3_allt,gpqa_025,0,correct stop,3878
+4096,int3_allt,gpqa_015,0,other stop,6249
+4096,int3_allt,gpqa_005,0,correct stop,7120
+4096,int3_allt,gpqa_048,0,other stop,4146
+4096,int3_allt,aime25_II_14,2,"cap, no detection",12288
+4096,int3_allt,gpqa_055,1,correct stop,4680
+4096,int3_allt,gpqa_086,1,correct stop,4449
+4096,int3_allt,gpqa_031,0,correct stop,5646
+4096,int3_allt,gpqa_059,0,correct stop,5307
+4096,int3_allt,gpqa_061,1,correct stop,5734
+4096,int3_allt,gpqa_061,0,other stop,5772
+4096,int3_allt,gpqa_055,0,correct stop,6012
+4096,int3_allt,gpqa_090,1,other stop,5353
+4096,int3_allt,aime25_II_14,3,"cap, no detection",12288
+4096,int3_allt,gpqa_045,0,correct stop,6299
+4096,int3_allt,gpqa_047,0,other stop,6389
+4096,int3_allt,gpqa_031,1,correct stop,7492
+4096,int3_allt,aime25_II_14,4,detected,9728
+4096,int3_allt,gpqa_033,1,other stop,7792
+4096,int3_allt,aime25_II_14,5,"cap, no detection",12288
+4096,int3_allt,aime25_II_14,6,"cap, no detection",12288
+4096,int3_allt,aime25_II_14,7,"cap, no detection",12288
+4096,int3_allt,gpqa_089,1,correct stop,8448
+4096,int3_allt,gpqa_098,0,other stop,4612
+4096,int3_allt,gpqa_054,0,other stop,9399
+4096,int3_allt,gpqa_056,0,correct stop,9489
+4096,int3_allt,gpqa_015,1,detected,5888
+4096,int3_allt,gpqa_023,0,detected,8704
+4096,int3_allt,gpqa_109,1,correct stop,4596
+4096,int3_allt,gpqa_023,1,detected,9216
+4096,int3_allt,gpqa_025,1,detected,6144
+4096,int3_allt,gpqa_027,0,detected,3328
+4096,int3_allt,gpqa_033,0,detected,8192
+4096,int3_allt,gpqa_037,0,detected,8448
+4096,int3_allt,gpqa_079,1,other stop,11925
+4096,int3_allt,gpqa_037,1,detected,4352
+4096,int3_allt,gpqa_110,1,other stop,5429
+4096,int3_allt,gpqa_056,1,detected,8448
+4096,int3_allt,gpqa_063,0,"cap, no detection",12288
+4096,int3_allt,gpqa_063,1,detected,8448
+4096,int3_allt,gpqa_067,0,"cap, no detection",12288
+4096,int3_allt,gpqa_074,1,detected,7936
+4096,int3_allt,gpqa_078,0,detected,5376
+4096,int3_allt,gpqa_078,1,detected,8448
+4096,int3_allt,gpqa_079,0,"cap, no detection",12288
+4096,int3_allt,gpqa_084,1,"cap, no detection",12288
+4096,int3_allt,gpqa_090,0,detected,8448
+4096,int3_allt,gpqa_115,0,other stop,6371
+4096,int3_allt,gpqa_091,0,"cap, no detection",12288
+4096,int3_allt,gpqa_095,1,correct stop,10463
+4096,int3_allt,gpqa_091,1,"cap, no detection",12288
+4096,int3_allt,gpqa_127,1,other stop,3581
+4096,int3_allt,gpqa_177,0,correct stop,2665
+4096,int3_allt,gpqa_121,1,other stop,6096
+4096,int3_allt,gpqa_094,0,detected,5120
+4096,int3_allt,gpqa_095,0,detected,5888
+4096,int3_allt,gpqa_178,0,other stop,3712
+4096,int3_allt,gpqa_163,1,other stop,3758
+4096,int3_allt,gpqa_186,0,other stop,3840
+4096,int3_allt,gpqa_196,1,other stop,3985
+4096,int3_allt,gpqa_186,1,other stop,4359
+4096,int3_allt,gpqa_149,0,other stop,5270
+4096,int3_allt,gpqa_153,1,correct stop,5245
+4096,int3_allt,gpqa_099,0,detected,5120
+4096,int3_allt,gpqa_152,1,other stop,5835
+4096,int3_allt,gpqa_147,0,other stop,6023
+4096,int3_allt,gpqa_189,1,correct stop,6054
+4096,int3_allt,gpqa_162,0,other stop,6292
+4096,int3_allt,gpqa_170,0,correct stop,6787
+4096,int3_allt,gpqa_153,0,correct stop,7185
+4096,int3_allt,gpqa_190,1,correct stop,7084
+4096,int3_allt,gpqa_149,1,correct stop,7437
+4096,int3_allt,gpqa_115,1,detected,8192
+4096,int3_allt,gpqa_158,1,other stop,7677
+4096,int3_allt,gpqa_116,1,detected,6656
+4096,int3_allt,gpqa_166,1,correct stop,8105
+4096,int3_allt,gpqa_173,1,other stop,8116
+4096,int3_allt,gpqa_166,0,correct stop,8525
+4096,int3_allt,gpqa_121,0,detected,6656
+4096,int3_allt,gpqa_179,1,other stop,8652
+4096,int3_allt,gpqa_197,1,other stop,8448
+4096,int3_allt,gpqa_127,0,detected,5120
+4096,int3_allt,gpqa_144,0,correct stop,11177
+4096,int3_allt,gpqa_131,0,correct stop,11571
+4096,int3_allt,gpqa_128,0,detected,4608
+4096,int3_allt,gpqa_130,0,detected,9472
+4096,int3_allt,gpqa_163,0,other stop,12084
+4096,int3_allt,gpqa_173,0,other stop,11991
+4096,int3_allt,gpqa_131,1,"cap, no detection",12288
+4096,int3_allt,gpqa_139,1,detected,8960
+4096,int3_allt,gpqa_142,1,detected,9728
+4096,int3_allt,gpqa_155,0,detected,8704
+4096,int3_allt,gpqa_179,0,"cap, no detection",12288
+4096,int3_allt,gpqa_180,1,detected,5376
+4096,int3_allt,gpqa_187,0,"cap, no detection",12288
+4096,int3_allt,gpqa_187,1,"cap, no detection",12288
+4096,int3_allt,gpqa_194,0,"cap, no detection",12288
+4096,int3_allt,gpqa_194,1,detected,12032
+4096,int3_allt,gpqa_195,1,"cap, no detection",12288
+12288,bf16,aime24_04,7,correct stop,477
+12288,bf16,aime24_04,6,correct stop,713
+12288,bf16,aime24_01,5,correct stop,1372
+12288,bf16,aime24_01,2,correct stop,1528
+12288,bf16,aime24_05,7,correct stop,1577
+12288,bf16,aime24_01,1,correct stop,2617
+12288,bf16,aime24_01,7,correct stop,2799
+12288,bf16,aime24_01,3,correct stop,3160
+12288,bf16,aime24_06,2,correct stop,2007
+12288,bf16,aime24_01,0,correct stop,4135
+12288,bf16,aime24_01,6,correct stop,4240
+12288,bf16,aime24_02,6,other stop,4239
+12288,bf16,aime24_06,4,correct stop,1797
+12288,bf16,aime24_03,2,other stop,7743
+12288,bf16,aime24_06,3,correct stop,4201
+12288,bf16,aime24_03,5,other stop,8410
+12288,bf16,aime24_03,0,other stop,9115
+12288,bf16,aime24_06,7,correct stop,2746
+12288,bf16,aime24_03,3,other stop,9294
+12288,bf16,aime24_03,1,other stop,9479
+12288,bf16,aime24_08,0,correct stop,640
+12288,bf16,aime24_03,6,other stop,9844
+12288,bf16,aime24_08,1,correct stop,600
+12288,bf16,aime24_07,7,correct stop,2039
+12288,bf16,aime24_02,0,other stop,10844
+12288,bf16,aime24_03,4,other stop,11316
+12288,bf16,aime24_10,7,correct stop,980
+12288,bf16,aime24_10,2,correct stop,2575
+12288,bf16,aime24_00,0,detected,2048
+12288,bf16,aime24_02,1,"cap, no detection",12288
+12288,bf16,aime24_02,2,"cap, no detection",12288
+12288,bf16,aime24_02,3,"cap, no detection",12288
+12288,bf16,aime24_02,4,"cap, no detection",12288
+12288,bf16,aime24_02,5,"cap, no detection",12288
+12288,bf16,aime24_02,7,"cap, no detection",12288
+12288,bf16,aime24_03,7,"cap, no detection",12288
+12288,bf16,aime24_05,1,"cap, no detection",12288
+12288,bf16,aime24_05,2,"cap, no detection",12288
+12288,bf16,aime24_05,4,"cap, no detection",12288
+12288,bf16,aime24_14,1,correct stop,131
+12288,bf16,aime24_18,1,correct stop,1160
+12288,bf16,aime24_18,2,correct stop,817
+12288,bf16,aime24_17,2,correct stop,1739
+12288,bf16,aime24_14,2,correct stop,1974
+12288,bf16,aime24_18,3,correct stop,429
+12288,bf16,aime24_13,7,other stop,2324
+12288,bf16,aime24_16,4,correct stop,3204
+12288,bf16,aime24_17,3,correct stop,3595
+12288,bf16,aime24_17,1,correct stop,3771
+12288,bf16,aime24_17,6,correct stop,4176
+12288,bf16,aime24_18,7,correct stop,619
+12288,bf16,aime24_14,0,correct stop,4610
+12288,bf16,aime24_10,0,correct stop,7956
+12288,bf16,aime24_18,4,correct stop,2826
+12288,bf16,aime24_17,0,correct stop,5282
+12288,bf16,aime24_15,2,correct stop,5492
+12288,bf16,aime24_10,1,other stop,8702
+12288,bf16,aime24_13,1,correct stop,6513
+12288,bf16,aime24_10,4,correct stop,9279
+12288,bf16,aime24_17,5,correct stop,7445
+12288,bf16,aime24_10,5,correct stop,10029
+12288,bf16,aime24_10,3,correct stop,10774
+12288,bf16,aime24_21,1,other stop,486
+12288,bf16,aime24_20,5,correct stop,4271
+12288,bf16,aime24_13,0,other stop,11102
+12288,bf16,aime24_13,6,other stop,11157
+12288,bf16,aime24_13,2,other stop,11231
+12288,bf16,aime24_13,5,other stop,11607
+12288,bf16,aime24_20,4,correct stop,6526
+12288,bf16,aime24_21,5,other stop,1103
+12288,bf16,aime24_22,6,correct stop,109
+12288,bf16,aime24_20,0,correct stop,7501
+12288,bf16,aime24_13,3,other stop,12181
+12288,bf16,aime24_14,4,"cap, no detection",12288
+12288,bf16,aime24_15,1,detected,2048
+12288,bf16,aime24_17,4,"cap, no detection",12288
+12288,bf16,aime24_17,7,"cap, no detection",12288
+12288,bf16,aime24_23,0,correct stop,827
+12288,bf16,aime24_23,2,correct stop,954
+12288,bf16,aime24_22,4,correct stop,1566
+12288,bf16,aime24_22,3,correct stop,2025
+12288,bf16,aime24_21,0,other stop,6080
+12288,bf16,aime24_23,7,correct stop,1519
+12288,bf16,aime24_25,7,correct stop,1996
+12288,bf16,aime24_20,1,correct stop,9785
+12288,bf16,aime24_18,6,correct stop,11167
+12288,bf16,aime24_22,5,correct stop,2774
+12288,bf16,aime24_25,2,other stop,3099
+12288,bf16,aime24_21,2,other stop,7532
+12288,bf16,aime24_20,3,correct stop,10956
+12288,bf16,aime24_20,2,correct stop,11425
+12288,bf16,aime24_20,7,correct stop,11346
+12288,bf16,aime24_20,6,"cap, no detection",12288
+12288,bf16,aime24_25,3,correct stop,6213
+12288,bf16,aime24_25,0,correct stop,8506
+12288,bf16,aime24_27,2,correct stop,7672
+12288,bf16,aime24_21,4,"cap, no detection",12288
+12288,bf16,aime24_27,1,correct stop,9109
+12288,bf16,aime24_21,7,"cap, no detection",12288
+12288,bf16,aime24_23,3,detected,2048
+12288,bf16,aime24_25,1,"cap, no detection",12288
+12288,bf16,aime24_25,4,"cap, no detection",12288
+12288,bf16,aime24_25,5,"cap, no detection",12288
+12288,bf16,aime24_25,6,"cap, no detection",12288
+12288,bf16,aime24_29,3,other stop,207
+12288,bf16,aime24_27,0,"cap, no detection",12288
+12288,bf16,aime24_27,6,correct stop,10733
+12288,bf16,aime24_27,3,"cap, no detection",12288
+12288,bf16,aime25_I_01,3,correct stop,1088
+12288,bf16,aime25_I_01,5,correct stop,1176
+12288,bf16,aime25_I_01,4,correct stop,1234
+12288,bf16,aime24_27,4,"cap, no detection",12288
+12288,bf16,aime25_I_03,0,correct stop,93
+12288,bf16,aime24_27,5,"cap, no detection",12288
+12288,bf16,aime25_I_01,7,correct stop,1386
+12288,bf16,aime24_28,5,correct stop,5268
+12288,bf16,aime24_27,7,"cap, no detection",12288
+12288,bf16,aime24_29,7,other stop,2588
+12288,bf16,aime25_I_04,3,correct stop,709
+12288,bf16,aime24_29,0,other stop,2913
+12288,bf16,aime24_28,0,"cap, no detection",12288
+12288,bf16,aime25_I_02,6,correct stop,2103
+12288,bf16,aime25_I_01,1,correct stop,3494
+12288,bf16,aime24_28,1,"cap, no detection",12288
+12288,bf16,aime25_I_02,2,correct stop,2732
+12288,bf16,aime24_28,2,other stop,12240
+12288,bf16,aime25_I_03,2,correct stop,2841
+12288,bf16,aime24_28,3,"cap, no detection",12288
+12288,bf16,aime25_I_04,1,correct stop,4033
+12288,bf16,aime25_I_04,6,correct stop,5028
+12288,bf16,aime25_I_04,2,correct stop,5111
+12288,bf16,aime24_28,4,"cap, no detection",12288
+12288,bf16,aime25_I_04,7,correct stop,5824
+12288,bf16,aime25_I_08,3,correct stop,4377
+12288,bf16,aime25_I_04,0,correct stop,6357
+12288,bf16,aime25_I_08,1,correct stop,4619
+12288,bf16,aime24_28,6,"cap, no detection",12288
+12288,bf16,aime25_I_06,0,correct stop,8978
+12288,bf16,aime24_28,7,"cap, no detection",12288
+12288,bf16,aime24_29,5,correct stop,12039
+12288,bf16,aime24_29,2,"cap, no detection",12288
+12288,bf16,aime24_29,6,"cap, no detection",12288
+12288,bf16,aime25_I_08,6,correct stop,5928
+12288,bf16,aime25_I_06,1,"cap, no detection",12288
+12288,bf16,aime25_I_06,2,"cap, no detection",12288
+12288,bf16,aime25_I_06,3,"cap, no detection",12288
+12288,bf16,aime25_I_06,4,"cap, no detection",12288
+12288,bf16,aime25_I_06,5,"cap, no detection",12288
+12288,bf16,aime25_I_06,6,"cap, no detection",12288
+12288,bf16,aime25_I_08,0,"cap, no detection",12288
+12288,bf16,aime25_I_08,2,"cap, no detection",12288
+12288,bf16,aime25_I_08,4,"cap, no detection",12288
+12288,bf16,aime25_I_08,5,"cap, no detection",12288
+12288,bf16,aime25_I_08,7,"cap, no detection",12288
+12288,bf16,aime25_I_09,6,other stop,7614
+12288,bf16,aime25_I_11,1,correct stop,4329
+12288,bf16,aime25_I_09,0,correct stop,11706
+12288,bf16,aime25_I_11,3,correct stop,2409
+12288,bf16,aime25_I_09,7,other stop,8882
+12288,bf16,aime25_I_09,1,"cap, no detection",12288
+12288,bf16,aime25_I_09,2,"cap, no detection",12288
+12288,bf16,aime25_I_09,3,"cap, no detection",12288
+12288,bf16,aime25_I_09,4,"cap, no detection",12288
+12288,bf16,aime25_I_09,5,"cap, no detection",12288
+12288,bf16,aime25_I_11,2,correct stop,7990
+12288,bf16,aime25_I_10,0,"cap, no detection",12288
+12288,bf16,aime25_I_11,7,correct stop,6813
+12288,bf16,aime25_I_10,1,"cap, no detection",12288
+12288,bf16,aime25_I_10,2,"cap, no detection",12288
+12288,bf16,aime25_I_10,3,"cap, no detection",12288
+12288,bf16,aime25_I_10,4,"cap, no detection",12288
+12288,bf16,aime25_I_10,5,"cap, no detection",12288
+12288,bf16,aime25_I_10,6,"cap, no detection",12288
+12288,bf16,aime25_I_10,7,"cap, no detection",12288
+12288,bf16,aime25_I_11,0,"cap, no detection",12288
+12288,bf16,aime25_I_11,6,correct stop,8611
+12288,bf16,aime25_I_11,5,correct stop,11228
+12288,bf16,aime25_I_11,4,"cap, no detection",12288
+12288,bf16,aime25_I_12,0,"cap, no detection",12288
+12288,bf16,aime25_I_12,1,"cap, no detection",12288
+12288,bf16,aime25_I_12,2,"cap, no detection",12288
+12288,bf16,aime25_I_14,1,other stop,7846
+12288,bf16,aime25_I_12,3,"cap, no detection",12288
+12288,bf16,aime25_I_12,4,"cap, no detection",12288
+12288,bf16,aime25_I_12,5,"cap, no detection",12288
+12288,bf16,aime25_I_14,2,other stop,9220
+12288,bf16,aime25_I_12,6,"cap, no detection",12288
+12288,bf16,aime25_I_12,7,"cap, no detection",12288
+12288,bf16,aime25_I_13,0,"cap, no detection",12288
+12288,bf16,aime25_I_13,1,"cap, no detection",12288
+12288,bf16,aime25_I_13,2,"cap, no detection",12288
+12288,bf16,aime25_I_13,3,"cap, no detection",12288
+12288,bf16,aime25_I_13,4,"cap, no detection",12288
+12288,bf16,aime25_I_13,5,other stop,12283
+12288,bf16,aime25_I_13,6,"cap, no detection",12288
+12288,bf16,aime25_I_13,7,"cap, no detection",12288
+12288,bf16,aime25_I_14,0,"cap, no detection",12288
+12288,bf16,aime25_II_05,0,correct stop,1775
+12288,bf16,aime25_I_14,3,"cap, no detection",12288
+12288,bf16,aime25_II_03,6,correct stop,3020
+12288,bf16,aime25_II_02,4,correct stop,6060
+12288,bf16,aime25_I_14,4,"cap, no detection",12288
+12288,bf16,aime25_II_02,2,correct stop,7685
+12288,bf16,aime25_II_02,1,other stop,7777
+12288,bf16,aime25_II_05,3,correct stop,1351
+12288,bf16,aime25_II_05,4,correct stop,1442
+12288,bf16,aime25_I_14,5,"cap, no detection",12288
+12288,bf16,aime25_II_05,6,correct stop,1920
+12288,bf16,aime25_II_02,0,correct stop,9857
+12288,bf16,aime25_II_06,2,other stop,302
+12288,bf16,aime25_II_04,4,correct stop,6853
+12288,bf16,aime25_II_06,6,correct stop,1228
+12288,bf16,aime25_II_04,0,correct stop,8102
+12288,bf16,aime25_II_04,2,correct stop,8449
+12288,bf16,aime25_II_05,7,correct stop,3317
+12288,bf16,aime25_I_14,6,"cap, no detection",12288
+12288,bf16,aime25_I_14,7,"cap, no detection",12288
+12288,bf16,aime25_II_08,0,correct stop,92
+12288,bf16,aime25_II_08,3,other stop,121
+12288,bf16,aime25_II_05,1,correct stop,8930
+12288,bf16,aime25_II_02,3,"cap, no detection",12288
+12288,bf16,aime25_II_04,6,correct stop,9377
+12288,bf16,aime25_II_08,2,correct stop,1259
+12288,bf16,aime25_II_08,7,correct stop,1169
+12288,bf16,aime25_II_04,7,correct stop,10831
+12288,bf16,aime25_II_09,2,correct stop,1615
+12288,bf16,aime25_II_02,5,"cap, no detection",12288
+12288,bf16,aime25_II_04,3,correct stop,11784
+12288,bf16,aime25_II_09,1,correct stop,2374
+12288,bf16,aime25_II_02,7,correct stop,12225
+12288,bf16,aime25_II_02,6,"cap, no detection",12288
+12288,bf16,aime25_II_07,3,other stop,4684
+12288,bf16,aime25_II_04,1,"cap, no detection",12288
+12288,bf16,aime25_II_07,7,correct stop,3576
+12288,bf16,aime25_II_04,5,"cap, no detection",12288
+12288,bf16,aime25_II_09,6,correct stop,2286
+12288,bf16,aime25_II_07,0,correct stop,6003
+12288,bf16,aime25_II_07,6,correct stop,4973
+12288,bf16,aime25_II_05,2,"cap, no detection",12288
+12288,bf16,aime25_II_08,5,correct stop,4829
+12288,bf16,aime25_II_09,3,correct stop,5950
+12288,bf16,aime25_II_11,6,correct stop,3639
+12288,bf16,aime25_II_10,4,correct stop,4049
+12288,bf16,aime25_II_10,7,correct stop,4268
+12288,bf16,aime25_II_07,1,correct stop,10073
+12288,bf16,aime25_II_10,3,correct stop,5518
+12288,bf16,aime25_II_07,2,other stop,10837
+12288,bf16,aime25_II_13,2,correct stop,2700
+12288,bf16,aime25_II_10,5,correct stop,6487
+12288,bf16,aime25_II_07,4,correct stop,11618
+12288,bf16,aime25_II_10,2,correct stop,8676
+12288,bf16,aime25_II_12,6,other stop,7938
+12288,bf16,aime25_II_13,4,correct stop,3656
+12288,bf16,aime25_II_07,5,"cap, no detection",12288
+12288,bf16,aime25_II_10,6,correct stop,10689
+12288,bf16,aime25_II_10,0,correct stop,11610
+12288,bf16,aime25_II_09,7,"cap, no detection",12288
+12288,bf16,aime25_II_12,0,"cap, no detection",12288
+12288,bf16,aime25_II_12,1,"cap, no detection",12288
+12288,bf16,aime25_II_12,2,"cap, no detection",12288
+12288,bf16,aime25_II_12,3,"cap, no detection",12288
+12288,bf16,aime25_II_12,4,"cap, no detection",12288
+12288,bf16,aime25_II_12,5,"cap, no detection",12288
+12288,bf16,gpqa_025,0,other stop,103
+12288,bf16,gpqa_027,0,other stop,143
+12288,bf16,gpqa_015,1,other stop,443
+12288,bf16,aime25_II_13,1,correct stop,10351
+12288,bf16,aime25_II_12,7,"cap, no detection",12288
+12288,bf16,gpqa_005,0,correct stop,778
+12288,bf16,gpqa_031,0,correct stop,820
+12288,bf16,gpqa_037,0,correct stop,580
+12288,bf16,aime25_II_13,3,correct stop,9598
+12288,bf16,gpqa_048,0,other stop,97
+12288,bf16,gpqa_037,1,correct stop,966
+12288,bf16,aime25_II_13,0,"cap, no detection",12288
+12288,bf16,gpqa_025,1,other stop,1671
+12288,bf16,gpqa_045,0,other stop,1157
+12288,bf16,gpqa_023,0,other stop,1794
+12288,bf16,gpqa_055,0,correct stop,722
+12288,bf16,gpqa_061,1,correct stop,208
+12288,bf16,gpqa_056,0,correct stop,399
+12288,bf16,gpqa_047,0,other stop,1290
+12288,bf16,gpqa_055,1,correct stop,1541
+12288,bf16,gpqa_061,0,other stop,1473
+12288,bf16,gpqa_067,0,correct stop,286
+12288,bf16,gpqa_059,0,correct stop,1539
+12288,bf16,aime25_II_13,6,correct stop,10027
+12288,bf16,gpqa_054,0,correct stop,2583
+12288,bf16,gpqa_033,1,other stop,3378
+12288,bf16,gpqa_056,1,correct stop,2352
+12288,bf16,gpqa_031,1,correct stop,4078
+12288,bf16,gpqa_023,1,correct stop,4376
+12288,bf16,gpqa_078,0,correct stop,1250
+12288,bf16,gpqa_086,1,correct stop,273
+12288,bf16,gpqa_033,0,other stop,4635
+12288,bf16,gpqa_074,1,correct stop,1859
+12288,bf16,aime25_II_13,5,"cap, no detection",12288
+12288,bf16,gpqa_078,1,correct stop,1821
+12288,bf16,gpqa_095,0,correct stop,114
+12288,bf16,gpqa_089,1,correct stop,1386
+12288,bf16,gpqa_094,0,correct stop,667
+12288,bf16,gpqa_015,0,other stop,6152
+12288,bf16,gpqa_090,0,other stop,1684
+12288,bf16,gpqa_109,1,correct stop,45
+12288,bf16,gpqa_099,0,other stop,576
+12288,bf16,aime25_II_13,7,"cap, no detection",12288
+12288,bf16,gpqa_090,1,other stop,2287
+12288,bf16,gpqa_098,0,other stop,1353
+12288,bf16,aime25_II_14,6,other stop,8478
+12288,bf16,aime25_II_14,0,"cap, no detection",12288
+12288,bf16,aime25_II_14,1,"cap, no detection",12288
+12288,bf16,aime25_II_14,2,"cap, no detection",12288
+12288,bf16,gpqa_115,0,other stop,2287
+12288,bf16,gpqa_063,1,other stop,6368
+12288,bf16,gpqa_128,0,other stop,529
+12288,bf16,gpqa_131,1,correct stop,99
+12288,bf16,gpqa_144,0,correct stop,29
+12288,bf16,gpqa_121,1,correct stop,1124
+12288,bf16,gpqa_115,1,other stop,2020
+12288,bf16,gpqa_147,0,other stop,112
+12288,bf16,gpqa_139,1,other stop,199
+12288,bf16,gpqa_063,0,correct stop,6775
+12288,bf16,gpqa_079,1,other stop,4961
+12288,bf16,gpqa_149,0,correct stop,523
+12288,bf16,aime25_II_14,3,"cap, no detection",12288
+12288,bf16,gpqa_130,0,other stop,1157
+12288,bf16,gpqa_149,1,other stop,952
+12288,bf16,gpqa_079,0,other stop,6116
+12288,bf16,gpqa_158,1,other stop,630
+12288,bf16,gpqa_110,1,other stop,3515
+12288,bf16,gpqa_116,1,other stop,3168
+12288,bf16,aime25_II_14,4,"cap, no detection",12288
+12288,bf16,gpqa_155,0,other stop,1402
+12288,bf16,gpqa_142,1,other stop,2001
+12288,bf16,gpqa_153,1,correct stop,1780
+12288,bf16,aime25_II_14,5,"cap, no detection",12288
+12288,bf16,gpqa_178,0,correct stop,890
+12288,bf16,gpqa_170,0,correct stop,1427
+12288,bf16,gpqa_162,0,other stop,2043
+12288,bf16,gpqa_179,1,other stop,639
+12288,bf16,gpqa_166,1,correct stop,1993
+12288,bf16,gpqa_121,0,other stop,4859
+12288,bf16,gpqa_153,0,correct stop,3037
+12288,bf16,gpqa_084,1,correct stop,7986
+12288,bf16,aime25_II_14,7,"cap, no detection",12288
+12288,bf16,gpqa_189,1,correct stop,705
+12288,bf16,gpqa_180,1,other stop,1857
+12288,bf16,gpqa_152,1,other stop,4153
+12288,bf16,gpqa_131,0,other stop,4728
+12288,bf16,gpqa_177,0,correct stop,3338
+12288,bf16,gpqa_196,1,other stop,1754
+12288,bf16,gpqa_091,1,other stop,8912
+12288,bf16,gpqa_186,0,other stop,3440
+12288,bf16,gpqa_194,1,correct stop,2645
+12288,bf16,gpqa_190,1,correct stop,3214
+12288,bf16,gpqa_186,1,other stop,4478
+12288,bf16,gpqa_091,0,other stop,11299
+12288,bf16,gpqa_173,0,correct stop,7290
+12288,bf16,gpqa_166,0,other stop,7769
+12288,bf16,gpqa_095,1,"cap, no detection",12288
+12288,bf16,gpqa_187,0,other stop,6421
+12288,bf16,gpqa_163,1,correct stop,8563
+12288,bf16,gpqa_163,0,correct stop,10106
+12288,bf16,gpqa_194,0,other stop,8059
+12288,bf16,gpqa_127,0,detected,2048
+12288,bf16,gpqa_127,1,detected,3840
+12288,bf16,gpqa_173,1,other stop,10532
+12288,bf16,gpqa_187,1,correct stop,9151
+12288,bf16,gpqa_195,1,correct stop,8522
+12288,bf16,gpqa_179,0,"cap, no detection",12288
+12288,bf16,gpqa_197,1,"cap, no detection",12288
+12288,int3_newq,aime24_04,6,correct stop,431
+12288,int3_newq,aime24_04,7,correct stop,715
+12288,int3_newq,aime24_01,2,correct stop,906
+12288,int3_newq,aime24_05,7,correct stop,1237
+12288,int3_newq,aime24_01,5,correct stop,1584
+12288,int3_newq,aime24_01,6,correct stop,2144
+12288,int3_newq,aime24_01,1,correct stop,2503
+12288,int3_newq,aime24_06,2,correct stop,1844
+12288,int3_newq,aime24_05,4,other stop,2823
+12288,int3_newq,aime24_02,6,other stop,4588
+12288,int3_newq,aime24_01,0,correct stop,5178
+12288,int3_newq,aime24_06,3,correct stop,3092
+12288,int3_newq,aime24_03,4,other stop,5426
+12288,int3_newq,aime24_01,7,correct stop,5694
+12288,int3_newq,aime24_06,4,correct stop,1749
+12288,int3_newq,aime24_03,7,other stop,6022
+12288,int3_newq,aime24_08,0,correct stop,542
+12288,int3_newq,aime24_08,1,correct stop,598
+12288,int3_newq,aime24_07,7,correct stop,1687
+12288,int3_newq,aime24_06,7,correct stop,2736
+12288,int3_newq,aime24_03,6,other stop,7973
+12288,int3_newq,aime24_03,5,other stop,8176
+12288,int3_newq,aime24_03,3,other stop,9406
+12288,int3_newq,aime24_03,2,other stop,9417
+12288,int3_newq,aime24_10,0,correct stop,3750
+12288,int3_newq,aime24_05,2,correct stop,10102
+12288,int3_newq,aime24_10,7,correct stop,646
+12288,int3_newq,aime24_10,2,correct stop,2741
+12288,int3_newq,aime24_05,1,correct stop,10991
+12288,int3_newq,aime24_03,1,other stop,11469
+12288,int3_newq,aime24_02,0,other stop,11499
+12288,int3_newq,aime24_10,5,correct stop,2646
+12288,int3_newq,aime24_00,0,detected,2048
+12288,int3_newq,aime24_01,3,"cap, no detection",12288
+12288,int3_newq,aime24_02,1,detected,10752
+12288,int3_newq,aime24_02,2,detected,9216
+12288,int3_newq,aime24_02,3,"cap, no detection",12288
+12288,int3_newq,aime24_02,4,"cap, no detection",12288
+12288,int3_newq,aime24_02,5,"cap, no detection",12288
+12288,int3_newq,aime24_02,7,"cap, no detection",12288
+12288,int3_newq,aime24_03,0,"cap, no detection",12288
+12288,int3_newq,aime24_14,1,correct stop,178
+12288,int3_newq,aime24_18,3,correct stop,433
+12288,int3_newq,aime24_18,2,correct stop,580
+12288,int3_newq,aime24_18,1,correct stop,1077
+12288,int3_newq,aime24_10,3,correct stop,5307
+12288,int3_newq,aime24_14,2,correct stop,1529
+12288,int3_newq,aime24_18,7,correct stop,590
+12288,int3_newq,aime24_18,4,correct stop,2077
+12288,int3_newq,aime24_17,1,correct stop,2280
+12288,int3_newq,aime24_16,4,correct stop,2626
+12288,int3_newq,aime24_17,6,correct stop,2933
+12288,int3_newq,aime24_17,2,correct stop,3179
+12288,int3_newq,aime24_17,3,correct stop,3325
+12288,int3_newq,aime24_13,1,correct stop,6054
+12288,int3_newq,aime24_13,2,other stop,5932
+12288,int3_newq,aime24_10,1,correct stop,10339
+12288,int3_newq,aime24_13,7,correct stop,5501
+12288,int3_newq,aime24_10,4,correct stop,9416
+12288,int3_newq,aime24_15,2,correct stop,6654
+12288,int3_newq,aime24_20,5,correct stop,2995
+12288,int3_newq,aime24_20,4,correct stop,3607
+12288,int3_newq,aime24_13,3,other stop,8351
+12288,int3_newq,aime24_14,4,correct stop,7093
+12288,int3_newq,aime24_17,0,correct stop,7223
+12288,int3_newq,aime24_21,1,other stop,541
+12288,int3_newq,aime24_13,0,other stop,10089
+12288,int3_newq,aime24_21,5,other stop,945
+12288,int3_newq,aime24_22,6,correct stop,109
+12288,int3_newq,aime24_20,1,correct stop,5884
+12288,int3_newq,aime24_23,0,correct stop,703
+12288,int3_newq,aime24_14,0,correct stop,9242
+12288,int3_newq,aime24_20,3,correct stop,6162
+12288,int3_newq,aime24_23,2,correct stop,927
+12288,int3_newq,aime24_22,5,correct stop,1355
+12288,int3_newq,aime24_22,4,correct stop,2055
+12288,int3_newq,aime24_13,6,other stop,10661
+12288,int3_newq,aime24_13,5,other stop,11185
+12288,int3_newq,aime24_20,2,correct stop,7868
+12288,int3_newq,aime24_22,3,correct stop,3424
+12288,int3_newq,aime24_23,7,correct stop,1878
+12288,int3_newq,aime24_17,7,correct stop,10977
+12288,int3_newq,aime24_17,5,other stop,11490
+12288,int3_newq,aime24_20,0,correct stop,10023
+12288,int3_newq,aime24_21,0,other stop,5429
+12288,int3_newq,aime24_25,2,other stop,2787
+12288,int3_newq,aime24_25,4,correct stop,2114
+12288,int3_newq,aime24_15,1,detected,2048
+12288,int3_newq,aime24_17,4,"cap, no detection",12288
+12288,int3_newq,aime24_18,6,"cap, no detection",12288
+12288,int3_newq,aime24_25,7,correct stop,2735
+12288,int3_newq,aime24_25,0,correct stop,4436
+12288,int3_newq,aime24_21,4,other stop,7772
+12288,int3_newq,aime24_20,6,"cap, no detection",12288
+12288,int3_newq,aime24_27,1,other stop,6166
+12288,int3_newq,aime24_25,3,correct stop,7650
+12288,int3_newq,aime24_25,1,correct stop,8077
+12288,int3_newq,aime24_20,7,"cap, no detection",12288
+12288,int3_newq,aime24_27,2,correct stop,6836
+12288,int3_newq,aime24_21,2,detected,11264
+12288,int3_newq,aime24_27,6,correct stop,7435
+12288,int3_newq,aime24_21,7,"cap, no detection",12288
+12288,int3_newq,aime24_29,3,other stop,156
+12288,int3_newq,aime24_25,6,correct stop,9577
+12288,int3_newq,aime24_23,3,detected,2048
+12288,int3_newq,aime24_29,7,other stop,2578
+12288,int3_newq,aime24_25,5,"cap, no detection",12288
+12288,int3_newq,aime25_I_01,1,correct stop,1670
+12288,int3_newq,aime24_27,0,"cap, no detection",12288
+12288,int3_newq,aime24_27,3,"cap, no detection",12288
+12288,int3_newq,aime24_27,4,"cap, no detection",12288
+12288,int3_newq,aime24_27,5,"cap, no detection",12288
+12288,int3_newq,aime25_I_01,3,correct stop,1278
+12288,int3_newq,aime25_I_03,0,correct stop,70
+12288,int3_newq,aime25_I_01,4,correct stop,1234
+12288,int3_newq,aime24_27,7,"cap, no detection",12288
+12288,int3_newq,aime24_28,0,"cap, no detection",12288
+12288,int3_newq,aime24_28,1,"cap, no detection",12288
+12288,int3_newq,aime24_28,2,"cap, no detection",12288
+12288,int3_newq,aime25_I_01,5,correct stop,1574
+12288,int3_newq,aime24_29,6,other stop,5445
+12288,int3_newq,aime25_I_01,7,other stop,1307
+12288,int3_newq,aime24_29,0,other stop,7726
+12288,int3_newq,aime25_I_04,3,correct stop,1033
+12288,int3_newq,aime24_28,3,"cap, no detection",12288
+12288,int3_newq,aime25_I_03,2,correct stop,2355
+12288,int3_newq,aime25_I_02,2,correct stop,2508
+12288,int3_newq,aime25_I_02,6,correct stop,2766
+12288,int3_newq,aime24_28,4,"cap, no detection",12288
+12288,int3_newq,aime25_I_04,6,correct stop,3587
+12288,int3_newq,aime25_I_04,2,correct stop,4664
+12288,int3_newq,aime25_I_06,1,other stop,4687
+12288,int3_newq,aime24_29,5,correct stop,10050
+12288,int3_newq,aime24_28,5,"cap, no detection",12288
+12288,int3_newq,aime25_I_08,1,correct stop,3977
+12288,int3_newq,aime24_28,6,"cap, no detection",12288
+12288,int3_newq,aime24_28,7,"cap, no detection",12288
+12288,int3_newq,aime25_I_04,1,correct stop,5863
+12288,int3_newq,aime25_I_06,6,other stop,4829
+12288,int3_newq,aime25_I_04,0,correct stop,6180
+12288,int3_newq,aime25_I_04,7,correct stop,5878
+12288,int3_newq,aime24_29,2,"cap, no detection",12288
+12288,int3_newq,aime25_I_08,3,correct stop,4874
+12288,int3_newq,aime25_I_06,3,other stop,7608
+12288,int3_newq,aime25_I_06,4,other stop,8523
+12288,int3_newq,aime25_I_08,6,correct stop,4560
+12288,int3_newq,aime25_I_08,0,other stop,10341
+12288,int3_newq,aime25_I_09,6,other stop,6372
+12288,int3_newq,aime25_I_06,0,other stop,11468
+12288,int3_newq,aime25_I_06,2,"cap, no detection",12288
+12288,int3_newq,aime25_I_06,5,"cap, no detection",12288
+12288,int3_newq,aime25_I_08,4,other stop,10118
+12288,int3_newq,aime25_I_09,2,other stop,8264
+12288,int3_newq,aime25_I_08,2,"cap, no detection",12288
+12288,int3_newq,aime25_I_08,7,correct stop,8867
+12288,int3_newq,aime25_I_11,3,correct stop,1559
+12288,int3_newq,aime25_I_08,5,"cap, no detection",12288
+12288,int3_newq,aime25_I_09,7,other stop,11008
+12288,int3_newq,aime25_I_09,0,"cap, no detection",12288
+12288,int3_newq,aime25_I_09,1,detected,7168
+12288,int3_newq,aime25_I_09,3,detected,12032
+12288,int3_newq,aime25_I_09,4,"cap, no detection",12288
+12288,int3_newq,aime25_I_09,5,"cap, no detection",12288
+12288,int3_newq,aime25_I_10,0,"cap, no detection",12288
+12288,int3_newq,aime25_I_10,1,"cap, no detection",12288
+12288,int3_newq,aime25_I_10,2,"cap, no detection",12288
+12288,int3_newq,aime25_I_10,3,"cap, no detection",12288
+12288,int3_newq,aime25_I_10,4,"cap, no detection",12288
+12288,int3_newq,aime25_I_10,5,"cap, no detection",12288
+12288,int3_newq,aime25_I_10,6,"cap, no detection",12288
+12288,int3_newq,aime25_I_10,7,"cap, no detection",12288
+12288,int3_newq,aime25_I_11,0,"cap, no detection",12288
+12288,int3_newq,aime25_I_11,7,correct stop,8045
+12288,int3_newq,aime25_I_11,1,"cap, no detection",12288
+12288,int3_newq,aime25_I_11,5,correct stop,9962
+12288,int3_newq,aime25_I_11,2,"cap, no detection",12288
+12288,int3_newq,aime25_I_11,4,"cap, no detection",12288
+12288,int3_newq,aime25_I_11,6,"cap, no detection",12288
+12288,int3_newq,aime25_I_12,0,other stop,11902
+12288,int3_newq,aime25_I_12,1,"cap, no detection",12288
+12288,int3_newq,aime25_I_12,2,"cap, no detection",12288
+12288,int3_newq,aime25_I_12,3,"cap, no detection",12288
+12288,int3_newq,aime25_I_12,4,"cap, no detection",12288
+12288,int3_newq,aime25_I_12,5,"cap, no detection",12288
+12288,int3_newq,aime25_I_12,6,"cap, no detection",12288
+12288,int3_newq,aime25_I_12,7,"cap, no detection",12288
+12288,int3_newq,aime25_I_13,0,"cap, no detection",12288
+12288,int3_newq,aime25_II_02,2,correct stop,3214
+12288,int3_newq,aime25_I_13,1,"cap, no detection",12288
+12288,int3_newq,aime25_I_14,1,other stop,7645
+12288,int3_newq,aime25_II_02,4,correct stop,4430
+12288,int3_newq,aime25_I_13,2,"cap, no detection",12288
+12288,int3_newq,aime25_I_14,2,other stop,8792
+12288,int3_newq,aime25_II_02,1,other stop,5894
+12288,int3_newq,aime25_I_13,3,"cap, no detection",12288
+12288,int3_newq,aime25_II_03,6,correct stop,3764
+12288,int3_newq,aime25_I_14,0,other stop,11557
+12288,int3_newq,aime25_I_13,4,"cap, no detection",12288
+12288,int3_newq,aime25_II_02,0,other stop,7485
+12288,int3_newq,aime25_I_13,5,detected,11776
+12288,int3_newq,aime25_I_13,6,"cap, no detection",12288
+12288,int3_newq,aime25_I_13,7,"cap, no detection",12288
+12288,int3_newq,aime25_I_14,3,other stop,9300
+12288,int3_newq,aime25_II_06,2,other stop,336
+12288,int3_newq,aime25_II_05,3,correct stop,1144
+12288,int3_newq,aime25_II_05,4,correct stop,1579
+12288,int3_newq,aime25_II_05,6,correct stop,1503
+12288,int3_newq,aime25_II_05,0,correct stop,1913
+12288,int3_newq,aime25_II_06,6,correct stop,1494
+12288,int3_newq,aime25_II_02,3,other stop,10655
+12288,int3_newq,aime25_I_14,4,"cap, no detection",12288
+12288,int3_newq,aime25_I_14,5,"cap, no detection",12288
+12288,int3_newq,aime25_I_14,6,"cap, no detection",12288
+12288,int3_newq,aime25_I_14,7,"cap, no detection",12288
+12288,int3_newq,aime25_II_02,5,"cap, no detection",12288
+12288,int3_newq,aime25_II_08,0,correct stop,61
+12288,int3_newq,aime25_II_08,3,other stop,95
+12288,int3_newq,aime25_II_02,6,other stop,11794
+12288,int3_newq,aime25_II_05,7,correct stop,5137
+12288,int3_newq,aime25_II_08,2,correct stop,940
+12288,int3_newq,aime25_II_08,7,correct stop,1181
+12288,int3_newq,aime25_II_02,7,"cap, no detection",12288
+12288,int3_newq,aime25_II_04,5,correct stop,7278
+12288,int3_newq,aime25_II_07,7,correct stop,2851
+12288,int3_newq,aime25_II_09,1,correct stop,2401
+12288,int3_newq,aime25_II_04,6,correct stop,7760
+12288,int3_newq,aime25_II_04,1,correct stop,9920
+12288,int3_newq,aime25_II_04,2,correct stop,9316
+12288,int3_newq,aime25_II_09,2,correct stop,2644
+12288,int3_newq,aime25_II_07,0,correct stop,6822
+12288,int3_newq,aime25_II_09,6,correct stop,1902
+12288,int3_newq,aime25_II_04,7,other stop,9168
+12288,int3_newq,aime25_II_07,4,other stop,4644
+12288,int3_newq,aime25_II_04,0,"cap, no detection",12288
+12288,int3_newq,aime25_II_05,1,correct stop,9722
+12288,int3_newq,aime25_II_07,5,other stop,5233
+12288,int3_newq,aime25_II_07,1,correct stop,7666
+12288,int3_newq,aime25_II_04,4,correct stop,11503
+12288,int3_newq,aime25_II_07,2,correct stop,6855
+12288,int3_newq,aime25_II_04,3,"cap, no detection",12288
+12288,int3_newq,aime25_II_10,7,correct stop,2532
+12288,int3_newq,aime25_II_08,5,correct stop,6818
+12288,int3_newq,aime25_II_07,6,correct stop,7038
+12288,int3_newq,aime25_II_05,2,correct stop,11910
+12288,int3_newq,aime25_II_10,4,correct stop,4388
+12288,int3_newq,aime25_II_10,3,correct stop,5003
+12288,int3_newq,aime25_II_09,7,correct stop,5682
+12288,int3_newq,aime25_II_13,2,correct stop,2289
+12288,int3_newq,aime25_II_11,6,correct stop,4508
+12288,int3_newq,aime25_II_07,3,correct stop,9546
+12288,int3_newq,aime25_II_10,5,correct stop,6640
+12288,int3_newq,aime25_II_13,4,correct stop,2983
+12288,int3_newq,aime25_II_09,3,"cap, no detection",12288
+12288,int3_newq,aime25_II_13,0,correct stop,7545
+12288,int3_newq,aime25_II_10,0,"cap, no detection",12288
+12288,int3_newq,aime25_II_10,2,"cap, no detection",12288
+12288,int3_newq,aime25_II_10,6,correct stop,11802
+12288,int3_newq,aime25_II_13,3,other stop,9779
+12288,int3_newq,aime25_II_12,0,"cap, no detection",12288
+12288,int3_newq,aime25_II_12,1,"cap, no detection",12288
+12288,int3_newq,aime25_II_12,2,"cap, no detection",12288
+12288,int3_newq,aime25_II_13,1,correct stop,10489
+12288,int3_newq,aime25_II_12,3,"cap, no detection",12288
+12288,int3_newq,gpqa_015,1,other stop,484
+12288,int3_newq,gpqa_025,0,other stop,181
+12288,int3_newq,gpqa_027,0,other stop,195
+12288,int3_newq,gpqa_005,0,correct stop,788
+12288,int3_newq,aime25_II_12,4,"cap, no detection",12288
+12288,int3_newq,gpqa_023,0,correct stop,1288
+12288,int3_newq,aime25_II_12,5,"cap, no detection",12288
+12288,int3_newq,aime25_II_12,6,"cap, no detection",12288
+12288,int3_newq,gpqa_031,0,correct stop,1007
+12288,int3_newq,gpqa_048,0,other stop,92
+12288,int3_newq,aime25_II_12,7,"cap, no detection",12288
+12288,int3_newq,gpqa_037,0,other stop,392
+12288,int3_newq,gpqa_025,1,correct stop,1611
+12288,int3_newq,gpqa_037,1,correct stop,864
+12288,int3_newq,gpqa_056,0,correct stop,408
+12288,int3_newq,aime25_II_13,5,"cap, no detection",12288
+12288,int3_newq,gpqa_055,0,correct stop,672
+12288,int3_newq,aime25_II_13,6,"cap, no detection",12288
+12288,int3_newq,gpqa_061,1,correct stop,213
+12288,int3_newq,gpqa_047,0,correct stop,1104
+12288,int3_newq,gpqa_045,0,other stop,1218
+12288,int3_newq,gpqa_033,1,other stop,1941
+12288,int3_newq,gpqa_023,1,other stop,2802
+12288,int3_newq,gpqa_067,0,correct stop,279
+12288,int3_newq,gpqa_054,0,correct stop,1263
+12288,int3_newq,aime25_II_13,7,"cap, no detection",12288
+12288,int3_newq,gpqa_086,1,correct stop,219
+12288,int3_newq,gpqa_031,1,correct stop,2564
+12288,int3_newq,gpqa_033,0,other stop,2572
+12288,int3_newq,gpqa_059,0,correct stop,1265
+12288,int3_newq,gpqa_055,1,correct stop,2170
+12288,int3_newq,gpqa_078,0,correct stop,1310
+12288,int3_newq,aime25_II_14,0,"cap, no detection",12288
+12288,int3_newq,gpqa_089,1,correct stop,1508
+12288,int3_newq,gpqa_094,0,correct stop,340
+12288,int3_newq,gpqa_095,0,correct stop,145
+12288,int3_newq,gpqa_078,1,correct stop,1894
+12288,int3_newq,gpqa_109,1,correct stop,60
+12288,int3_newq,gpqa_061,0,correct stop,2618
+12288,int3_newq,gpqa_099,0,other stop,479
+12288,int3_newq,gpqa_015,0,other stop,5240
+12288,int3_newq,gpqa_090,0,other stop,2075
+12288,int3_newq,gpqa_074,1,correct stop,3017
+12288,int3_newq,gpqa_090,1,other stop,2405
+12288,int3_newq,gpqa_056,1,correct stop,3670
+12288,int3_newq,aime25_II_14,1,"cap, no detection",12288
+12288,int3_newq,gpqa_063,1,correct stop,3932
+12288,int3_newq,gpqa_098,0,other stop,1952
+12288,int3_newq,gpqa_063,0,correct stop,4098
+12288,int3_newq,gpqa_115,0,other stop,1856
+12288,int3_newq,gpqa_131,1,correct stop,82
+12288,int3_newq,gpqa_121,1,correct stop,1311
+12288,int3_newq,gpqa_139,1,other stop,185
+12288,int3_newq,gpqa_144,0,correct stop,46
+12288,int3_newq,gpqa_128,0,other stop,759
+12288,int3_newq,gpqa_147,0,other stop,116
+12288,int3_newq,gpqa_149,0,other stop,501
+12288,int3_newq,aime25_II_14,2,"cap, no detection",12288
+12288,int3_newq,gpqa_115,1,other stop,2917
+12288,int3_newq,gpqa_130,0,other stop,1688
+12288,int3_newq,gpqa_149,1,other stop,962
+12288,int3_newq,gpqa_110,1,other stop,4040
+12288,int3_newq,gpqa_142,1,other stop,1813
+12288,int3_newq,gpqa_079,1,other stop,6256
+12288,int3_newq,aime25_II_14,3,other stop,12274
+12288,int3_newq,gpqa_158,1,other stop,717
+12288,int3_newq,gpqa_155,0,other stop,942
+12288,int3_newq,gpqa_084,1,correct stop,7224
+12288,int3_newq,gpqa_153,0,correct stop,2239
+12288,int3_newq,aime25_II_14,4,"cap, no detection",12288
+12288,int3_newq,gpqa_153,1,correct stop,2282
+12288,int3_newq,gpqa_162,0,other stop,1614
+12288,int3_newq,gpqa_121,0,correct stop,5125
+12288,int3_newq,gpqa_166,0,other stop,1145
+12288,int3_newq,gpqa_179,1,other stop,488
+12288,int3_newq,gpqa_178,0,correct stop,1054
+12288,int3_newq,gpqa_170,0,correct stop,1402
+12288,int3_newq,aime25_II_14,5,"cap, no detection",12288
+12288,int3_newq,gpqa_127,0,detected,5120
+12288,int3_newq,gpqa_091,0,other stop,8582
+12288,int3_newq,aime25_II_14,6,"cap, no detection",12288
+12288,int3_newq,aime25_II_14,7,"cap, no detection",12288
+12288,int3_newq,gpqa_079,0,other stop,9536
+12288,int3_newq,gpqa_189,1,correct stop,584
+12288,int3_newq,gpqa_173,1,other stop,2122
+12288,int3_newq,gpqa_166,1,correct stop,2629
+12288,int3_newq,gpqa_131,0,other stop,6193
+12288,int3_newq,gpqa_180,1,other stop,1744
+12288,int3_newq,gpqa_190,1,other stop,2293
+12288,int3_newq,gpqa_196,1,other stop,2026
+12288,int3_newq,gpqa_177,0,correct stop,4007
+12288,int3_newq,gpqa_186,0,other stop,3173
+12288,int3_newq,gpqa_152,1,other stop,6955
+12288,int3_newq,gpqa_195,1,correct stop,3205
+12288,int3_newq,gpqa_163,1,other stop,6048
+12288,int3_newq,gpqa_127,1,detected,3584
+12288,int3_newq,gpqa_091,1,"cap, no detection",12288
+12288,int3_newq,gpqa_095,1,detected,12032
+12288,int3_newq,gpqa_186,1,other stop,5329
+12288,int3_newq,gpqa_116,1,detected,4352
+12288,int3_newq,gpqa_187,0,other stop,6825
+12288,int3_newq,gpqa_173,0,other stop,8282
+12288,int3_newq,gpqa_194,0,other stop,7601
+12288,int3_newq,gpqa_163,0,"cap, no detection",12288
+12288,int3_newq,gpqa_197,1,other stop,9263
+12288,int3_newq,gpqa_187,1,correct stop,10444
+12288,int3_newq,gpqa_179,0,"cap, no detection",12288
+12288,int3_newq,gpqa_194,1,detected,5376
+12288,int3_histt,aime24_00,0,correct stop,170
+12288,int3_histt,aime24_04,7,correct stop,467
+12288,int3_histt,aime24_04,6,correct stop,651
+12288,int3_histt,aime24_01,2,correct stop,744
+12288,int3_histt,aime24_05,7,correct stop,1195
+12288,int3_histt,aime24_01,5,correct stop,1302
+12288,int3_histt,aime24_01,7,correct stop,1404
+12288,int3_histt,aime24_01,6,correct stop,1857
+12288,int3_histt,aime24_06,2,correct stop,1774
+12288,int3_histt,aime24_06,4,correct stop,1307
+12288,int3_histt,aime24_01,1,correct stop,3141
+12288,int3_histt,aime24_06,7,correct stop,2121
+12288,int3_histt,aime24_01,0,correct stop,3523
+12288,int3_histt,aime24_08,0,correct stop,490
+12288,int3_histt,aime24_06,3,correct stop,3474
+12288,int3_histt,aime24_08,1,correct stop,906
+12288,int3_histt,aime24_02,6,other stop,4539
+12288,int3_histt,aime24_01,3,correct stop,5410
+12288,int3_histt,aime24_07,7,correct stop,3908
+12288,int3_histt,aime24_10,0,correct stop,3100
+12288,int3_histt,aime24_03,5,other stop,6996
+12288,int3_histt,aime24_03,0,other stop,8221
+12288,int3_histt,aime24_03,7,other stop,8762
+12288,int3_histt,aime24_05,2,correct stop,8847
+12288,int3_histt,aime24_03,3,other stop,9078
+12288,int3_histt,aime24_10,7,correct stop,840
+12288,int3_histt,aime24_03,2,other stop,10032
+12288,int3_histt,aime24_03,1,other stop,10595
+12288,int3_histt,aime24_03,6,other stop,10882
+12288,int3_histt,aime24_10,2,correct stop,6342
+12288,int3_histt,aime24_03,4,other stop,11997
+12288,int3_histt,aime24_02,0,"cap, no detection",12288
+12288,int3_histt,aime24_02,1,"cap, no detection",12288
+12288,int3_histt,aime24_02,2,"cap, no detection",12288
+12288,int3_histt,aime24_02,3,"cap, no detection",12288
+12288,int3_histt,aime24_02,4,"cap, no detection",12288
+12288,int3_histt,aime24_02,5,detected,9984
+12288,int3_histt,aime24_02,7,detected,11008
+12288,int3_histt,aime24_05,1,"cap, no detection",12288
+12288,int3_histt,aime24_05,4,"cap, no detection",12288
+12288,int3_histt,aime24_14,1,correct stop,112
+12288,int3_histt,aime24_10,3,correct stop,5188
+12288,int3_histt,aime24_18,3,correct stop,432
+12288,int3_histt,aime24_18,1,correct stop,1034
+12288,int3_histt,aime24_17,2,correct stop,1403
+12288,int3_histt,aime24_14,2,correct stop,1553
+12288,int3_histt,aime24_18,2,correct stop,1641
+12288,int3_histt,aime24_16,4,correct stop,2910
+12288,int3_histt,aime24_18,4,correct stop,2003
+12288,int3_histt,aime24_18,7,correct stop,601
+12288,int3_histt,aime24_17,3,correct stop,3500
+12288,int3_histt,aime24_17,1,correct stop,4151
+12288,int3_histt,aime24_17,0,correct stop,4221
+12288,int3_histt,aime24_17,6,correct stop,4289
+12288,int3_histt,aime24_10,1,"cap, no detection",12288
+12288,int3_histt,aime24_13,2,other stop,6159
+12288,int3_histt,aime24_10,5,correct stop,7900
+12288,int3_histt,aime24_13,1,other stop,7216
+12288,int3_histt,aime24_13,3,other stop,6445
+12288,int3_histt,aime24_21,1,other stop,450
+12288,int3_histt,aime24_14,0,correct stop,5720
+12288,int3_histt,aime24_17,5,correct stop,7954
+12288,int3_histt,aime24_13,5,other stop,8934
+12288,int3_histt,aime24_14,4,correct stop,8755
+12288,int3_histt,aime24_10,4,"cap, no detection",12288
+12288,int3_histt,aime24_13,0,detected,2048
+12288,int3_histt,aime24_20,4,correct stop,5351
+12288,int3_histt,aime24_21,5,other stop,1224
+12288,int3_histt,aime24_20,5,correct stop,5648
+12288,int3_histt,aime24_22,6,correct stop,113
+12288,int3_histt,aime24_15,2,other stop,10677
+12288,int3_histt,aime24_22,3,correct stop,1307
+12288,int3_histt,aime24_17,7,correct stop,11310
+12288,int3_histt,aime24_22,4,correct stop,1683
+12288,int3_histt,aime24_23,2,correct stop,845
+12288,int3_histt,aime24_13,6,"cap, no detection",12288
+12288,int3_histt,aime24_13,7,detected,2048
+12288,int3_histt,aime24_15,1,detected,2048
+12288,int3_histt,aime24_17,4,"cap, no detection",12288
+12288,int3_histt,aime24_23,7,correct stop,1524
+12288,int3_histt,aime24_22,5,correct stop,3424
+12288,int3_histt,aime24_21,7,other stop,4894
+12288,int3_histt,aime24_18,6,"cap, no detection",12288
+12288,int3_histt,aime24_25,7,correct stop,1607
+12288,int3_histt,aime24_20,0,correct stop,10926
+12288,int3_histt,aime24_20,1,correct stop,10455
+12288,int3_histt,aime24_23,0,correct stop,4159
+12288,int3_histt,aime24_25,2,other stop,4358
+12288,int3_histt,aime24_25,0,correct stop,4904
+12288,int3_histt,aime24_20,2,"cap, no detection",12288
+12288,int3_histt,aime24_20,3,correct stop,12262
+12288,int3_histt,aime24_20,6,"cap, no detection",12288
+12288,int3_histt,aime24_20,7,"cap, no detection",12288
+12288,int3_histt,aime24_21,0,"cap, no detection",12288
+12288,int3_histt,aime24_25,4,correct stop,5800
+12288,int3_histt,aime24_21,2,"cap, no detection",12288
+12288,int3_histt,aime24_28,5,correct stop,3734
+12288,int3_histt,aime24_21,4,detected,2048
+12288,int3_histt,aime24_27,1,correct stop,7686
+12288,int3_histt,aime24_25,3,correct stop,10265
+12288,int3_histt,aime24_25,1,other stop,11246
+12288,int3_histt,aime24_23,3,detected,2048
+12288,int3_histt,aime24_27,6,correct stop,8202
+12288,int3_histt,aime24_29,3,other stop,247
+12288,int3_histt,aime24_27,2,correct stop,10476
+12288,int3_histt,aime24_25,5,"cap, no detection",12288
+12288,int3_histt,aime24_25,6,"cap, no detection",12288
+12288,int3_histt,aime25_I_01,3,correct stop,1125
+12288,int3_histt,aime25_I_01,4,correct stop,1299
+12288,int3_histt,aime25_I_01,1,correct stop,1460
+12288,int3_histt,aime24_27,0,"cap, no detection",12288
+12288,int3_histt,aime24_27,3,"cap, no detection",12288
+12288,int3_histt,aime24_27,4,"cap, no detection",12288
+12288,int3_histt,aime25_I_03,0,correct stop,99
+12288,int3_histt,aime24_27,5,"cap, no detection",12288
+12288,int3_histt,aime25_I_01,7,correct stop,1112
+12288,int3_histt,aime24_29,7,other stop,3047
+12288,int3_histt,aime25_I_04,0,correct stop,1793
+12288,int3_histt,aime25_I_04,3,correct stop,1473
+12288,int3_histt,aime24_27,7,"cap, no detection",12288
+12288,int3_histt,aime24_29,0,other stop,6446
+12288,int3_histt,aime25_I_01,5,correct stop,3416
+12288,int3_histt,aime24_28,0,"cap, no detection",12288
+12288,int3_histt,aime24_28,1,"cap, no detection",12288
+12288,int3_histt,aime24_28,2,"cap, no detection",12288
+12288,int3_histt,aime24_28,3,"cap, no detection",12288
+12288,int3_histt,aime24_28,4,"cap, no detection",12288
+12288,int3_histt,aime25_I_02,6,correct stop,3303
+12288,int3_histt,aime25_I_02,2,correct stop,3553
+12288,int3_histt,aime25_I_03,2,correct stop,3590
+12288,int3_histt,aime24_28,6,"cap, no detection",12288
+12288,int3_histt,aime25_I_06,1,other stop,2693
+12288,int3_histt,aime25_I_04,2,correct stop,4883
+12288,int3_histt,aime25_I_04,6,correct stop,4281
+12288,int3_histt,aime24_28,7,other stop,11518
+12288,int3_histt,aime25_I_08,6,correct stop,3014
+12288,int3_histt,aime25_I_04,1,correct stop,6421
+12288,int3_histt,aime25_I_08,3,correct stop,4750
+12288,int3_histt,aime24_29,2,"cap, no detection",12288
+12288,int3_histt,aime24_29,5,"cap, no detection",12288
+12288,int3_histt,aime24_29,6,"cap, no detection",12288
+12288,int3_histt,aime25_I_06,0,other stop,7757
+12288,int3_histt,aime25_I_09,4,other stop,3669
+12288,int3_histt,aime25_I_09,0,other stop,6827
+12288,int3_histt,aime25_I_08,1,correct stop,9019
+12288,int3_histt,aime25_I_06,6,other stop,9085
+12288,int3_histt,aime25_I_09,1,other stop,7748
+12288,int3_histt,aime25_I_06,2,correct stop,11182
+12288,int3_histt,aime25_I_04,7,"cap, no detection",12288
+12288,int3_histt,aime25_I_06,3,"cap, no detection",12288
+12288,int3_histt,aime25_I_06,4,detected,2816
+12288,int3_histt,aime25_I_09,2,other stop,9598
+12288,int3_histt,aime25_I_06,5,"cap, no detection",12288
+12288,int3_histt,aime25_I_08,0,"cap, no detection",12288
+12288,int3_histt,aime25_I_08,2,"cap, no detection",12288
+12288,int3_histt,aime25_I_08,4,"cap, no detection",12288
+12288,int3_histt,aime25_I_08,5,"cap, no detection",12288
+12288,int3_histt,aime25_I_08,7,"cap, no detection",12288
+12288,int3_histt,aime25_I_09,6,other stop,6755
+12288,int3_histt,aime25_I_11,3,correct stop,2621
+12288,int3_histt,aime25_I_09,3,detected,4096
+12288,int3_histt,aime25_I_09,7,other stop,9588
+12288,int3_histt,aime25_I_09,5,other stop,11699
+12288,int3_histt,aime25_I_11,7,correct stop,6565
+12288,int3_histt,aime25_I_11,1,correct stop,7302
+12288,int3_histt,aime25_I_10,4,other stop,8965
+12288,int3_histt,aime25_I_10,0,"cap, no detection",12288
+12288,int3_histt,aime25_I_10,1,"cap, no detection",12288
+12288,int3_histt,aime25_I_10,2,"cap, no detection",12288
+12288,int3_histt,aime25_I_10,3,"cap, no detection",12288
+12288,int3_histt,aime25_I_11,2,correct stop,9584
+12288,int3_histt,aime25_I_10,5,"cap, no detection",12288
+12288,int3_histt,aime25_I_10,6,"cap, no detection",12288
+12288,int3_histt,aime25_I_10,7,"cap, no detection",12288
+12288,int3_histt,aime25_I_11,0,"cap, no detection",12288
+12288,int3_histt,aime25_I_11,4,"cap, no detection",12288
+12288,int3_histt,aime25_I_11,5,"cap, no detection",12288
+12288,int3_histt,aime25_I_11,6,"cap, no detection",12288
+12288,int3_histt,aime25_I_12,0,"cap, no detection",12288
+12288,int3_histt,aime25_I_12,1,"cap, no detection",12288
+12288,int3_histt,aime25_I_12,2,"cap, no detection",12288
+12288,int3_histt,aime25_I_12,3,detected,2816
+12288,int3_histt,aime25_I_12,7,other stop,7134
+12288,int3_histt,aime25_I_12,4,"cap, no detection",12288
+12288,int3_histt,aime25_II_02,0,correct stop,5761
+12288,int3_histt,aime25_I_12,5,"cap, no detection",12288
+12288,int3_histt,aime25_I_12,6,"cap, no detection",12288
+12288,int3_histt,aime25_II_02,1,other stop,5965
+12288,int3_histt,aime25_I_13,0,"cap, no detection",12288
+12288,int3_histt,aime25_I_13,1,"cap, no detection",12288
+12288,int3_histt,aime25_I_13,2,"cap, no detection",12288
+12288,int3_histt,aime25_I_13,3,"cap, no detection",12288
+12288,int3_histt,aime25_I_14,1,other stop,10709
+12288,int3_histt,aime25_I_13,4,"cap, no detection",12288
+12288,int3_histt,aime25_I_13,5,"cap, no detection",12288
+12288,int3_histt,aime25_I_14,5,other stop,11796
+12288,int3_histt,aime25_I_13,6,"cap, no detection",12288
+12288,int3_histt,aime25_I_13,7,"cap, no detection",12288
+12288,int3_histt,aime25_I_14,0,"cap, no detection",12288
+12288,int3_histt,aime25_I_14,2,"cap, no detection",12288
+12288,int3_histt,aime25_I_14,3,"cap, no detection",12288
+12288,int3_histt,aime25_I_14,4,"cap, no detection",12288
+12288,int3_histt,aime25_I_14,6,"cap, no detection",12288
+12288,int3_histt,aime25_I_14,7,"cap, no detection",12288
+12288,int3_histt,aime25_II_06,2,other stop,324
+12288,int3_histt,aime25_II_05,4,correct stop,1025
+12288,int3_histt,aime25_II_05,3,correct stop,1505
+12288,int3_histt,aime25_II_06,6,correct stop,1751
+12288,int3_histt,aime25_II_05,6,correct stop,2127
+12288,int3_histt,aime25_II_05,0,correct stop,2379
+12288,int3_histt,aime25_II_02,2,other stop,10546
+12288,int3_histt,aime25_II_03,6,correct stop,4822
+12288,int3_histt,aime25_II_04,5,other stop,3319
+12288,int3_histt,aime25_II_07,3,correct stop,1249
+12288,int3_histt,aime25_II_08,0,correct stop,117
+12288,int3_histt,aime25_II_05,7,correct stop,4175
+12288,int3_histt,aime25_II_02,7,correct stop,8532
+12288,int3_histt,aime25_II_02,3,"cap, no detection",12288
+12288,int3_histt,aime25_II_08,3,other stop,132
+12288,int3_histt,aime25_II_02,5,other stop,9022
+12288,int3_histt,aime25_II_07,2,other stop,5368
+12288,int3_histt,aime25_II_04,1,other stop,7412
+12288,int3_histt,aime25_II_08,2,correct stop,1436
+12288,int3_histt,aime25_II_04,4,correct stop,7123
+12288,int3_histt,aime25_II_07,7,correct stop,3750
+12288,int3_histt,aime25_II_08,7,correct stop,1195
+12288,int3_histt,aime25_II_09,1,other stop,1305
+12288,int3_histt,aime25_II_05,1,correct stop,7253
+12288,int3_histt,aime25_II_02,4,correct stop,11825
+12288,int3_histt,aime25_II_07,0,correct stop,7333
+12288,int3_histt,aime25_II_07,5,other stop,5052
+12288,int3_histt,aime25_II_09,2,correct stop,1871
+12288,int3_histt,aime25_II_04,2,correct stop,8839
+12288,int3_histt,aime25_II_07,6,correct stop,6060
+12288,int3_histt,aime25_II_02,6,"cap, no detection",12288
+12288,int3_histt,aime25_II_09,6,correct stop,2615
+12288,int3_histt,aime25_II_05,2,correct stop,9300
+12288,int3_histt,aime25_II_07,1,correct stop,9290
+12288,int3_histt,aime25_II_04,0,"cap, no detection",12288
+12288,int3_histt,aime25_II_10,4,correct stop,3976
+12288,int3_histt,aime25_II_04,7,other stop,11886
+12288,int3_histt,aime25_II_10,7,correct stop,4404
+12288,int3_histt,aime25_II_04,3,"cap, no detection",12288
+12288,int3_histt,aime25_II_07,4,correct stop,9765
+12288,int3_histt,aime25_II_11,6,correct stop,4607
+12288,int3_histt,aime25_II_04,6,"cap, no detection",12288
+12288,int3_histt,aime25_II_08,5,correct stop,7125
+12288,int3_histt,aime25_II_10,3,correct stop,5698
+12288,int3_histt,aime25_II_10,5,correct stop,6689
+12288,int3_histt,aime25_II_13,2,correct stop,2760
+12288,int3_histt,aime25_II_13,4,correct stop,5633
+12288,int3_histt,aime25_II_09,3,"cap, no detection",12288
+12288,int3_histt,aime25_II_09,7,"cap, no detection",12288
+12288,int3_histt,aime25_II_10,0,"cap, no detection",12288
+12288,int3_histt,aime25_II_10,2,"cap, no detection",12288
+12288,int3_histt,aime25_II_10,6,"cap, no detection",12288
+12288,int3_histt,aime25_II_12,0,"cap, no detection",12288
+12288,int3_histt,aime25_II_13,0,correct stop,8698
+12288,int3_histt,aime25_II_12,1,"cap, no detection",12288
+12288,int3_histt,aime25_II_12,2,"cap, no detection",12288
+12288,int3_histt,aime25_II_13,1,correct stop,9338
+12288,int3_histt,gpqa_005,0,correct stop,746
+12288,int3_histt,aime25_II_12,3,"cap, no detection",12288
+12288,int3_histt,aime25_II_12,4,"cap, no detection",12288
+12288,int3_histt,gpqa_015,1,other stop,499
+12288,int3_histt,aime25_II_12,5,"cap, no detection",12288
+12288,int3_histt,gpqa_027,0,other stop,184
+12288,int3_histt,aime25_II_12,6,"cap, no detection",12288
+12288,int3_histt,gpqa_037,0,other stop,251
+12288,int3_histt,gpqa_023,0,correct stop,1655
+12288,int3_histt,gpqa_025,1,correct stop,1744
+12288,int3_histt,aime25_II_12,7,"cap, no detection",12288
+12288,int3_histt,gpqa_048,0,other stop,104
+12288,int3_histt,aime25_II_13,5,correct stop,11514
+12288,int3_histt,gpqa_023,1,other stop,2731
+12288,int3_histt,gpqa_045,0,other stop,1097
+12288,int3_histt,aime25_II_13,3,"cap, no detection",12288
+12288,int3_histt,gpqa_031,1,correct stop,2537
+12288,int3_histt,gpqa_055,0,correct stop,707
+12288,int3_histt,gpqa_061,1,correct stop,54
+12288,int3_histt,gpqa_037,1,correct stop,2372
+12288,int3_histt,gpqa_056,0,correct stop,411
+12288,int3_histt,gpqa_031,0,correct stop,3009
+12288,int3_histt,gpqa_033,0,other stop,3063
+12288,int3_histt,gpqa_047,0,correct stop,1496
+12288,int3_histt,gpqa_067,0,correct stop,309
+12288,int3_histt,aime25_II_13,6,"cap, no detection",12288
+12288,int3_histt,gpqa_059,0,correct stop,981
+12288,int3_histt,gpqa_074,1,correct stop,1140
+12288,int3_histt,gpqa_061,0,correct stop,1856
+12288,int3_histt,gpqa_054,0,correct stop,2924
+12288,int3_histt,aime25_II_14,0,other stop,10127
+12288,int3_histt,gpqa_033,1,other stop,4748
+12288,int3_histt,gpqa_056,1,correct stop,2280
+12288,int3_histt,aime25_II_13,7,"cap, no detection",12288
+12288,int3_histt,gpqa_086,1,correct stop,1382
+12288,int3_histt,gpqa_089,1,correct stop,1296
+12288,int3_histt,gpqa_090,0,other stop,1670
+12288,int3_histt,gpqa_095,0,correct stop,134
+12288,int3_histt,gpqa_094,0,correct stop,631
+12288,int3_histt,gpqa_090,1,other stop,2118
+12288,int3_histt,gpqa_084,1,correct stop,2992
+12288,int3_histt,aime25_II_14,1,"cap, no detection",12288
+12288,int3_histt,gpqa_095,1,correct stop,2326
+12288,int3_histt,gpqa_079,1,other stop,5832
+12288,int3_histt,gpqa_109,1,correct stop,21
+12288,int3_histt,aime25_II_14,2,"cap, no detection",12288
+12288,int3_histt,aime25_II_14,3,"cap, no detection",12288
+12288,int3_histt,aime25_II_14,4,"cap, no detection",12288
+12288,int3_histt,gpqa_098,0,other stop,2675
+12288,int3_histt,aime25_II_14,5,detected,2048
+12288,int3_histt,aime25_II_14,6,"cap, no detection",12288
+12288,int3_histt,aime25_II_14,7,"cap, no detection",12288
+12288,int3_histt,gpqa_015,0,detected,2048
+12288,int3_histt,gpqa_128,0,other stop,723
+12288,int3_histt,gpqa_131,1,correct stop,105
+12288,int3_histt,gpqa_139,1,other stop,218
+12288,int3_histt,gpqa_144,0,correct stop,29
+12288,int3_histt,gpqa_115,0,other stop,1693
+12288,int3_histt,gpqa_121,1,correct stop,1586
+12288,int3_histt,gpqa_147,0,other stop,112
+12288,int3_histt,gpqa_025,0,detected,2816
+12288,int3_histt,gpqa_149,0,other stop,461
+12288,int3_histt,gpqa_115,1,other stop,2911
+12288,int3_histt,gpqa_149,1,other stop,1304
+12288,int3_histt,gpqa_091,1,other stop,7691
+12288,int3_histt,gpqa_153,1,correct stop,1207
+12288,int3_histt,gpqa_142,1,other stop,2220
+12288,int3_histt,gpqa_155,0,other stop,726
+12288,int3_histt,gpqa_158,1,other stop,612
+12288,int3_histt,gpqa_116,1,other stop,3849
+12288,int3_histt,gpqa_162,0,other stop,1026
+12288,int3_histt,gpqa_055,1,detected,2816
+12288,int3_histt,gpqa_063,0,detected,2816
+12288,int3_histt,gpqa_063,1,detected,3072
+12288,int3_histt,gpqa_078,0,detected,2048
+12288,int3_histt,gpqa_170,0,correct stop,1002
+12288,int3_histt,gpqa_078,1,detected,2048
+12288,int3_histt,gpqa_121,0,correct stop,5445
+12288,int3_histt,gpqa_079,0,detected,6656
+12288,int3_histt,gpqa_179,1,other stop,426
+12288,int3_histt,gpqa_166,0,other stop,2056
+12288,int3_histt,gpqa_178,0,correct stop,1065
+12288,int3_histt,gpqa_153,0,correct stop,4339
+12288,int3_histt,gpqa_180,1,other stop,1217
+12288,int3_histt,gpqa_091,0,detected,2048
+12288,int3_histt,gpqa_152,1,other stop,5366
+12288,int3_histt,gpqa_186,0,other stop,1650
+12288,int3_histt,gpqa_196,1,other stop,1035
+12288,int3_histt,gpqa_190,1,correct stop,3181
+12288,int3_histt,gpqa_186,1,other stop,3613
+12288,int3_histt,gpqa_099,0,detected,2048
+12288,int3_histt,gpqa_110,1,detected,2048
+12288,int3_histt,gpqa_163,1,correct stop,8161
+12288,int3_histt,gpqa_173,1,other stop,7429
+12288,int3_histt,gpqa_127,0,detected,4096
+12288,int3_histt,gpqa_195,1,correct stop,5578
+12288,int3_histt,gpqa_127,1,detected,3840
+12288,int3_histt,gpqa_173,0,other stop,8349
+12288,int3_histt,gpqa_177,0,other stop,8025
+12288,int3_histt,gpqa_130,0,detected,2048
+12288,int3_histt,gpqa_131,0,detected,3328
+12288,int3_histt,gpqa_187,0,other stop,8036
+12288,int3_histt,gpqa_163,0,correct stop,10343
+12288,int3_histt,gpqa_187,1,correct stop,9942
+12288,int3_histt,gpqa_166,1,detected,2816
+12288,int3_histt,gpqa_179,0,"cap, no detection",12288
+12288,int3_histt,gpqa_194,0,other stop,11845
+12288,int3_histt,gpqa_189,1,detected,2816
+12288,int3_histt,gpqa_194,1,detected,2304
+12288,int3_histt,gpqa_197,1,other stop,11257
+12288,int3_allt,aime24_00,0,correct stop,167
+12288,int3_allt,aime24_04,6,correct stop,333
+12288,int3_allt,aime24_04,7,correct stop,658
+12288,int3_allt,aime24_01,2,correct stop,1033
+12288,int3_allt,aime24_05,7,other stop,1165
+12288,int3_allt,aime24_01,5,correct stop,1448
+12288,int3_allt,aime24_06,2,correct stop,1501
+12288,int3_allt,aime24_01,7,correct stop,1702
+12288,int3_allt,aime24_01,6,correct stop,1875
+12288,int3_allt,aime24_06,4,correct stop,1459
+12288,int3_allt,aime24_06,3,correct stop,1985
+12288,int3_allt,aime24_08,0,correct stop,411
+12288,int3_allt,aime24_01,1,correct stop,3342
+12288,int3_allt,aime24_05,4,other stop,3369
+12288,int3_allt,aime24_07,7,correct stop,1524
+12288,int3_allt,aime24_02,6,other stop,3869
+12288,int3_allt,aime24_06,7,correct stop,2291
+12288,int3_allt,aime24_08,1,correct stop,997
+12288,int3_allt,aime24_01,3,correct stop,4881
+12288,int3_allt,aime24_03,4,other stop,5251
+12288,int3_allt,aime24_03,7,other stop,6066
+12288,int3_allt,aime24_03,6,other stop,6426
+12288,int3_allt,aime24_03,1,other stop,6726
+12288,int3_allt,aime24_03,0,other stop,6992
+12288,int3_allt,aime24_10,2,other stop,3353
+12288,int3_allt,aime24_10,7,correct stop,627
+12288,int3_allt,aime24_03,2,other stop,7840
+12288,int3_allt,aime24_03,5,other stop,8098
+12288,int3_allt,aime24_02,3,other stop,8353
+12288,int3_allt,aime24_02,5,other stop,9342
+12288,int3_allt,aime24_10,0,correct stop,6524
+12288,int3_allt,aime24_10,1,other stop,7088
+12288,int3_allt,aime24_10,3,correct stop,7006
+12288,int3_allt,aime24_14,1,correct stop,112
+12288,int3_allt,aime24_01,0,"cap, no detection",12288
+12288,int3_allt,aime24_02,0,detected,6912
+12288,int3_allt,aime24_02,1,detected,5120
+12288,int3_allt,aime24_02,2,detected,6656
+12288,int3_allt,aime24_02,4,"cap, no detection",12288
+12288,int3_allt,aime24_02,7,detected,3584
+12288,int3_allt,aime24_03,3,detected,7168
+12288,int3_allt,aime24_05,1,"cap, no detection",12288
+12288,int3_allt,aime24_05,2,"cap, no detection",12288
+12288,int3_allt,aime24_18,3,correct stop,406
+12288,int3_allt,aime24_18,2,correct stop,619
+12288,int3_allt,aime24_18,1,correct stop,966
+12288,int3_allt,aime24_14,2,correct stop,1226
+12288,int3_allt,aime24_13,1,correct stop,6869
+12288,int3_allt,aime24_17,2,correct stop,1616
+12288,int3_allt,aime24_10,5,correct stop,7959
+12288,int3_allt,aime24_18,7,correct stop,855
+12288,int3_allt,aime24_17,1,correct stop,2830
+12288,int3_allt,aime24_14,0,correct stop,4222
+12288,int3_allt,aime24_13,5,other stop,7445
+12288,int3_allt,aime24_18,4,correct stop,2927
+12288,int3_allt,aime24_17,6,correct stop,3560
+12288,int3_allt,aime24_17,0,correct stop,4356
+12288,int3_allt,aime24_10,4,"cap, no detection",12288
+12288,int3_allt,aime24_13,0,detected,4608
+12288,int3_allt,aime24_17,3,correct stop,7110
+12288,int3_allt,aime24_13,2,detected,3840
+12288,int3_allt,aime24_20,1,correct stop,5272
+12288,int3_allt,aime24_16,4,correct stop,7306
+12288,int3_allt,aime24_21,1,other stop,524
+12288,int3_allt,aime24_13,3,detected,7936
+12288,int3_allt,aime24_13,6,detected,2816
+12288,int3_allt,aime24_20,0,correct stop,7390
+12288,int3_allt,aime24_13,7,detected,4608
+12288,int3_allt,aime24_20,3,correct stop,6766
+12288,int3_allt,aime24_22,6,correct stop,114
+12288,int3_allt,aime24_14,4,correct stop,9929
+12288,int3_allt,aime24_17,5,correct stop,9930
+12288,int3_allt,aime24_22,3,correct stop,1690
+12288,int3_allt,aime24_22,4,correct stop,1165
+12288,int3_allt,aime24_23,0,correct stop,694
+12288,int3_allt,aime24_23,2,correct stop,1054
+12288,int3_allt,aime24_23,7,correct stop,1270
+12288,int3_allt,aime24_22,5,correct stop,1721
+12288,int3_allt,aime24_20,4,correct stop,8192
+12288,int3_allt,aime24_25,2,other stop,1547
+12288,int3_allt,aime24_15,1,detected,2048
+12288,int3_allt,aime24_15,2,"cap, no detection",12288
+12288,int3_allt,aime24_17,4,"cap, no detection",12288
+12288,int3_allt,aime24_17,7,"cap, no detection",12288
+12288,int3_allt,aime24_18,6,"cap, no detection",12288
+12288,int3_allt,aime24_21,4,other stop,6688
+12288,int3_allt,aime24_25,7,correct stop,1981
+12288,int3_allt,aime24_20,2,detected,9472
+12288,int3_allt,aime24_21,2,other stop,8165
+12288,int3_allt,aime24_21,0,other stop,8737
+12288,int3_allt,aime24_20,5,"cap, no detection",12288
+12288,int3_allt,aime24_25,4,correct stop,5604
+12288,int3_allt,aime24_25,3,correct stop,6301
+12288,int3_allt,aime24_20,6,detected,2048
+12288,int3_allt,aime24_27,1,correct stop,6771
+12288,int3_allt,aime24_20,7,"cap, no detection",12288
+12288,int3_allt,aime24_21,5,detected,5632
+12288,int3_allt,aime24_21,7,detected,9984
+12288,int3_allt,aime24_27,0,correct stop,9481
+12288,int3_allt,aime24_23,3,detected,2048
+12288,int3_allt,aime24_25,0,detected,5376
+12288,int3_allt,aime24_29,3,other stop,190
+12288,int3_allt,aime24_25,1,detected,5376
+12288,int3_allt,aime24_27,2,correct stop,10674
+12288,int3_allt,aime24_28,0,other stop,7781
+12288,int3_allt,aime24_25,5,detected,11520
+12288,int3_allt,aime24_28,6,other stop,4236
+12288,int3_allt,aime25_I_01,3,correct stop,718
+12288,int3_allt,aime24_29,7,other stop,1717
+12288,int3_allt,aime24_25,6,detected,5376
+12288,int3_allt,aime24_27,3,detected,9728
+12288,int3_allt,aime25_I_03,0,correct stop,73
+12288,int3_allt,aime24_27,4,detected,7680
+12288,int3_allt,aime25_I_01,4,correct stop,952
+12288,int3_allt,aime25_I_01,1,correct stop,1777
+12288,int3_allt,aime25_I_01,5,correct stop,1266
+12288,int3_allt,aime24_27,5,detected,4096
+12288,int3_allt,aime25_I_01,7,correct stop,1209
+12288,int3_allt,aime25_I_04,3,correct stop,1157
+12288,int3_allt,aime25_I_02,6,correct stop,1440
+12288,int3_allt,aime25_I_04,0,correct stop,1969
+12288,int3_allt,aime24_29,5,correct stop,4144
+12288,int3_allt,aime24_29,0,other stop,4828
+12288,int3_allt,aime24_27,6,"cap, no detection",12288
+12288,int3_allt,aime24_27,7,detected,7680
+12288,int3_allt,aime25_I_03,2,correct stop,3534
+12288,int3_allt,aime24_28,1,detected,12288
+12288,int3_allt,aime24_28,2,detected,11776
+12288,int3_allt,aime25_I_02,2,correct stop,4617
+12288,int3_allt,aime25_I_06,1,other stop,3924
+12288,int3_allt,aime24_28,3,detected,4864
+12288,int3_allt,aime25_I_04,1,correct stop,5724
+12288,int3_allt,aime25_I_08,1,correct stop,2727
+12288,int3_allt,aime24_28,4,"cap, no detection",12288
+12288,int3_allt,aime25_I_04,6,other stop,6391
+12288,int3_allt,aime24_29,6,other stop,8783
+12288,int3_allt,aime24_28,5,"cap, no detection",12288
+12288,int3_allt,aime25_I_08,6,correct stop,2856
+12288,int3_allt,aime25_I_08,3,correct stop,4490
+12288,int3_allt,aime24_28,7,detected,4352
+12288,int3_allt,aime25_I_06,4,other stop,7836
+12288,int3_allt,aime24_29,2,"cap, no detection",12288
+12288,int3_allt,aime25_I_06,6,other stop,8561
+12288,int3_allt,aime25_I_04,2,correct stop,11367
+12288,int3_allt,aime25_I_04,7,"cap, no detection",12288
+12288,int3_allt,aime25_I_06,0,detected,10752
+12288,int3_allt,aime25_I_06,2,detected,3584
+12288,int3_allt,aime25_I_06,3,detected,3584
+12288,int3_allt,aime25_I_08,4,other stop,10057
+12288,int3_allt,aime25_I_06,5,"cap, no detection",12288
+12288,int3_allt,aime25_I_08,0,"cap, no detection",12288
+12288,int3_allt,aime25_I_08,2,"cap, no detection",12288
+12288,int3_allt,aime25_I_09,1,other stop,9701
+12288,int3_allt,aime25_I_08,5,detected,10752
+12288,int3_allt,aime25_I_09,2,other stop,11188
+12288,int3_allt,aime25_I_08,7,"cap, no detection",12288
+12288,int3_allt,aime25_I_11,3,correct stop,2009
+12288,int3_allt,aime25_I_09,0,detected,4864
+12288,int3_allt,aime25_I_09,3,other stop,11779
+12288,int3_allt,aime25_I_09,4,detected,2048
+12288,int3_allt,aime25_I_11,1,correct stop,5067
+12288,int3_allt,aime25_I_09,5,detected,5632
+12288,int3_allt,aime25_I_09,6,detected,7936
+12288,int3_allt,aime25_I_09,7,detected,2816
+12288,int3_allt,aime25_I_10,0,detected,6656
+12288,int3_allt,aime25_I_11,2,correct stop,8676
+12288,int3_allt,aime25_I_10,1,"cap, no detection",12288
+12288,int3_allt,aime25_I_10,7,other stop,10416
+12288,int3_allt,aime25_I_10,2,detected,11008
+12288,int3_allt,aime25_I_10,3,"cap, no detection",12288
+12288,int3_allt,aime25_I_10,4,detected,5120
+12288,int3_allt,aime25_I_11,7,correct stop,7872
+12288,int3_allt,aime25_I_10,5,"cap, no detection",12288
+12288,int3_allt,aime25_I_10,6,"cap, no detection",12288
+12288,int3_allt,aime25_I_11,0,"cap, no detection",12288
+12288,int3_allt,aime25_I_11,6,correct stop,10407
+12288,int3_allt,aime25_I_12,0,other stop,10169
+12288,int3_allt,aime25_I_11,4,"cap, no detection",12288
+12288,int3_allt,aime25_I_11,5,"cap, no detection",12288
+12288,int3_allt,aime25_I_12,1,"cap, no detection",12288
+12288,int3_allt,aime25_I_12,2,detected,6144
+12288,int3_allt,aime25_I_12,3,detected,5120
+12288,int3_allt,aime25_I_12,4,detected,4096
+12288,int3_allt,aime25_I_12,5,detected,5376
+12288,int3_allt,aime25_I_14,1,other stop,8117
+12288,int3_allt,aime25_I_13,1,other stop,10355
+12288,int3_allt,aime25_I_12,6,detected,12288
+12288,int3_allt,aime25_I_13,4,other stop,10153
+12288,int3_allt,aime25_I_14,2,other stop,9112
+12288,int3_allt,aime25_I_12,7,detected,2048
+12288,int3_allt,aime25_I_13,0,"cap, no detection",12288
+12288,int3_allt,aime25_I_13,2,"cap, no detection",12288
+12288,int3_allt,aime25_I_13,3,"cap, no detection",12288
+12288,int3_allt,aime25_I_13,5,"cap, no detection",12288
+12288,int3_allt,aime25_I_14,0,other stop,11957
+12288,int3_allt,aime25_I_13,6,"cap, no detection",12288
+12288,int3_allt,aime25_I_13,7,"cap, no detection",12288
+12288,int3_allt,aime25_I_14,4,other stop,9289
+12288,int3_allt,aime25_II_05,0,correct stop,1706
+12288,int3_allt,aime25_I_14,3,detected,3584
+12288,int3_allt,aime25_II_03,6,correct stop,4701
+12288,int3_allt,aime25_I_14,5,detected,8192
+12288,int3_allt,aime25_II_02,4,correct stop,7311
+12288,int3_allt,aime25_I_14,6,"cap, no detection",12288
+12288,int3_allt,aime25_II_04,4,correct stop,4898
+12288,int3_allt,aime25_I_14,7,detected,4096
+12288,int3_allt,aime25_II_05,4,correct stop,870
+12288,int3_allt,aime25_II_06,2,other stop,324
+12288,int3_allt,aime25_II_05,3,correct stop,1173
+12288,int3_allt,aime25_II_02,0,"cap, no detection",12288
+12288,int3_allt,aime25_II_05,6,correct stop,2112
+12288,int3_allt,aime25_II_02,7,correct stop,8537
+12288,int3_allt,aime25_II_02,1,detected,7936
+12288,int3_allt,aime25_II_04,5,other stop,7587
+12288,int3_allt,aime25_II_05,7,correct stop,3074
+12288,int3_allt,aime25_II_04,7,other stop,7979
+12288,int3_allt,aime25_II_08,0,correct stop,88
+12288,int3_allt,aime25_II_07,2,correct stop,2192
+12288,int3_allt,aime25_II_08,3,other stop,115
+12288,int3_allt,aime25_II_02,2,detected,4864
+12288,int3_allt,aime25_II_02,3,detected,5632
+12288,int3_allt,aime25_II_08,2,correct stop,1155
+12288,int3_allt,aime25_II_04,2,other stop,10409
+12288,int3_allt,aime25_II_02,5,detected,5888
+12288,int3_allt,aime25_II_08,7,correct stop,1235
+12288,int3_allt,aime25_II_02,6,"cap, no detection",12288
+12288,int3_allt,aime25_II_09,2,correct stop,1180
+12288,int3_allt,aime25_II_04,0,detected,2048
+12288,int3_allt,aime25_II_07,0,correct stop,5848
+12288,int3_allt,aime25_II_07,7,correct stop,3540
+12288,int3_allt,aime25_II_04,1,"cap, no detection",12288
+12288,int3_allt,aime25_II_09,1,correct stop,2458
+12288,int3_allt,aime25_II_07,1,other stop,6438
+12288,int3_allt,aime25_II_04,3,detected,5888
+12288,int3_allt,aime25_II_04,6,detected,6656
+12288,int3_allt,aime25_II_09,6,correct stop,2652
+12288,int3_allt,aime25_II_07,3,other stop,5779
+12288,int3_allt,aime25_II_07,6,correct stop,5593
+12288,int3_allt,aime25_II_05,1,detected,4864
+12288,int3_allt,aime25_II_07,5,other stop,6586
+12288,int3_allt,aime25_II_10,7,correct stop,2612
+12288,int3_allt,aime25_II_08,5,correct stop,5876
+12288,int3_allt,aime25_II_10,4,correct stop,4353
+12288,int3_allt,aime25_II_13,2,correct stop,1402
+12288,int3_allt,aime25_II_05,2,"cap, no detection",12288
+12288,int3_allt,aime25_II_06,6,detected,2048
+12288,int3_allt,aime25_II_10,5,correct stop,6463
+12288,int3_allt,aime25_II_11,6,correct stop,7277
+12288,int3_allt,aime25_II_12,5,other stop,6704
+12288,int3_allt,aime25_II_07,4,detected,5120
+12288,int3_allt,aime25_II_13,4,correct stop,3368
+12288,int3_allt,aime25_II_10,2,correct stop,11241
+12288,int3_allt,aime25_II_09,3,"cap, no detection",12288
+12288,int3_allt,aime25_II_09,7,"cap, no detection",12288
+12288,int3_allt,aime25_II_12,7,other stop,9023
+12288,int3_allt,aime25_II_10,0,"cap, no detection",12288
+12288,int3_allt,aime25_II_10,3,detected,3584
+12288,int3_allt,aime25_II_10,6,"cap, no detection",12288
+12288,int3_allt,aime25_II_12,0,detected,8448
+12288,int3_allt,aime25_II_12,1,"cap, no detection",12288
+12288,int3_allt,aime25_II_12,2,"cap, no detection",12288
+12288,int3_allt,aime25_II_12,3,"cap, no detection",12288
+12288,int3_allt,aime25_II_12,4,detected,5120
+12288,int3_allt,gpqa_005,0,correct stop,731
+12288,int3_allt,gpqa_025,0,other stop,149
+12288,int3_allt,gpqa_027,0,other stop,193
+12288,int3_allt,gpqa_015,1,other stop,401
+12288,int3_allt,aime25_II_12,6,"cap, no detection",12288
+12288,int3_allt,gpqa_037,0,other stop,499
+12288,int3_allt,gpqa_031,0,correct stop,772
+12288,int3_allt,gpqa_025,1,correct stop,1239
+12288,int3_allt,aime25_II_13,0,"cap, no detection",12288
+12288,int3_allt,gpqa_048,0,other stop,25
+12288,int3_allt,gpqa_023,0,other stop,1570
+12288,int3_allt,gpqa_045,0,other stop,841
+12288,int3_allt,aime25_II_13,1,"cap, no detection",12288
+12288,int3_allt,gpqa_033,0,other stop,1903
+12288,int3_allt,gpqa_055,0,correct stop,638
+12288,int3_allt,gpqa_056,0,correct stop,564
+12288,int3_allt,aime25_II_14,0,other stop,5086
+12288,int3_allt,gpqa_061,1,correct stop,44
+12288,int3_allt,gpqa_023,1,correct stop,2826
+12288,int3_allt,gpqa_059,0,correct stop,893
+12288,int3_allt,gpqa_067,0,correct stop,259
+12288,int3_allt,gpqa_033,1,other stop,3327
+12288,int3_allt,aime25_II_13,3,"cap, no detection",12288
+12288,int3_allt,gpqa_054,0,correct stop,2462
+12288,int3_allt,gpqa_031,1,correct stop,4131
+12288,int3_allt,gpqa_056,1,correct stop,2662
+12288,int3_allt,gpqa_061,0,other stop,2211
+12288,int3_allt,gpqa_078,0,correct stop,938
+12288,int3_allt,aime25_II_13,5,"cap, no detection",12288
+12288,int3_allt,gpqa_063,1,correct stop,3970
+12288,int3_allt,aime25_II_13,6,detected,6144
+12288,int3_allt,aime25_II_13,7,"cap, no detection",12288
+12288,int3_allt,aime25_II_14,3,other stop,11110
+12288,int3_allt,aime25_II_14,1,"cap, no detection",12288
+12288,int3_allt,aime25_II_14,2,"cap, no detection",12288
+12288,int3_allt,aime25_II_14,4,"cap, no detection",12288
+12288,int3_allt,aime25_II_14,5,"cap, no detection",12288
+12288,int3_allt,aime25_II_14,6,"cap, no detection",12288
+12288,int3_allt,gpqa_095,0,correct stop,137
+12288,int3_allt,gpqa_109,1,correct stop,27
+12288,int3_allt,gpqa_094,0,correct stop,387
+12288,int3_allt,gpqa_099,0,other stop,308
+12288,int3_allt,aime25_II_14,7,"cap, no detection",12288
+12288,int3_allt,gpqa_090,1,other stop,1215
+12288,int3_allt,gpqa_015,0,detected,2048
+12288,int3_allt,gpqa_115,0,other stop,1666
+12288,int3_allt,gpqa_037,1,detected,4608
+12288,int3_allt,gpqa_047,0,detected,2048
+12288,int3_allt,gpqa_098,0,other stop,3558
+12288,int3_allt,gpqa_055,1,detected,5888
+12288,int3_allt,gpqa_128,0,other stop,617
+12288,int3_allt,gpqa_063,0,detected,2048
+12288,int3_allt,gpqa_110,1,other stop,5283
+12288,int3_allt,gpqa_131,1,correct stop,97
+12288,int3_allt,gpqa_139,1,other stop,195
+12288,int3_allt,gpqa_074,1,detected,3584
+12288,int3_allt,gpqa_144,0,correct stop,22
+12288,int3_allt,gpqa_078,1,detected,2048
+12288,int3_allt,gpqa_147,0,other stop,136
+12288,int3_allt,gpqa_149,0,correct stop,441
+12288,int3_allt,gpqa_079,0,detected,4608
+12288,int3_allt,gpqa_079,1,detected,6400
+12288,int3_allt,gpqa_149,1,other stop,752
+12288,int3_allt,gpqa_084,1,detected,8704
+12288,int3_allt,gpqa_158,1,other stop,562
+12288,int3_allt,gpqa_153,1,correct stop,744
+12288,int3_allt,gpqa_155,0,other stop,954
+12288,int3_allt,gpqa_162,0,other stop,1394
+12288,int3_allt,gpqa_166,0,correct stop,1262
+12288,int3_allt,gpqa_086,1,detected,2048
+12288,int3_allt,gpqa_091,0,correct stop,8681
+12288,int3_allt,gpqa_131,0,other stop,4283
+12288,int3_allt,gpqa_166,1,correct stop,985
+12288,int3_allt,gpqa_089,1,detected,2048
+12288,int3_allt,gpqa_179,1,other stop,74
+12288,int3_allt,gpqa_170,0,correct stop,1413
+12288,int3_allt,gpqa_178,0,correct stop,745
+12288,int3_allt,gpqa_091,1,other stop,10245
+12288,int3_allt,gpqa_180,1,other stop,749
+12288,int3_allt,gpqa_090,0,detected,2560
+12288,int3_allt,gpqa_173,1,other stop,3525
+12288,int3_allt,gpqa_163,1,other stop,5090
+12288,int3_allt,gpqa_095,1,detected,6144
+12288,int3_allt,gpqa_186,0,other stop,2636
+12288,int3_allt,gpqa_189,1,correct stop,576
+12288,int3_allt,gpqa_115,1,detected,2816
+12288,int3_allt,gpqa_186,1,other stop,2772
+12288,int3_allt,gpqa_153,0,correct stop,6596
+12288,int3_allt,gpqa_116,1,detected,3328
+12288,int3_allt,gpqa_121,0,detected,2560
+12288,int3_allt,gpqa_121,1,detected,2560
+12288,int3_allt,gpqa_190,1,correct stop,1993
+12288,int3_allt,gpqa_196,1,other stop,1679
+12288,int3_allt,gpqa_127,0,detected,4864
+12288,int3_allt,gpqa_127,1,detected,2048
+12288,int3_allt,gpqa_130,0,detected,2048
+12288,int3_allt,gpqa_163,0,correct stop,9356
+12288,int3_allt,gpqa_173,0,correct stop,8125
+12288,int3_allt,gpqa_197,1,other stop,4170
+12288,int3_allt,gpqa_142,1,detected,2048
+12288,int3_allt,gpqa_152,1,detected,2048
+12288,int3_allt,gpqa_187,1,correct stop,7718
+12288,int3_allt,gpqa_177,0,detected,5888
+12288,int3_allt,gpqa_179,0,"cap, no detection",12288
+12288,int3_allt,gpqa_187,0,detected,3328
+12288,int3_allt,gpqa_195,1,correct stop,11317
+12288,int3_allt,gpqa_194,0,detected,4096
+12288,int3_allt,gpqa_194,1,detected,4608

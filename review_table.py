@@ -80,7 +80,7 @@ print(sch[["model", "mode", "aime", "gpqa", "loop", "dacc_vs_bf16", "dacc_vs_int
 
 def cell(r, k, base):
     if pd.isna(r.get(f"d{k}_vs_{base}", np.nan)):
-        return "---"
+        return "--"
     return f"{r[f'd{k}_vs_{base}']:+.1f} [{r[f'd{k}_vs_{base}_lo']:+.1f}, {r[f'd{k}_vs_{base}_hi']:+.1f}]"
 
 

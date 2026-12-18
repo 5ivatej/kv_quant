@@ -136,6 +136,30 @@ def set_runner(llm):
     RUNNER = llm.llm_engine.model_executor.driver_worker.worker.model_runner
 
 
+def split_at_branch(llm):
+    """Never schedule a chunk that contains both history positions (< num_prompt_tokens) and the branch position.
+
+    histt/allt transcode the history in place when the step containing position P = num_prompt_tokens writes
+    its K/V. On the first pass P is always a decode step after the prefill. After preemption, however, vLLM
+    recomputes the whole request with chunked prefill, and a chunk spanning P would let the history queries in
+    that chunk attend to already-transcoded history, changing the deeper-layer K/V of those history positions.
+    vLLM's scheduler calls _mamba_block_aligned_split on every chunk when this flag is set; we reuse that hook to
+    cap such a chunk at P, so recomputed history is again BF16 before the next step writes P and transcodes."""
+    sched = llm.llm_engine.engine_core.engine_core.scheduler
+    assert not sched.need_mamba_block_aligned_split, "model already needs mamba alignment"
+
+    def split(request, num_new_tokens, num_new_local_computed_tokens=0, num_external_computed_tokens=0):
+        c = request.num_computed_tokens + num_new_local_computed_tokens + num_external_computed_tokens
+        P = request.num_prompt_tokens
+        if c < P < c + num_new_tokens:
+            STATS["branch_splits"] = STATS.get("branch_splits", 0) + 1
+            return P - c
+        return num_new_tokens
+
+    sched._mamba_block_aligned_split = split
+    sched.need_mamba_block_aligned_split = True
+
+
 def _step_tokens(layer):
     """(metadata, token->request index, token positions, per-request prompt length) for this step's tokens,
     or None during graph capture / before the runner is registered / on the profiling dummy run."""

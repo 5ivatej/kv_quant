@@ -1,0 +1,220 @@
+loaded 7884 traces
+    model mode  bench   n   acc  acc_lo  acc_hi  mean_len  median_len  trunc   loop  doubt  rep32
+qwen3-14b bf16   AIME 480 74.58   70.62   78.33  15225.45     13347.5   8.33   0.42  12.21   0.01
+qwen3-14b  fp8   AIME 480 75.00   71.04   78.75  15559.33     13264.5   7.71   0.42  12.27   0.01
+qwen3-14b int4   AIME 480 75.00   70.83   78.75  15079.98     13098.0   6.67   0.00  12.50   0.00
+qwen3-14b int3   AIME 480 68.12   64.16   72.08  16440.00     15013.5   6.46   1.25  12.92   0.01
+qwen3-14b bf16 GPQA-D 396 64.90   60.35   69.19   7706.57      7467.5   0.51   0.51  13.34   0.01
+qwen3-14b  fp8 GPQA-D 396 62.37   57.32   67.42   7520.13      7270.0   0.00   0.00  13.42   0.00
+qwen3-14b int4 GPQA-D 396 65.15   60.35   69.44   7646.50      7387.5   0.51   0.25  13.74   0.00
+qwen3-14b int3 GPQA-D 396 65.15   60.61   69.95   7787.25      7427.0   0.76   0.51  13.95   0.01
+ qwen3-8b bf16   AIME 480 71.25   67.08   75.21  16459.95     14044.0   8.96   1.67  14.17   0.02
+ qwen3-8b  fp8   AIME 480 70.83   67.08   74.79  17041.96     15176.0  11.04   1.46  14.56   0.02
+ qwen3-8b int4   AIME 480 67.71   63.33   71.88  16446.85     14668.5   7.71   0.62  14.85   0.01
+ qwen3-8b int3   AIME 480 28.75   24.58   32.71  21684.34     22366.5  42.50  39.38  15.99   0.40
+ qwen3-8b int2   AIME 480  0.00    0.00    0.00  32692.52     32768.0  99.38  99.38  12.03   0.93
+ qwen3-8b bf16 GPQA-D 396 60.61   55.55   65.40   9064.61      8729.5   0.25   0.25  15.96   0.01
+ qwen3-8b  fp8 GPQA-D 396 60.10   55.30   65.16   9392.21      8968.0   0.76   0.25  16.26   0.01
+ qwen3-8b int4 GPQA-D 396 56.31   51.52   61.36   8946.43      8618.5   0.25   0.25  16.70   0.01
+ qwen3-8b int3 GPQA-D 396 38.38   34.09   43.18  12431.33      7541.0  20.20  20.20  15.19   0.23
+ qwen3-8b int2 GPQA-D 396  0.00    0.00    0.00  32764.32     32768.0 100.00 100.00   1.77   0.96
+wrote results to results
+    model mode  loop_frac  onset_median  onset_p10  surv_at_8k  surv_at_16k  surv_at_32k
+qwen3-14b bf16        0.5       16640.0     6502.4        99.9         99.6         97.0
+qwen3-14b  fp8        0.2       20608.0    13337.6       100.0         99.7         97.9
+qwen3-14b int4        0.1       12544.0    12544.0       100.0         99.7         99.7
+qwen3-14b int3        0.9        7168.0     2406.4        99.3         99.3         97.4
+ qwen3-8b bf16        1.0       16384.0     2867.2        99.6         99.4         94.2
+ qwen3-8b  fp8        0.9       12160.0     4198.4        99.6         99.1         95.2
+ qwen3-8b int4        0.5        7680.0     4940.8        99.7         99.3         99.3
+ qwen3-8b int3       32.1       12288.0     6400.0        92.1         59.8         20.1
+ qwen3-8b int2      100.0           0.0        0.0         2.4          2.2          0.0
+    model  bench mode   delta      lo      hi  p_two_sided  n_problems
+qwen3-14b   AIME  fp8   0.417  -2.083   2.917        0.800          60
+qwen3-14b   AIME int4   0.417  -3.333   4.375        0.888          60
+qwen3-14b   AIME int3  -6.458 -10.630  -2.292        0.004          60
+qwen3-14b GPQA-D  fp8  -2.525  -6.313   1.010        0.199         198
+qwen3-14b GPQA-D int4   0.253  -3.283   3.788        0.946         198
+qwen3-14b GPQA-D int3   0.253  -3.283   3.788        0.950         198
+ qwen3-8b   AIME  fp8  -0.417  -3.750   2.917        0.860          60
+ qwen3-8b   AIME int4  -3.542  -7.917   0.833        0.128          60
+ qwen3-8b   AIME int3 -42.500 -51.667 -33.125        0.000          60
+ qwen3-8b   AIME int2 -71.250 -80.000 -61.667        0.000          60
+ qwen3-8b GPQA-D  fp8  -0.505  -4.545   3.535        0.846         198
+ qwen3-8b GPQA-D int4  -4.293  -8.838   0.253        0.065         198
+ qwen3-8b GPQA-D int3 -22.222 -28.030 -16.414        0.000         198
+ qwen3-8b GPQA-D int2 -60.606 -66.919 -54.293        0.000         198
+    model mode       q    q_p   qxlen  qxlen_p
+qwen3-14b  fp8 -0.1329 0.1245  0.1254   0.0782
+qwen3-14b int4 -0.0106 0.9041  0.0555   0.5851
+qwen3-14b int3 -0.1225 0.1966 -0.1657   0.1163
+ qwen3-8b  fp8 -0.0168 0.8430 -0.0146   0.8587
+ qwen3-8b int4 -0.1754 0.0655 -0.0778   0.4566
+ qwen3-8b int3 -1.6735 0.0000 -0.5201   0.0072
+    model mode  bench  n_finished  pct_short  acc_short  acc_rest  median_ratio
+qwen3-14b bf16   AIME         440       0.21       0.00     81.55          0.99
+qwen3-14b bf16 GPQA-D         394       0.00        NaN     65.23          1.00
+qwen3-14b  fp8   AIME         443       0.83      75.00     81.32          1.02
+qwen3-14b  fp8 GPQA-D         396       1.52      33.33     62.82          0.98
+qwen3-14b int4   AIME         448       0.83      25.00     80.86          1.02
+qwen3-14b int4 GPQA-D         394       1.77      57.14     65.63          0.99
+qwen3-14b int3   AIME         449       1.46      28.57     73.53          1.08
+qwen3-14b int3 GPQA-D         393       2.27      77.78     65.36          0.98
+ qwen3-8b bf16   AIME         437       0.21       0.00     78.44          0.99
+ qwen3-8b bf16 GPQA-D         395       0.51      50.00     60.81          1.00
+ qwen3-8b  fp8   AIME         427       1.04      80.00     79.62          1.02
+ qwen3-8b  fp8 GPQA-D         393       1.01     100.00     60.15          1.01
+ qwen3-8b int4   AIME         443       0.21       0.00     73.53          0.98
+ qwen3-8b int4 GPQA-D         395       2.02      62.50     56.33          0.98
+ qwen3-8b int3   AIME         276       3.12      13.33     51.34          1.02
+ qwen3-8b int3 GPQA-D         316       8.84      34.29     49.47          0.82
+ qwen3-8b int2   AIME           3       0.00        NaN      0.00          2.08
+{'model': 'qwen3-8b', 'mode': 'bf16', 'n': 876, 'n_detected': 10, 'inc8k': np.float64(0.228310502283105), 'lo8k': np.float64(0.0), 'hi8k': np.float64(0.5787037037037037), 'inc16k': np.float64(0.5707762557077626), 'lo16k': np.float64(0.10964912280701754), 'hi16k': np.float64(1.2557077625570776), 'inc32k': np.float64(1.1415525114155252), 'lo32k': np.float64(0.36496350364963503), 'hi32k': np.float64(1.9736842105263157), 'p10': 5017.6, 'median': 16640.0, 'detected_then_correct_stop': 1, 'detected_then_cap_credited': 0, 'cap_without_detection': 35, 'inc32k_AIME': np.float64(1.6666666666666667), 'median_AIME': nan, 'inc32k_GPQA': np.float64(0.5050505050505051), 'median_GPQA': nan}
+{'model': 'qwen3-8b', 'mode': 'fp8', 'n': 876, 'n_detected': 9, 'inc8k': np.float64(0.228310502283105), 'lo8k': np.float64(0.0), 'hi8k': np.float64(0.7042253521126761), 'inc16k': np.float64(0.45662100456621), 'lo16k': np.float64(0.0), 'hi16k': np.float64(1.079136690647482), 'inc32k': np.float64(1.0273972602739727), 'lo32k': np.float64(0.37871667805878334), 'hi32k': np.float64(1.773167848699763), 'p10': nan, 'median': nan, 'detected_then_correct_stop': 0, 'detected_then_cap_credited': 0, 'cap_without_detection': 47, 'inc32k_AIME': np.float64(1.4583333333333333), 'median_AIME': nan, 'inc32k_GPQA': np.float64(0.5050505050505051), 'median_GPQA': nan}
+{'model': 'qwen3-8b', 'mode': 'int4', 'n': 876, 'n_detected': 5, 'inc8k': np.float64(0.45662100456621), 'lo8k': np.float64(0.0), 'hi8k': np.float64(1.056338028169014), 'inc16k': np.float64(0.5707762557077626), 'lo16k': np.float64(0.10964912280701754), 'hi16k': np.float64(1.1739170246062653), 'inc32k': np.float64(0.5707762557077626), 'lo32k': np.float64(0.10891477803242511), 'hi32k': np.float64(1.2389494085922648), 'p10': nan, 'median': nan, 'detected_then_correct_stop': 0, 'detected_then_cap_credited': 0, 'cap_without_detection': 34, 'inc32k_AIME': np.float64(0.625), 'median_AIME': nan, 'inc32k_GPQA': np.float64(0.5050505050505051), 'median_GPQA': nan}
+{'model': 'qwen3-8b', 'mode': 'int3', 'n': 876, 'n_detected': 296, 'inc8k': np.float64(4.337899543378995), 'lo8k': np.float64(2.7975466342254665), 'hi8k': np.float64(6.009552757273119), 'inc16k': np.float64(21.575342465753426), 'lo16k': np.float64(17.928282828282825), 'hi16k': np.float64(25.83932054150175), 'inc32k': np.float64(33.789954337899545), 'lo32k': np.float64(28.638497652582164), 'hi32k': np.float64(38.964864864864865), 'p10': 7680.0, 'median': 13312.0, 'detected_then_correct_stop': 8, 'detected_then_cap_credited': 3, 'cap_without_detection': 10, 'inc32k_AIME': np.float64(41.66666666666667), 'median_AIME': 16384.0, 'inc32k_GPQA': np.float64(24.242424242424242), 'median_GPQA': 10240.0}
+sens 2048 256 0.5
+sens 1024 256 0.5
+sens 4096 256 0.5
+sens 2048 128 0.5
+sens 2048 512 0.5
+sens 2048 256 0.3
+sens 2048 256 0.7
+{'model': 'qwen3-8b', 'mode': 'int2', 'n': 876, 'n_detected': 876, 'inc8k': np.float64(100.0), 'lo8k': np.float64(100.0), 'hi8k': np.float64(100.0), 'inc16k': np.float64(100.0), 'lo16k': np.float64(100.0), 'hi16k': np.float64(100.0), 'inc32k': np.float64(100.0), 'lo32k': np.float64(100.0), 'hi32k': np.float64(100.0), 'p10': 2048.0, 'median': 2048.0, 'detected_then_correct_stop': 0, 'detected_then_cap_credited': 0, 'cap_without_detection': 0, 'inc32k_AIME': np.float64(100.0), 'median_AIME': 2048.0, 'inc32k_GPQA': np.float64(100.0), 'median_GPQA': 2048.0}
+{'model': 'qwen3-14b', 'mode': 'bf16', 'n': 876, 'n_detected': 5, 'inc8k': np.float64(0.228310502283105), 'lo8k': np.float64(0.0), 'hi8k': np.float64(0.5827505827505828), 'inc16k': np.float64(0.3424657534246575), 'lo16k': np.float64(0.0), 'hi16k': np.float64(0.777908277404921), 'inc32k': np.float64(0.5707762557077626), 'lo32k': np.float64(0.10893246187363835), 'hi32k': np.float64(1.1982570806100217), 'p10': nan, 'median': nan, 'detected_then_correct_stop': 1, 'detected_then_cap_credited': 0, 'cap_without_detection': 38, 'inc32k_AIME': np.float64(0.4166666666666667), 'median_AIME': nan, 'inc32k_GPQA': np.float64(0.7575757575757576), 'median_GPQA': nan}
+{'model': 'qwen3-14b', 'mode': 'fp8', 'n': 876, 'n_detected': 3, 'inc8k': np.float64(0.1141552511415525), 'lo8k': np.float64(0.0), 'hi8k': np.float64(0.3734213547646368), 'inc16k': np.float64(0.228310502283105), 'lo16k': np.float64(0.0), 'hi16k': np.float64(0.5827505827505828), 'inc32k': np.float64(0.3424657534246575), 'lo32k': np.float64(0.0), 'hi32k': np.float64(0.7526881720430108), 'p10': nan, 'median': nan, 'detected_then_correct_stop': 1, 'detected_then_cap_credited': 0, 'cap_without_detection': 35, 'inc32k_AIME': np.float64(0.4166666666666667), 'median_AIME': nan, 'inc32k_GPQA': np.float64(0.25252525252525254), 'median_GPQA': nan}
+{'model': 'qwen3-14b', 'mode': 'int4', 'n': 876, 'n_detected': 3, 'inc8k': np.float64(0.3424657534246575), 'lo8k': np.float64(0.0), 'hi8k': np.float64(0.9195402298850575), 'inc16k': np.float64(0.3424657534246575), 'lo16k': np.float64(0.0), 'hi16k': np.float64(0.9260878010878002), 'inc32k': np.float64(0.3424657534246575), 'lo32k': np.float64(0.0), 'hi32k': np.float64(0.9324009324009324), 'p10': nan, 'median': nan, 'detected_then_correct_stop': 1, 'detected_then_cap_credited': 0, 'cap_without_detection': 32, 'inc32k_AIME': np.float64(0.0), 'median_AIME': nan, 'inc32k_GPQA': np.float64(0.7575757575757576), 'median_GPQA': nan}
+{'model': 'qwen3-14b', 'mode': 'int3', 'n': 876, 'n_detected': 9, 'inc8k': np.float64(0.45662100456621), 'lo8k': np.float64(0.0), 'hi8k': np.float64(1.0640197568389047), 'inc16k': np.float64(0.684931506849315), 'lo16k': np.float64(0.11904761904761905), 'hi16k': np.float64(1.3802636234961065), 'inc32k': np.float64(1.0273972602739727), 'lo32k': np.float64(0.33557046979865773), 'hi32k': np.float64(1.898804972672953), 'p10': nan, 'median': nan, 'detected_then_correct_stop': 0, 'detected_then_cap_credited': 0, 'cap_without_detection': 25, 'inc32k_AIME': np.float64(1.25), 'median_AIME': nan, 'inc32k_GPQA': np.float64(0.7575757575757576), 'median_GPQA': nan}
+wrote paper/tables/loops.tex
+       mode                          label  group   n  aime  gpqa   all  loop  trunc      d     lo    hi    p     dl  dl_lo  dl_hi  dl_p   vs
+       bf16              BF16 (all layers)    ref 876 71.25 60.86 66.55  1.03   5.02    NaN    NaN   NaN  NaN    NaN    NaN    NaN   NaN  NaN
+       int3              INT3 (all layers)    ref 876 28.75 38.38 33.11 30.71  32.42    NaN    NaN   NaN  NaN    NaN    NaN    NaN   NaN  NaN
+ int3_skip0            layer 0 K+V in BF16 rescue 876 55.83 53.28 54.68  1.83   5.37  17.73  13.13 22.53 0.00 -23.59 -27.57 -19.67  0.00 int3
+int3_skipk0              layer 0 K in BF16 rescue 876 55.83 55.05 55.48  2.40   6.85  19.09  14.68 23.50 0.00 -23.35 -27.37 -19.38  0.00 int3
+int3_skipv0              layer 0 V in BF16 rescue 876 32.50 37.63 34.82 33.90  35.84   0.29  -3.39  4.07 0.89   4.84   0.78   8.91  0.02 int3
+int3_skip18 layer 18 K+V in BF16 (control) rescue 876 32.92 38.13 35.27 31.74  32.88   0.78  -2.57  4.26 0.66   1.74  -2.13   5.62  0.40 int3
+ int3_only0            layer 0 K+V in INT3   harm 876 53.75 50.76 52.40 13.58  16.32 -11.82 -16.13 -7.41 0.00  11.14   8.19  14.29  0.00 bf16
+int3_onlyk0              layer 0 K in INT3   harm 876 54.37 48.48 51.71 14.84  17.69 -13.42 -17.83 -8.96 0.00  13.28   9.93  16.67  0.00 bf16
+int3_onlyv0              layer 0 V in INT3   harm 876 70.62 58.33 65.07  0.80   6.05  -2.08  -5.43  1.26 0.22   0.19  -0.63   1.07  0.72 bf16
+wrote paper/tables/ablation.tex
+outcome              contrast   est    lo    hi
+   loop           K_rest_bf16  13.3   9.9  16.7
+   loop           K_rest_int3  23.4  19.4  27.4
+   loop           interaction  10.1   5.6  14.6
+   loop             full_int3  24.1  20.1  28.1
+   loop share_K_alone_of_full  55.1  41.2  70.8
+   loop      K_x_rest_V0_bf16  15.2  10.9  19.7
+   loop      K_x_rest_V0_int3  12.4   8.4  16.5
+   loop      V_rescue_vs_int3   4.8   0.8   8.9
+correct           K_rest_bf16 -13.4 -17.8  -9.0
+correct           K_rest_int3 -19.1 -23.5 -14.7
+correct           interaction  -5.7 -11.6   0.0
+correct             full_int3 -27.1 -32.2 -22.0
+correct share_K_alone_of_full  49.5  35.7  63.4
+correct      K_x_rest_V0_bf16  -4.0  -9.9   1.8
+correct      K_x_rest_V0_int3  -9.4 -14.2  -4.3
+correct      V_rescue_vs_int3   0.3  -3.4   4.1
+    model        mode  aime  gpqa  loop  dacc_vs_bf16  dacc_vs_int3  dloop_vs_int3
+ Qwen3-8B        bf16  71.2  60.9   1.0           NaN           NaN            NaN
+ Qwen3-8B        int3  28.7  38.4  30.7         -27.1           NaN            NaN
+ Qwen3-8B   int3_bs32  33.3  35.9  30.7         -28.0          -0.9            0.0
+ Qwen3-8B  int3_sinkk  32.9  40.4  28.2         -24.6           2.5           -2.2
+ Qwen3-8B int3_skipk0  55.8  55.1   2.4          -8.0          19.1          -23.4
+ Qwen3-8B   int3_kivi  67.1  61.6   0.6          -0.4          26.7          -24.4
+Qwen3-14B        bf16  74.6  64.9   0.5           NaN           NaN            NaN
+Qwen3-14B        int3  68.1  65.2   0.9          -1.3           NaN            NaN
+Qwen3-14B   int3_bs32  70.0  61.6   0.6          -3.6          -2.3           -0.1
+Qwen3-14B int3_skipk0  69.2  59.6   1.0          -5.3          -4.0            0.2
+Qwen3-14B   int3_kivi  75.8  61.6   0.1          -2.2          -0.9           -0.5
+    L      pop       mode history  new   n  acc  loop  trunc
+ 4096      all       bf16    BF16 BF16 371 28.0   0.8   58.5
+ 4096      all  int3_newq    BF16 INT3 371 22.1   1.6   65.0
+ 4096      all int3_histt    INT3 BF16 371 24.5   1.6   59.3
+ 4096      all  int3_allt    INT3 INT3 371 15.9  21.6   69.5
+ 4096 thinking       bf16    BF16 BF16 370 28.1   0.5   58.4
+ 4096 thinking  int3_newq    BF16 INT3 370 22.2   1.4   64.9
+ 4096 thinking int3_histt    INT3 BF16 370 24.6   1.4   59.2
+ 4096 thinking  int3_allt    INT3 INT3 370 15.9  21.4   69.5
+12288      all       bf16    BF16 BF16 371 47.2   1.3   30.5
+12288      all  int3_newq    BF16 INT3 371 45.0   3.2   28.0
+12288      all int3_histt    INT3 BF16 371 41.8   7.5   34.8
+12288      all  int3_allt    INT3 INT3 371 36.7  23.7   40.2
+12288 thinking       bf16    BF16 BF16 315 42.9   1.3   35.6
+12288 thinking  int3_newq    BF16 INT3 315 41.0   3.5   32.7
+12288 thinking int3_histt    INT3 BF16 315 37.5   7.6   39.7
+12288 thinking  int3_allt    INT3 INT3 315 31.1  27.6   47.0
+    L pop outcome        effect     d    lo   hi   p
+ 4096 all correct       history  -5.4  -9.6 -1.2 0.0
+ 4096 all correct           new  -6.7 -11.6 -1.7 0.0
+ 4096 all correct history_alone  -2.4  -8.3  3.7 0.4
+ 4096 all correct     new_alone  -3.7 -10.5  3.5 0.3
+ 4096 all correct   interaction  -6.1 -14.9  2.3 0.2
+ 4096 all correct  both_vs_bf16 -12.1 -19.1 -5.1 0.0
+ 4096 all    loop       history  11.4   8.2 14.8 0.0
+ 4096 all    loop           new  11.5   8.4 14.8 0.0
+ 4096 all    loop history_alone   1.3   0.0  2.9 0.1
+ 4096 all    loop     new_alone   1.5   0.0  3.5 0.1
+ 4096 all    loop   interaction  20.1  13.8 27.0 0.0
+ 4096 all    loop  both_vs_bf16  22.9  17.1 29.3 0.0
+12288 all correct       history  -6.3 -10.5 -2.3 0.0
+12288 all correct           new  -3.3  -6.6 -0.2 0.0
+12288 all correct history_alone  -4.3  -9.5  0.8 0.1
+12288 all correct     new_alone  -1.3  -5.5  2.8 0.5
+12288 all correct   interaction  -4.0 -12.0  3.7 0.3
+12288 all correct  both_vs_bf16  -9.6 -15.1 -4.3 0.0
+12288 all    loop       history  14.2   9.9 18.8 0.0
+12288 all    loop           new   7.3   3.2 11.2 0.0
+12288 all    loop history_alone   8.5   3.8 13.7 0.0
+12288 all    loop     new_alone   1.6  -1.3  4.5 0.3
+12288 all    loop   interaction  11.4   4.3 18.4 0.0
+12288 all    loop  both_vs_bf16  21.5  15.2 28.2 0.0
+    model                 variant                                        label  n    kl    lo    hi  kerr  kl_on_8b  kl_on_14b
+ Qwen3-8B          int3_keys_only                    INT3 keys (per-token g32) 24 4.306 4.130 4.473 0.206     4.372      4.239
+ Qwen3-8B       int3_restore_high      then restore the 4 high-energy channels 24 4.101 3.924 4.270 0.203     4.171      4.030
+ Qwen3-8B int3_fit_without_random          fit range without 4 random channels 24 3.903 3.778 4.027 0.193     3.971      3.834
+ Qwen3-8B   int3_fit_without_high fit range without the 4 high-energy channels 24 0.061 0.058 0.064 0.028     0.062      0.060
+ Qwen3-8B       int3_restore_rest     quantize only the 4 high-energy channels 24 0.161 0.148 0.176 0.035     0.165      0.157
+ Qwen3-8B       int3_other_layers                    INT3, mean over layers 1+ 24 0.234   NaN   NaN   NaN       NaN        NaN
+Qwen3-14B          int3_keys_only                    INT3 keys (per-token g32) 24 0.537 0.514 0.558 0.200     0.544      0.530
+Qwen3-14B       int3_restore_high      then restore the 4 high-energy channels 24 0.511 0.487 0.533 0.199     0.520      0.501
+Qwen3-14B int3_fit_without_random          fit range without 4 random channels 24 0.525 0.502 0.546 0.196     0.531      0.519
+Qwen3-14B   int3_fit_without_high fit range without the 4 high-energy channels 24 0.041 0.040 0.042 0.040     0.042      0.041
+Qwen3-14B       int3_restore_rest     quantize only the 4 high-energy channels 24 0.024 0.018 0.031 0.015     0.022      0.026
+Qwen3-14B       int3_other_layers                    INT3, mean over layers 1+ 24 0.169   NaN   NaN   NaN       NaN        NaN
+wrote fig10_crossed
+    L       mode   n  detected  correct stop  other stop  cap, no detection  detected_by_4096  detected_by_8192  median_detection
+ 4096       bf16 371       1.1          28.0        13.2               57.7               1.1               1.1            2048.0
+ 4096  int3_allt 371      22.4          15.9        14.6               47.2               1.3               7.8            8704.0
+ 4096 int3_histt 371       2.2          24.3        15.9               57.7               1.3               1.9            3072.0
+ 4096  int3_newq 371       1.9          22.1        12.9               63.1               0.8               0.8            8448.0
+12288       bf16 371       1.3          47.2        22.4               29.1               1.3               1.3            2048.0
+12288  int3_allt 371      24.3          36.7        23.2               15.9               9.7              21.0            4864.0
+12288 int3_histt 371       7.8          41.8        23.5               27.0               7.0               7.3            2816.0
+12288  int3_newq 371       3.8          45.0        26.4               24.8               1.1               2.2            6272.0
+share of requests whose first continuation token is identical across the four arms: {4096: 1.0, 12288: 1.0}
+runs/followup/layer0/bf16.jsonl.gz: 876 audited
+runs/followup/layer0/int3.jsonl.gz: 876 audited
+runs/followup/layer0/int3_only0.jsonl.gz: 876 audited
+runs/followup/layer0/int3_onlyk0.jsonl.gz: 876 audited
+runs/followup/layer0/int3_onlyv0.jsonl.gz: 876 audited
+runs/followup/layer0/int3_skip0.jsonl.gz: 876 audited
+runs/followup/layer0/int3_skip18.jsonl.gz: 876 audited
+runs/followup/layer0/int3_skipk0.jsonl.gz: 876 audited
+runs/followup/layer0/int3_skipv0.jsonl.gz: 876 audited
+tables written: ['main.tex', 'buckets.tex', 'loops.tex', 'glm.tex', 'premature.tex', 'ablation.tex', 'schemes.tex', 'crossed.tex']
+wrote fig1_method
+wrote fig2_acc_vs_len
+wrote fig3_survival
+wrote fig4_lenhist
+wrote fig5_taxonomy
+wrote fig6_entropy
+wrote fig7_period
+wrote fig8_examples
+wrote fig9_layers
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.069s
+
+OK
+paper inputs regenerated under results/ and paper/{tables,figures}/
+exit 0

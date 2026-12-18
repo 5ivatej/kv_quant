@@ -67,7 +67,7 @@ L = [r"\begin{tabular}{llrrrll}", r"\toprule",
      r"\midrule"]
 for _, r in out.iterrows():
     if r.group == "ref":
-        rest, setting, delta, dloop = "---", r.label, "---", "---"
+        rest, setting, delta, dloop = "--", r.label, "--", "--"
     else:
         rest = "INT3" if r.group == "rescue" else "BF16"
         setting = r.label

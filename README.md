@@ -71,13 +71,20 @@ Built by `review_table.py` from `runs/followup/review/**/*.jsonl.gz` -> `results
 | layer-0 keys BF16 | 55.8 | 55.1 | 2.4% | -8.0 [-12.2, -3.8] |
 | KIVI-style per-channel keys | 67.1 | 61.6 | 0.6% | -0.4 [-3.6, +3.0] |
 
-- KIVI-style arm keeps the newest incomplete 32-token page in BF16 (residual window not separated).
+- KIVI-style arm keeps the newest incomplete 32-token page in BF16, so it is a combined policy (grouping axis +
+  residual/page-sealing schedule); the residual-matched per-token control has not been run. By benchmark vs BF16:
+  AIME -4.2 [-7.9, -0.4], GPQA +0.8 [-3.5, +4.8].
 - Qwen3-14B: no INT3 scheme differs detectably in loops; layer-0 keys BF16 is -4.0 [-7.6, -0.5] vs INT3 (borderline).
-- Crossed design (8B, 371 BF16 traces branched at 4,096 / 12,288, 12,288 more tokens): loops need both a quantized
-  history and quantized new tokens (interaction +20.1 [+13.8, +27.0] / +11.4 [+4.3, +18.4] loop points).
+- Crossed design (8B, 371 BF16 traces branched at 4,096 / 12,288, 12,288 more tokens): quantizing history and new
+  writes together increases loops more than the sum of their separate effects (interaction +20.1 [+13.8, +27.0] /
+  +11.4 [+4.3, +18.4] loop points); at the later branch a quantized history alone also raises them (+8.5 [+3.8, +13.7]).
+  Prospective incidence with competing stops: `crossed_incidence.py`. The first continuation token is sampled from the
+  exact BF16 prefix and is identical in all four arms.
   Modes `int3_newq/histt/allt` require `--enforce_eager --no_prefix_caching`; `check_review_modes.py online` verifies them.
 - Shared-bank probe (`entropy_matched.py --trace-files ... --outlier-calibration 512`): layer-0 INT3 key KL 4.31 (8B) vs
   0.54 (14B) on identical inputs; fitting the range without the 4 high-energy channels -> 0.061; restoring them -> 4.10.
+  `outlier_groups.py` (CPU) writes the input-token hashes and per-trace values (`results/review_probe_traces.csv`)
+  and where the outlier channels sit (8B: channels 30, 36, 51, 94 in 7/8 heads, i.e. 3 of 4 quantization groups).
 
 ## Reanalyze existing traces
 

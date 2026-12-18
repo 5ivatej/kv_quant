@@ -155,6 +155,7 @@ def main():
         "data_sha256": file_digest(args.data), "tasks": sorted(tasks), "limit": args.limit,
         "n_math": args.n_math, "n_mc": args.n_mc,
         "prefix_source_sha256": file_digest(args.prefix_traces), "prefix_len": args.prefix_len,
+        "split_at_branch": args.mode.endswith(("_histt", "_allt")),
         "max_tokens": args.max_tokens, "max_model_len": max_model_len, "sampling": SAMPLING,
         "allow_context_cap": args.allow_context_cap,
         "gpu_mem": args.gpu_mem, "max_num_seqs": args.max_num_seqs,
@@ -196,6 +197,8 @@ def main():
     )
     if kvq.special_mode(args.mode) in ("newq", "histq", "histt", "allt"):
         kvq.set_runner(llm)
+    if kvq.special_mode(args.mode) in ("histt", "allt"):
+        kvq.split_at_branch(llm)  # recompute after preemption must not mix history and the branch in one chunk
     tok = llm.get_tokenizer()
     eng = llm.llm_engine
     layer_count = eng.model_config.hf_config.num_hidden_layers

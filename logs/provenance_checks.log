@@ -1,0 +1,26 @@
+=== online int3_histt --preempt --no-split
+{"mode": "int3_histt", "check": "online", "model": "Qwen/Qwen3-8B", "preempt": true, "split": false, "provenance": "PASS", "steps": 654, "checked_positions": 71478, "rewrites": 145810, "branch_events": 6, "prov_checked": 5357664, "prov_mismatch_frac": 0, "prov_rel_err": 0, "branch_splits": 0}
+=== online int3_histt --preempt
+{"mode": "int3_histt", "check": "online", "model": "Qwen/Qwen3-8B", "preempt": true, "split": true, "provenance": "PASS", "steps": 654, "checked_positions": 71478, "rewrites": 145810, "branch_events": 6, "prov_checked": 5357664, "prov_mismatch_frac": 0, "prov_rel_err": 0, "branch_splits": 0}
+=== online int3_allt --preempt --no-split
+{"mode": "int3_allt", "check": "online", "model": "Qwen/Qwen3-8B", "preempt": true, "split": false, "provenance": "PASS", "steps": 654, "checked_positions": 71478, "rewrites": 145810, "branch_events": 6, "prov_checked": 5357664, "prov_mismatch_frac": 0, "prov_rel_err": 0, "branch_splits": 0}
+=== online int3_allt --preempt
+{"mode": "int3_allt", "check": "online", "model": "Qwen/Qwen3-8B", "preempt": true, "split": true, "provenance": "PASS", "steps": 654, "checked_positions": 71478, "rewrites": 145810, "branch_events": 6, "prov_checked": 5357664, "prov_mismatch_frac": 0, "prov_rel_err": 0, "branch_splits": 0}
+=== online int3_histt
+{"mode": "int3_histt", "check": "online", "model": "Qwen/Qwen3-8B", "preempt": false, "split": true, "provenance": "PASS", "steps": 176, "checked_positions": 57718, "rewrites": 0, "branch_events": 6, "prov_checked": 5357664, "prov_mismatch_frac": 0, "prov_rel_err": 0, "branch_splits": 0}
+=== online int3_allt
+{"mode": "int3_allt", "check": "online", "model": "Qwen/Qwen3-8B", "preempt": false, "split": true, "provenance": "PASS", "steps": 176, "checked_positions": 57718, "rewrites": 0, "branch_events": 6, "prov_checked": 5357664, "prov_mismatch_frac": 0, "prov_rel_err": 0, "branch_splits": 0}
+=== online int3_newq --preempt
+{"mode": "int3_newq", "check": "online", "model": "Qwen/Qwen3-8B", "preempt": true, "split": true, "provenance": "PASS", "steps": 654, "checked_positions": 71478, "rewrites": 145810, "branch_events": 6, "prov_checked": 5357664, "prov_mismatch_frac": 0, "prov_rel_err": 0, "branch_splits": 0}
+PROVDONE
+=== online int3_histt --preempt --late --no-split
+{"mode": "int3_histt", "check": "online", "model": "Qwen/Qwen3-8B", "preempt": true, "split": false, "late": true, "provenance": "FAIL", "steps": 1261, "checked_positions": 201310, "rewrites": 64569, "branch_events": 18, "prov_checked": 7854360, "prov_mismatch_frac": 0.680126965045929, "prov_rel_err": 0.538494884967804, "branch_splits": 0}
+=== online int3_histt --preempt --late
+{"mode": "int3_histt", "check": "online", "model": "Qwen/Qwen3-8B", "preempt": true, "split": true, "late": true, "provenance": "FAIL", "steps": 1261, "checked_positions": 197400, "rewrites": 53417, "branch_events": 12, "prov_checked": 7841400, "prov_mismatch_frac": 0.0870751142501831, "prov_rel_err": 0.033654000610113144, "branch_splits": 86}
+=== online int3_allt --preempt --late --no-split
+{"mode": "int3_allt", "check": "online", "model": "Qwen/Qwen3-8B", "preempt": true, "split": false, "late": true, "provenance": "FAIL", "steps": 1261, "checked_positions": 201310, "rewrites": 64569, "branch_events": 18, "prov_checked": 7854360, "prov_mismatch_frac": 0.680126965045929, "prov_rel_err": 0.538494884967804, "branch_splits": 0}
+=== online int3_allt --preempt --late
+{"mode": "int3_allt", "check": "online", "model": "Qwen/Qwen3-8B", "preempt": true, "split": true, "late": true, "provenance": "FAIL", "steps": 1261, "checked_positions": 197400, "rewrites": 53417, "branch_events": 12, "prov_checked": 7841400, "prov_mismatch_frac": 0.0870751142501831, "prov_rel_err": 0.033654000610113144, "branch_splits": 86}
+LATEDONE
+{"mode": "int3_histt", "check": "online", "model": "Qwen/Qwen3-8B", "preempt": true, "split": true, "late": true, "provenance": "FAIL", "steps": 1261, "checked_positions": 197400, "rewrites": 53417, "branch_events": 12, "prov_checked": 7841400, "prov_mismatch_frac": 0.0870751142501831, "prov_rel_err": 0.033654000610113144, "branch_splits": 86, "recompute_raw_rel_err": 0.04956397786736488}
+{"mode": "int3_histt", "check": "online", "model": "Qwen/Qwen3-8B", "preempt": true, "split": false, "late": true, "provenance": "FAIL", "steps": 1261, "checked_positions": 201310, "rewrites": 64569, "branch_events": 18, "prov_checked": 7854360, "prov_mismatch_frac": 0.680126965045929, "prov_rel_err": 0.538494884967804, "branch_splits": 0, "recompute_raw_rel_err": 1.3582080602645874}

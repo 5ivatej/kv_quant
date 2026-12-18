@@ -157,36 +157,72 @@ def graph(mode):
                       "decode_tokens": sum(len(o.outputs[0].token_ids) for o in outs)}), flush=True)
 
 
-def online(mode, model=MODEL, preempt=False):
+def online(mode, model=MODEL, preempt=False, split=True, late=False):
     """Step-by-step cache invariant for the history/new-write modes (newq, histt, allt), K and V, every request.
     Chunked prefill with 1-token remainders (max_num_batched_tokens=512, prompts of 512k+1 tokens), eager,
     no prefix caching; with --preempt the KV pool is too small for the batch, forcing preemption + recompute.
     Expected value of position p of a request with prompt length P after this step's write:
       p <  P: BF16 raw (newq; histt/allt before the branch token at position P is written), else Q(raw)
-      p >= P: Q(raw) (newq, allt) or BF16 raw (histt)."""
+      p >= P: Q(raw) (newq, allt) or BF16 raw (histt).
+    Provenance (layers 0, 1, mid, last): after the branch, stored history must also match Q(K/V of the ORIGINAL
+    prefill), not Q(K/V recomputed after preemption under an already-transcoded history). A recompute uses a
+    different chunking, so BF16 rounding moves the raw K slightly (recompute_raw_rel_err) and can flip quantization
+    levels; the stored history passes if its deviation from Q(original) is no larger than that rounding, and the
+    rounding itself stays below 0.1. split=False disables kvq.split_at_branch to show the failure it prevents
+    (Qwen3-8B, --preempt --late: rel. error 0.54 and raw drift 1.36 without it; 0.034 vs 0.050 with it).
+    No recompute: exact equality."""
     kind = kvq.special_mode(mode)
     assert kind in ("newq", "histt", "allt"), mode
     kvq.patch_vllm(mode, required_backend="FLASH_ATTN")
     from vllm.v1.attention.backends.flash_attn import FlashAttentionImpl
     inner = FlashAttentionImpl.do_kv_cache_update
-    raw, seen, stats = {}, set(), dict(steps=0, checked_positions=0, rewrites=0, branch_events=0)
+    raw, first, seen = {}, {}, set()
+    stats = dict(steps=0, checked_positions=0, rewrites=0, branch_events=0, prov_checked=0,
+                 prov_mismatch_frac=0.0, prov_rel_err=0.0, branch_splits=0,
+                 recompute_raw_rel_err=0.0)
     watch = {0}
+    prov = set()
 
     def chk(self, layer, key, value, kv_cache, slot_mapping, *a, **kw):
         li = kvq._layer_idx(layer)
         st = kvq._step_tokens(layer) if key is not None else None
         out = inner(self, layer, key, value, kv_cache, slot_mapping, *a, **kw)
-        if st is None or li not in watch:
+        if st is None or li not in watch | prov:
             return out
         md, tok_req, pos, npt = st
         ids = kvq.RUNNER.input_batch.req_ids
         flat = kv_cache.view(2, -1, *kv_cache.shape[3:])
         bs = kv_cache.shape[2]
         for i, (r, p_) in enumerate(zip(tok_req.tolist(), pos.tolist())):
+            if li not in watch:
+                break
             key_ = (ids[r], p_)
             stats["rewrites"] += key_ in seen
             seen.add(key_)
             raw[key_] = (key[i].detach().clone(), value[i].detach().clone())
+        for i, (r, p_) in enumerate(zip(tok_req.tolist(), pos.tolist())):
+            if p_ < int(npt[r]):
+                k0 = first.setdefault((ids[r], p_, li), (key[i].detach().clone(), value[i].detach().clone()))[0]
+                if li in prov:   # BF16 rounding of a recompute vs the original prefill (present in every vLLM run)
+                    stats["recompute_raw_rel_err"] = max(stats["recompute_raw_rel_err"],
+                                                         ((key[i].float() - k0.float()).norm() / k0.float().norm()).item())
+        if li in prov:
+            for r in tok_req.unique().tolist():
+                rid, P = ids[r], int(npt[r])
+                if int(md.seq_lens[r]) - 1 < P:
+                    continue
+                ps = list(range(P))
+                pt = torch.tensor(ps, device=md.block_table.device)
+                slots = md.block_table[r, pt // bs].long() * bs + pt % bs
+                for kv in (0, 1):
+                    got = flat[kv].index_select(0, slots).float()
+                    ref = torch.stack([first[(rid, p_, li)][kv] for p_ in ps])
+                    q_ = kvq.fake_quant_int(ref, 3, 32).float() if kind != "newq" else ref.float()
+                    stats["prov_mismatch_frac"] = max(stats["prov_mismatch_frac"], (got != q_).float().mean().item())
+                    stats["prov_rel_err"] = max(stats["prov_rel_err"], ((got - q_).norm() / q_.norm()).item())
+                stats["prov_checked"] += len(ps)
+        if li not in watch:
+            return out
         stats["steps"] += 1
         for r in tok_req.unique().tolist():
             rid, P = ids[r], int(npt[r])
@@ -223,19 +259,34 @@ def online(mode, model=MODEL, preempt=False):
               os.environ.get("CHECK_GPU_MEM", "0.45")), enable_prefix_caching=False, enforce_eager=True, seed=0,
               max_num_batched_tokens=512, enable_chunked_prefill=True, max_num_seqs=8,
               **({"num_gpu_blocks_override": 200} if preempt else {}))
-    raw.clear(); seen.clear()
+    raw.clear(); seen.clear(); first.clear()
     for k in stats:
         stats[k] = 0
+    n_layers = llm.llm_engine.model_config.hf_config.num_hidden_layers
+    prov.update({0, 1, n_layers // 2, n_layers - 1})
     kvq.set_runner(llm)
+    if split:
+        kvq.split_at_branch(llm)
     toks = prompts(6, 2600)
     lens = [513, 1025, 700, 2049, 1537, 2600]                      # 512k+1 -> one-token prefill remainders
+    gen = 160
+    if late:   # all prompts fit; decode growth (6 x 1,120 tokens > 3,200-token pool) preempts BRANCHED requests,
+        lens, gen = [520, 530, 540, 550, 560, 570], 600   # whose recompute chunk [512, ...) spans the branch
     outs = llm.generate([TokensPrompt(prompt_token_ids=t[:n]) for t, n in zip(toks, lens)],
-                        SamplingParams(max_tokens=160, temperature=0, ignore_eos=True))
-    assert all(len(o.outputs[0].token_ids) == 160 for o in outs)
+                        SamplingParams(max_tokens=gen, temperature=0, ignore_eos=True))
+    assert all(len(o.outputs[0].token_ids) == gen for o in outs)
     assert stats["branch_events"] >= len(lens), stats
     if preempt:
         assert stats["rewrites"] > 0, ("no recompute happened", stats)
-    print(json.dumps({"mode": mode, "check": "online", "model": model, "preempt": preempt, **stats}), flush=True)
+    stats["branch_splits"] = kvq.STATS.get("branch_splits", 0)
+    # Without recompute the stored history must equal Q(original prefill) exactly. After a recompute, vLLM's own
+    # BF16 rounding (different chunking) already moves the raw K; the stored history may not deviate more than that.
+    tol = 0.0 if stats["rewrites"] == 0 else stats["recompute_raw_rel_err"]
+    ok = stats["prov_checked"] > 0 and stats["prov_rel_err"] <= tol and stats["recompute_raw_rel_err"] <= 0.1
+    print(json.dumps({"mode": mode, "check": "online", "model": model, "preempt": preempt, "split": split, "late": late,
+                      "provenance": "PASS" if ok else "FAIL", **stats}), flush=True)
+    if not ok:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
@@ -244,8 +295,10 @@ if __name__ == "__main__":
     ap.add_argument("--mode", required=True)
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--preempt", action="store_true")
+    ap.add_argument("--no-split", action="store_true", help="disable kvq.split_at_branch (demonstrates the failure)")
+    ap.add_argument("--late", action="store_true", help="force preemption after the branch (with --preempt)")
     a = ap.parse_args()
     if a.check == "online":
-        online(a.mode, a.model, a.preempt)
+        online(a.mode, a.model, a.preempt, split=not a.no_split, late=a.late)
     else:
         (readback if a.check == "readback" else graph)(a.mode)
