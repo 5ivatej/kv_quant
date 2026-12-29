@@ -160,6 +160,24 @@ def split_at_branch(llm):
     sched.need_mamba_block_aligned_split = True
 
 
+def log_preemptions(llm):
+    """Count preemptions per request: STATS["preemptions"][request_id] = [total, after_branch].
+
+    "After branch" means the request had already computed past its prompt (prompt + saved prefix), i.e. the
+    recompute will cross the branch position; these are the events kvq.split_at_branch guards."""
+    sched = llm.llm_engine.engine_core.engine_core.scheduler
+    counts = STATS.setdefault("preemptions", {})
+    original = sched._preempt_request
+
+    def preempt(request, timestamp):
+        c = counts.setdefault(request.request_id, [0, 0])
+        c[0] += 1
+        c[1] += int(request.num_computed_tokens > request.num_prompt_tokens)
+        return original(request, timestamp)
+
+    sched._preempt_request = preempt
+
+
 def _step_tokens(layer):
     """(metadata, token->request index, token positions, per-request prompt length) for this step's tokens,
     or None during graph capture / before the runner is registered / on the profiling dummy run."""

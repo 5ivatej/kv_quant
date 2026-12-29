@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# HISTORICAL: this is the exact queue that produced the archived (unguarded) crossed runs. It rewrites the
+# tracked prefix bank and its preflight lacks the post-branch (--late) preemption case. For a rerun use
+# run_crossed_guarded.sh instead.
 # Second/third review queue (starts after run_review.sh's first four arms). Stops at first failure.
 #  A. step-by-step K/V cache invariants for the history/new-write modes (eager, chunked prefill with 1-token
 #     remainders, with and without forced preemption + recompute) on the production checkpoint

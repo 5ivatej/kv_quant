@@ -23,7 +23,12 @@ large as the attention-logit signal there (causally masked logit SNR 0.95 vs 2.3
 ## Reproducing the paper
 
 `./reproduce_paper.sh` regenerates every table, figure and quoted number from the committed `runs/**/*.jsonl.gz`
-(CPU only). One loop definition is used everywhere: cap hit + final 2,048 tokens periodic or >50% repeated 32-grams.
+(CPU only). Install `pip install -r requirements-cpu.txt` first; `math-verify` is required, since the AIME grader's
+symbolic fallback changes reported scores when it is missing. The GPQA grader also accepts `\fbox{}` and falls back
+to an "answer ... (X)" letter pattern after `</think>` when no boxed answer exists (credits one trace in all runs).
+Bootstrap resamples: 5,000 (main-sweep deltas), 2,000 (Fig 2 bands, incidence CIs), 4,000 (follow-up contrasts).
+For a guarded rerun of the crossed design use `run_crossed_guarded.sh` (fresh output dir, post-branch preemption
+preflight, per-request preemption counts); `run_review2.sh` is kept only as the record of the archived runs. One loop definition is used everywhere: cap hit + final 2,048 tokens periodic or >50% repeated 32-grams.
 Model loads were not pinned; the only cached snapshots were Qwen3-8B `b968826d9c46` and Qwen3-14B `40c069824f45`
 (new runs record `resolved_revision` in their manifest).
 

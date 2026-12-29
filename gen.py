@@ -156,6 +156,7 @@ def main():
         "n_math": args.n_math, "n_mc": args.n_mc,
         "prefix_source_sha256": file_digest(args.prefix_traces), "prefix_len": args.prefix_len,
         "split_at_branch": args.mode.endswith(("_histt", "_allt")),
+        "log_preemptions": args.prefix_traces is not None,
         "max_tokens": args.max_tokens, "max_model_len": max_model_len, "sampling": SAMPLING,
         "allow_context_cap": args.allow_context_cap,
         "gpu_mem": args.gpu_mem, "max_num_seqs": args.max_num_seqs,
@@ -199,6 +200,8 @@ def main():
         kvq.set_runner(llm)
     if kvq.special_mode(args.mode) in ("histt", "allt"):
         kvq.split_at_branch(llm)  # recompute after preemption must not mix history and the branch in one chunk
+    if args.prefix_traces is not None:
+        kvq.log_preemptions(llm)  # branch runs: record per-request preemptions (total, after the branch)
     tok = llm.get_tokenizer()
     eng = llm.llm_engine
     layer_count = eng.model_config.hf_config.num_hidden_layers
@@ -253,6 +256,11 @@ def main():
                     vllm_version=vllm_version, finish_reason=output.finish_reason,
                     n_tokens=len(token_ids), text=text, token_ids=token_ids,
                 )
+                if args.prefix_traces is not None:   # internal ids are the external id + "-<suffix>"
+                    pre = [v for k, v in kvq.STATS.get("preemptions", {}).items()
+                           if k == result.request_id or k.rsplit("-", 1)[0] == result.request_id]
+                    record["num_preemptions"] = sum(v[0] for v in pre)
+                    record["post_branch_preemptions"] = sum(v[1] for v in pre)
                 dest.write(json.dumps(record) + "\n")
                 dest.flush()
                 num_done += 1

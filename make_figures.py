@@ -148,9 +148,12 @@ def fig_survival():
     ax.stackplot(t, det, cor, oth, cap, np.clip(100 - det - cor - oth - cap, 0, None),
                  colors=[COL["int3"], "#2ca25f", "#9c9c9c", "#5b5b5b", "#eeeeee"],
                  labels=["repetition detected", "stopped, correct", "stopped, wrong / no answer",
-                         "cap, no detection", "still generating"])
+                         "cap, no detection", "still generating, no detection yet"])
     ax.set_title("Qwen3-8B INT3: first outcome by length"); ax.set_ylim(0, 100)
-    ax.legend(loc="upper left", fontsize=6.5, framealpha=0.9)
+    leg = ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2, fontsize=6.5, frameon=False,
+                    columnspacing=0.8, handlelength=1.2)
+    for h in leg.legend_handles:
+        h.set_edgecolor("#9c9c9c"); h.set_linewidth(0.5)
     for ax in axes:
         ax.set_xticks(ticks); ax.set_xticklabels(["0", "8k", "16k", "24k", "32k"]); ax.set_xlim(0, 32768)
         ax.axvline(8192, color="#9c9c9c", ls=":", lw=0.8); ax.grid(axis="y"); ax.set_xlabel("Generated tokens")

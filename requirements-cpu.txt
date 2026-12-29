@@ -1,0 +1,9 @@
+# CPU-only dependencies for ./reproduce_paper.sh (versions used to produce the paper)
+# math-verify is REQUIRED: without it the AIME symbolic-equivalence fallback is skipped and reported scores change.
+numpy==2.2.6
+pandas==2.3.1
+pyarrow==22.0.0
+statsmodels==0.15.0
+scipy==1.16.0
+matplotlib==3.11.2
+math-verify==0.9.0
