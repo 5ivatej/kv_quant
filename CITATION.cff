@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or these traces, please cite the paper."
+title: "When the Cache Forgets: KV-Cache Quantization and Reasoning Collapse in Long Chain-of-Thought Models"
+authors:
+  - given-names: Sivateja
+    family-names: Trikutam
+    email: sivatejaat@gmail.com
+  - given-names: Gokul
+    family-names: Nandan
+    email: gokulnandan2@gmail.com
+repository-code: "https://github.com/5ivatej/kv_quant"
+license: null

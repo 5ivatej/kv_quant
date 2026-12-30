@@ -1,6 +1,6 @@
 """Locate and validate one crossed history x new-write run (8 arms = 2 branch points x 4 caches).
 
-All eight arms must come from the same run: identical generation config (except mode and prefix_len), each config's
+All eight arms must come from the same run and contain exactly the requests of the prefix bank, once each: identical generation config (except mode and prefix_len), each config's
 mode/prefix_len matching its file, a single model revision and vLLM version in the records, and a prefix bank whose
 sha256 equals the prefix_source_sha256 recorded by every arm. With require_guard=True (guarded reruns), every arm
 must also have been generated with the recompute guard (split_at_branch for INT3-history arms) and preemption logging.
@@ -50,11 +50,21 @@ def resolve(run_dir=ARCHIVED, prefix=None, require_guard=False):
             prefix = f"{ARCHIVED}/prefix_common.jsonl.gz"
     if sha256(prefix) != ref.get("prefix_source_sha256"):
         raise ValueError(f"prefix bank {prefix} does not match the run's prefix_source_sha256")
+    bank = [(r["id"], r["sample"]) for r in read_jsonl(prefix)]
+    if len(set(bank)) != len(bank):
+        raise ValueError(f"prefix bank {prefix} has duplicate requests")
+    bank = set(bank)
     seen = set()
     for L in LENS:
         for m in ARMS:
+            keys = []
             for r in read_jsonl(f"{run_dir}/{L}/{m}.jsonl.gz"):
+                keys.append((r["id"], r["sample"]))
                 seen.add((r["model"], r["revision"], r["vllm_version"], r["mode"] == m, r["prefix_tokens"] == L))
+            if len(keys) != len(set(keys)) or set(keys) != bank:
+                raise ValueError(f"arm ({L}, {m}) has {len(set(keys))} unique of {len(keys)} records; expected exactly "
+                                 f"the {len(bank)} requests of the prefix bank (missing {len(bank - set(keys))}, "
+                                 f"extra {len(set(keys) - bank)})")
     if len(seen) != 1 or not all(next(iter(seen))[3:]):
         raise ValueError(f"records disagree on model/revision/vLLM version or mode/prefix: {sorted(seen)}")
     return run_dir, prefix

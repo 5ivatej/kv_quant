@@ -55,7 +55,7 @@ def main():
     s = pd.DataFrame(summ)
     s.to_csv("results/review_crossed_incidence_summary.csv", index=False)
     print(s.round(1).to_string(index=False))
-    same = {L: float(np.mean([len(set(v.values())) == 1 for (l, *_), v in first_tok.items() if l == L]))
+    same = {L: float(np.mean([len(v) == len(ARMS) and len(set(v.values())) == 1 for (l, *_), v in first_tok.items() if l == L]))
             for L in (4096, 12288)}
     print("share of requests whose first continuation token is identical across the four arms:", same)
     assert all(v == 1.0 for v in same.values())

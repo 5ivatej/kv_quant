@@ -3,6 +3,9 @@
 Code, raw traces, analysis and paper for a study of how KV-cache precision (BF16 / FP8 / INT4 / INT3 / INT2)
 affects long-CoT reasoning in Qwen3-8B and Qwen3-14B on AIME 2024/2025 and GPQA-Diamond (32k-token budget).
 
+
+**Authors:** Sivateja Trikutam and Gokul Nandan (see `CITATION.cff`).
+
 ## Originally reported results
 | Model | Mode | AIME | GPQA | Notes |
 |---|---|---|---|---|
