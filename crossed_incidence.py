@@ -12,9 +12,9 @@ from multiprocessing import Pool
 from trace_io import read_jsonl
 from grading import load
 from trace_audit import repetition_windows
+import argparse, crossed_io
 
-R = "runs/followup/review/crossed"
-ARMS = ["bf16", "int3_newq", "int3_histt", "int3_allt"]
+ARMS = crossed_io.ARMS
 
 
 def first_detection(ids):
@@ -22,6 +22,8 @@ def first_detection(ids):
 
 
 def main():
+    ap = argparse.ArgumentParser(); crossed_io.add_args(ap); a = ap.parse_args()
+    R, _ = crossed_io.resolve(a.crossed_dir, a.crossed_prefix, a.require_guard)
     rows, first_tok = [], {}
     with Pool(16) as pool:
         for L in (4096, 12288):

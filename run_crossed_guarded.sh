@@ -29,6 +29,8 @@ for L in 4096 12288; do
     run $DRY "$py" gen.py --model Qwen/Qwen3-8B --revision $REV8 --mode $m --out "$OUT/$L/$m.jsonl" \
       --backend FLASH_ATTN --flash_attn_version 3 --n_math 8 --n_mc 2 --enforce_eager --no_prefix_caching \
       --prefix_traces "$BANK" --prefix_len $L --max_tokens 12288 --max_model_len 34816
+    run $DRY gzip -kfn "$OUT/$L/$m.jsonl"     # analysis reads the archived-format .jsonl.gz
   done
 done
 echo "ALLDONE"
+echo "analyze with: $py review_table.py --crossed_dir $OUT --require_guard && $py crossed_incidence.py --crossed_dir $OUT --require_guard"

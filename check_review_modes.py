@@ -290,10 +290,13 @@ def online(mode, model=MODEL, preempt=False, split=True, late=False):
     pre = kvq.STATS.get("preemptions", {}).values()
     stats["preemptions"] = sum(v[0] for v in pre)
     stats["post_branch_preemptions"] = sum(v[1] for v in pre)
+    # The --late case exists to exercise a recompute that spans the branch; a run that never hit it proves nothing.
+    exercised = not late or (stats["post_branch_preemptions"] > 0 and (stats["branch_splits"] > 0 or not split))
+    stats["failure_mode_exercised"] = exercised
     # Without recompute the stored history must equal Q(original prefill) exactly. After a recompute, vLLM's own
     # BF16 rounding (different chunking) already moves the raw K; the stored history may not deviate more than that.
     # Per layer and tensor: no recompute -> exact; after a recompute, no larger than that tensor's own raw drift.
-    ok = stats["prov_checked"] > 0 and stats["recompute_raw_rel_err"] <= 0.1 and all(
+    ok = exercised and stats["prov_checked"] > 0 and stats["recompute_raw_rel_err"] <= 0.1 and all(
         e["rel_err"] <= (e["raw_drift"] if stats["rewrites"] else 0.0) for e in per.values())
     stats["per_layer_tensor"] = {k: {kk: round(vv, 4) for kk, vv in v.items()} for k, v in sorted(per.items())}
     print(json.dumps({"mode": mode, "check": "online", "model": model, "preempt": preempt, "split": split, "late": late,

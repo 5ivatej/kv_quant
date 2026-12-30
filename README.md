@@ -28,7 +28,8 @@ symbolic fallback changes reported scores when it is missing. The GPQA grader al
 to an "answer ... (X)" letter pattern after `</think>` when no boxed answer exists (credits one trace in all runs).
 Bootstrap resamples: 5,000 (main-sweep deltas), 2,000 (Fig 2 bands, incidence CIs), 4,000 (follow-up contrasts).
 For a guarded rerun of the crossed design use `run_crossed_guarded.sh` (fresh output dir, post-branch preemption
-preflight, per-request preemption counts); `run_review2.sh` is kept only as the record of the archived runs. One loop definition is used everywhere: cap hit + final 2,048 tokens periodic or >50% repeated 32-grams.
+preflight, per-request preemption counts); `run_review2.sh` is kept only as the record of the archived runs. Analyze a rerun with `review_table.py --crossed_dir <OUT> --require_guard`
+and `crossed_incidence.py --crossed_dir <OUT> --require_guard`; both refuse arms that come from different runs. One loop definition is used everywhere: cap hit + final 2,048 tokens periodic or >50% repeated 32-grams.
 Model loads were not pinned; the only cached snapshots were Qwen3-8B `b968826d9c46` and Qwen3-14B `40c069824f45`
 (new runs record `resolved_revision` in their manifest).
 

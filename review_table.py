@@ -12,6 +12,9 @@ from grading import load
 from trace_io import read_jsonl
 
 R = "runs/followup/review"
+import argparse, crossed_io
+_ap = argparse.ArgumentParser(); crossed_io.add_args(_ap); _args = _ap.parse_args()
+CR, CR_PREFIX = crossed_io.resolve(_args.crossed_dir, _args.crossed_prefix, _args.require_guard)
 THINK_END = 151668  # </think>
 
 
@@ -98,13 +101,13 @@ os.makedirs("paper/tables", exist_ok=True)
 open("paper/tables/schemes.tex", "w").write("\n".join(tex) + "\n")
 
 # ---------------------------------------------------------------- 2. crossed history x new-token design (Qwen3-8B)
-pre = {(r["id"], r["sample"]): r["token_ids"] for r in read_jsonl(f"{R}/crossed/prefix_common.jsonl.gz")}
+pre = {(r["id"], r["sample"]): r["token_ids"] for r in read_jsonl(CR_PREFIX)}
 CELLS = [("bf16", "BF16", "BF16"), ("int3_newq", "BF16", "INT3"), ("int3_histt", "INT3", "BF16"), ("int3_allt", "INT3", "INT3")]
 crows, ceff = [], []
 for L in (4096, 12288):
     D = {}
     for m, _, _ in CELLS:
-        d = frame(f"{R}/crossed/{L}/{m}.jsonl.gz")
+        d = frame(f"{CR}/{L}/{m}.jsonl.gz")
         assert len(d) == 371 and set(zip(d.id, d["sample"])) == set(pre), (L, m, len(d))
         d["thinking"] = [THINK_END not in pre[(i, s)][:L] for i, s in zip(d.id, d["sample"])]
         D[m] = d
